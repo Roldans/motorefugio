@@ -1,0 +1,12 @@
+# Build output
+bin/
+obj/
+# IDE
+.vs/
+*.user
+# Local email sink and backups
+.mail/
+backups/
+# Local configuration and secrets
+appsettings.*.local.json
+.env
