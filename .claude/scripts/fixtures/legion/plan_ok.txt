@@ -1,0 +1,8 @@
+## Plan
+Change the parser.
+
+PLANNED-FILES
+- modify: src/app/parser.py
+- create: tests/test_parser.py
+- rename: docs/old-name.md -> docs/new-name.md
+END-PLANNED-FILES

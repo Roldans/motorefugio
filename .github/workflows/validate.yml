@@ -1,0 +1,55 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Actions are pinned to the commit SHA of the tag named in the comment (verified read-only with
+      # `gh api repos/<owner>/<repo>/git/ref/tags/<tag>`). To bump: re-resolve the new tag the same way.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (v4.4.0)
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Validate framework
+        run: python .claude/scripts/validate.py
+      - name: Gatekeeper self-test
+        run: python .claude/scripts/test_git_guard.py
+      - name: Env guard self-test
+        run: python .claude/scripts/test_env_guard.py
+      - name: Exact commit helper tests
+        run: python .claude/scripts/test_commit_exact.py
+      - name: Validator negative tests
+        run: python .claude/scripts/test_validate.py
+      - name: Reference-rot tests
+        run: python .claude/scripts/test_reference_rot.py
+      - name: Plugin generator tests
+        run: python .claude/scripts/test_plugin.py
+      - name: Retrospective helpers and contract
+        run: python .claude/scripts/test_retro_tools.py
+      - name: Conclave helper and contract
+        run: python .claude/scripts/test_conclave_tools.py
+      - name: Queue helper and contract
+        run: python .claude/scripts/test_queue_tools.py
+      - name: Legion helper and contract
+        run: python .claude/scripts/test_legion_plan.py
+      - name: Economy helper and contract
+        run: python .claude/scripts/test_economy_tools.py
+      - name: Onboard helper and contract
+        run: python .claude/scripts/test_onboard_tools.py
+      - name: Pack helpers and contract
+        run: python .claude/scripts/test_pack_tools.py
+      - name: Read-only guard self-test
+        run: python .claude/scripts/test_readonly_guard.py

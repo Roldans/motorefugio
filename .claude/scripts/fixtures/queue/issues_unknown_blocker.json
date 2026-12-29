@@ -1,0 +1,36 @@
+{
+  "_synthetic": "synthetic fixture; field names mirror gh JSON and are to be checked against a real capture on the first sandbox run",
+  "issues": [
+    {
+      "number": 20,
+      "title": "Blocked by an unknown issue",
+      "state": "OPEN",
+      "labels": [
+        {
+          "name": "P1"
+        }
+      ],
+      "assignees": [],
+      "createdAt": "2026-02-01T09:00:00Z",
+      "body": "",
+      "comments": [],
+      "blocked_by": [
+        99
+      ]
+    },
+    {
+      "number": 21,
+      "title": "Plain",
+      "state": "OPEN",
+      "labels": [
+        {
+          "name": "P2"
+        }
+      ],
+      "assignees": [],
+      "createdAt": "2026-02-01T09:00:00Z",
+      "body": "",
+      "comments": []
+    }
+  ]
+}

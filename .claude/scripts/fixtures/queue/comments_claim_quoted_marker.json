@@ -1,0 +1,10 @@
+[
+  {
+    "body": "> <!-- kingdom-claim v1 run=RUN0 by=captain at=2026-03-02T09:00:00Z -->\n> Grabbing this.\nquoting the claim",
+    "createdAt": "2026-03-02T09:00:00Z",
+    "author": {
+      "login": "king"
+    },
+    "url": "https://example.invalid/c"
+  }
+]

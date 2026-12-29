@@ -1,0 +1,8 @@
+{
+  "plan": {"issue": 20, "labels": [{"name": "conclave"}], "body": "Plan.\n\n- [ ] #21\n- [ ] #22\n- [ ] #23"},
+  "children": [
+    {"issue": 21, "pr": 31, "state": "open", "base": "main", "head": "feat/21-a", "priority": "P1", "blocked_by": [], "files": ["src/a.py", "src/shared.py"]},
+    {"issue": 22, "pr": 32, "state": "open", "base": "feat/21-a", "head": "feat/22-b", "priority": "P0", "blocked_by": [], "files": ["src/b.py"]},
+    {"issue": 23, "pr": 33, "state": "open", "base": "main", "head": "feat/23-c", "priority": "P0", "blocked_by": [21], "files": ["src/c.py", "src/shared.py"]}
+  ]
+}

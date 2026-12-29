@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "github": {
+    "account": ""
+  },
+  "release": {
+    "label": "release-candidate"
+  },
+  "deploy": {
+    "workflow": "",
+    "default_environment": "staging"
+  },
+  "execution_log": {
+    "label": "execution-log"
+  },
+  "repo": {
+    "slug": "",
+    "base_branch": "",
+    "integration_branch": ""
+  },
+  "git": {
+    "identity": {
+      "name": "",
+      "email": ""
+    },
+    "protected_branches": ["main", "master", "develop"],
+    "worktree_root": "",
+    "branch_template": "{type}/{issue}-{slug}",
+    "commit_template": "{type}: {summary} (refs #{issue})",
+    "commit_types": ["feat", "fix", "docs", "refactor", "test", "chore"],
+    "attribution": {
+      "ai_tag": "[AI-assisted]",
+      "co_author": "Co-Authored-By: Claude <noreply@anthropic.com>"
+    }
+  },
+  "labels": {
+    "priority": { "P0": "b60205", "P1": "d93f0b", "P2": "fbca04", "P3": "0e8a16" },
+    "types": ["bug", "enhancement", "docs"],
+    "conclave": "conclave",
+    "colours": { "types": "ededed", "conclave": "5319e7", "release": "1d76db", "execution_log": "ededed" }
+  },
+  "models": {
+    "orchestrator": "opus",
+    "standard": "sonnet",
+    "lightweight": "haiku"
+  },
+  "agent_tiers": {
+    "dev-guru": "orchestrator",
+    "planner": "standard",
+    "implementer": "standard",
+    "reviewer": "standard",
+    "issue-writer": "standard",
+    "comment-writer": "standard",
+    "backend-engineer": "standard",
+    "frontend-engineer": "standard",
+    "test-engineer": "standard",
+    "manual-test-engineer": "standard",
+    "docs-engineer": "lightweight",
+    "codebase-sme": "standard",
+    "git-manager": "lightweight",
+    "investigator": "orchestrator",
+    "scribe": "orchestrator",
+    "budget-advisor": "orchestrator",
+    "readiness-advisor": "orchestrator"
+  },
+  "legion": {
+    "mechanism": "agent",
+    "wave_size": 3,
+    "max_issues": 6,
+    "child_cap_usd": null,
+    "wave_cap_usd": null
+  },
+  "budget": {
+    "allowance_usd": null,
+    "ceiling_pct": 90,
+    "rates_usd_per_mtok": {}
+  },
+  "conclave": {
+    "default_scope": "1w",
+    "max_scope_days": 90,
+    "max_rounds": 3,
+    "max_objection_cycles": 2,
+    "max_tasks": 12
+  },
+  "retro": {
+    "transcripts_root": ""
+  },
+  "economy": {
+    "default_days": 7,
+    "pricing_stale_days": 90
+  },
+  "hygiene": {
+    "window_tokens": 200000,
+    "propose_pct": 60,
+    "urgent_pct": 85
+  },
+  "queue": {
+    "skip_labels": ["needs-info", "blocked", "wontfix", "duplicate", "question"],
+    "max_enumerate": 50,
+    "claim_ttl_hours": 24
+  },
+  "captain": {
+    "max_issues": 5,
+    "repoll_minutes": 15,
+    "max_repolls": 8,
+    "approvers": [],
+    "notify_handle": ""
+  },
+  "migration": {
+    "max_steps": 12
+  },
+  "digest": {
+    "default_hours": 24,
+    "stale_days": 7
+  },
+  "shepherd": {
+    "max_cycles": 2
+  },
+  "tts": {
+    "engine": "auto",
+    "max_chars": 600
+  },
+  "limits": {
+    "skill_max_kb": 25
+  },
+  "language": "en",
+  "packs": {
+    "repo_recon": false,
+    "multi_repo_migration": false,
+    "daily_digest": false,
+    "tts": false,
+    "agents_shepherd": false
+  },
+  "planned": {
+    "agents": [],
+    "commands": [],
+    "skills": []
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "captain-state/v1",
+  "run_id": "20260302T1000Z-ab12",
+  "mode": "supervised",
+  "kind": "queue",
+  "plan_issue": null,
+  "started_at": "2026-03-02T10:00:00Z",
+  "updated_at": "2026-03-02T10:00:00Z",
+  "status": "active",
+  "caps": {
+    "max_issues": 5,
+    "ceiling_usd": null,
+    "repoll_minutes": 15,
+    "max_repolls": 8
+  },
+  "caps_hash": "2cd0f005a8ade3fb",
+  "waits": {
+    "count": 0,
+    "seconds": 0
+  },
+  "spend": {
+    "since": "2026-03-02T10:00:00Z",
+    "last_usd": null,
+    "issue_costs": []
+  },
+  "items": [
+    {
+      "key": "#1",
+      "number": 1,
+      "task": null,
+      "title": "Issue 1",
+      "prio": "P1",
+      "kind": "implement",
+      "status": "queued",
+      "branch": null,
+      "base": null,
+      "pr": null,
+      "park_reason": null,
+      "resume_at": null,
+      "checkpoint": null,
+      "spend_usd": null,
+      "retro": null
+    },
+    {
+      "key": "#3",
+      "number": 3,
+      "task": null,
+      "title": "Issue 3",
+      "prio": "P1",
+      "kind": "implement",
+      "status": "queued",
+      "branch": null,
+      "base": null,
+      "pr": null,
+      "park_reason": null,
+      "resume_at": null,
+      "checkpoint": null,
+      "spend_usd": null,
+      "retro": null
+    }
+  ],
+  "approvals": []
+}

@@ -1,0 +1,4 @@
+Implemented the thing and ran the suite.
+
+## Agent report
+agent: planner | status: done | summary: Plan written with three steps and no open questions.

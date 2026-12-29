@@ -1,0 +1,9 @@
+{
+  "comments": [
+    {
+      "body": "<!-- kingdom-retro v1 run=1 issue=7 status=open at=2026-01-05T17:00:00Z -->\n## Retrospective: #7 Add thing\n### Executive Summary\nThe thing landed behind PR #9; PR #10 for the edge case is still open and its newest check run failed.\n### What went well\n- [git] the first PR merged cleanly\n### What was painful\n- [pr#10] checks failed on the first push\n### What was surprising\n- [issue] the acceptance list changed mid-flight\n### Session notes\n- [session] not swept (declined at R1)\n### Follow-up actions\n- [issue] draft a follow-up to harden the edge case\n### Pending\n<!-- kingdom-retro:pending -->\n- [x] HARD p1 pr-merged:9 | PR #9 merged\n- [ ] HARD p2 pr-merged:10 | PR #10 is open\n- [ ] HARD p3 checks-green:10 | newest run on fix/7-edge failed\n- [ ] SOFT f1 follow-up | Harden the edge case\n<!-- /kingdom-retro:pending -->\n---\n[AI-assisted] authored with Claude; reviewed by the King before posting\n",
+      "url": "https://example.invalid/issues/7#issuecomment-1",
+      "createdAt": "2026-01-05T17:00:00Z"
+    }
+  ]
+}

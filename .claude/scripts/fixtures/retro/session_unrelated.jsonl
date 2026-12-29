@@ -1,0 +1,2 @@
+{"type":"user","sessionId":"bbbbbbbb-1111-2222-3333-444444444444","timestamp":"2026-01-03T11:00:00.000Z","cwd":"{{OTHER}}","gitBranch":"main","message":{"role":"user","content":"Unrelated work, see #70 only"}}
+{"type":"assistant","sessionId":"bbbbbbbb-1111-2222-3333-444444444444","timestamp":"2026-01-03T11:00:03.000Z","cwd":"{{OTHER}}","gitBranch":"main","message":{"role":"assistant","content":[{"type":"text","text":"UNRELATED_SENTINEL"}]}}

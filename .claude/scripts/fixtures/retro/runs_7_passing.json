@@ -1,0 +1,3 @@
+[
+  {"databaseId": 1003, "conclusion": "success", "headSha": "ccccccc", "workflowName": "Validate", "createdAt": "2026-01-05T09:00:00Z", "url": "https://example.invalid/runs/1003"}
+]

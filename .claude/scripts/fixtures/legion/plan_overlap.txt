@@ -1,0 +1,4 @@
+PLANNED-FILES
+- modify: src/app/
+- delete: README.md
+END-PLANNED-FILES
