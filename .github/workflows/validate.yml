@@ -31,25 +31,7 @@ jobs:
         run: python .claude/scripts/test_env_guard.py
       - name: Exact commit helper tests
         run: python .claude/scripts/test_commit_exact.py
-      - name: Validator negative tests
-        run: python .claude/scripts/test_validate.py
-      - name: Reference-rot tests
-        run: python .claude/scripts/test_reference_rot.py
-      - name: Plugin generator tests
-        run: python .claude/scripts/test_plugin.py
-      - name: Retrospective helpers and contract
-        run: python .claude/scripts/test_retro_tools.py
-      - name: Conclave helper and contract
-        run: python .claude/scripts/test_conclave_tools.py
-      - name: Queue helper and contract
-        run: python .claude/scripts/test_queue_tools.py
-      - name: Legion helper and contract
-        run: python .claude/scripts/test_legion_plan.py
-      - name: Economy helper and contract
-        run: python .claude/scripts/test_economy_tools.py
-      - name: Onboard helper and contract
-        run: python .claude/scripts/test_onboard_tools.py
-      - name: Pack helpers and contract
-        run: python .claude/scripts/test_pack_tools.py
+      # Kingdom Code's own contract tests (docs, plugin, conclave, queue...) only make sense in the
+      # Kingdom Code repository; a consumer repo runs the validator and the safety guard self-tests.
       - name: Read-only guard self-test
         run: python .claude/scripts/test_readonly_guard.py
