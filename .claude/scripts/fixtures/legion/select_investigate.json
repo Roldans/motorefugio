@@ -1,0 +1,50 @@
+{
+  "schema": "queue/v1",
+  "me": "king",
+  "stale_claims": [],
+  "unresolved_blockers": [],
+  "truncated_possible": false,
+  "warnings": [],
+  "queue": [
+    {
+      "number": 10,
+      "title": "Alpha",
+      "priority": "P0",
+      "rank": 0,
+      "created_at": "2026-02-01T09:00:00Z",
+      "kind": "implement",
+      "kind_reason": "x",
+      "claim": {
+        "status": "free"
+      },
+      "blocked_by": []
+    },
+    {
+      "number": 14,
+      "title": "Why is it slow",
+      "priority": "P1",
+      "rank": 1,
+      "created_at": "2026-02-01T09:00:00Z",
+      "kind": "investigate",
+      "kind_reason": "x",
+      "claim": {
+        "status": "free"
+      },
+      "blocked_by": []
+    }
+  ],
+  "skipped": [
+    {
+      "number": 35,
+      "title": "After investigation",
+      "reasons": [
+        "blocked-by:#14"
+      ]
+    }
+  ],
+  "counts": {
+    "input": 3,
+    "queue": 2,
+    "skipped": 1
+  }
+}

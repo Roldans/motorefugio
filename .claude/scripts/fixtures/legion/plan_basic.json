@@ -1,0 +1,55 @@
+{
+  "schema": "legion-plan/v1",
+  "caps": {
+    "max_issues": 6,
+    "wave_size": 3
+  },
+  "chain": false,
+  "waves": [
+    {
+      "n": 1,
+      "children": [
+        {
+          "number": 10,
+          "rank": 0,
+          "kind": "implement",
+          "base": {
+            "type": "default"
+          }
+        },
+        {
+          "number": 11,
+          "rank": 1,
+          "kind": "implement",
+          "base": {
+            "type": "default"
+          }
+        },
+        {
+          "number": 12,
+          "rank": 1,
+          "kind": "docs",
+          "base": {
+            "type": "default"
+          }
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "children": [
+        {
+          "number": 13,
+          "rank": 2,
+          "kind": "implement",
+          "base": {
+            "type": "default"
+          }
+        }
+      ]
+    }
+  ],
+  "deferred": [],
+  "not_driven": [],
+  "notes": []
+}

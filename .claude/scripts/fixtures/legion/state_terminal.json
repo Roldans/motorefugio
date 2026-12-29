@@ -1,0 +1,107 @@
+{
+  "schema": "legion-state/v1",
+  "run_id": "RUN1",
+  "mechanism": "agent",
+  "chain": false,
+  "started_at": "2026-03-02T09:00:00Z",
+  "updated_at": "2026-03-02T09:30:00Z",
+  "status": "complete",
+  "caps": {
+    "max_issues": 6,
+    "wave_size": 3,
+    "ceiling_usd": 10.0,
+    "child_cap_usd": 2.0,
+    "wave_cap_usd": 5.0
+  },
+  "caps_hash": "a216699b2f440728",
+  "spend": {
+    "since": "2026-03-02T09:00:00Z",
+    "last_usd": null,
+    "wave_costs": [
+      0,
+      0
+    ],
+    "child_costs": []
+  },
+  "waves": [
+    {
+      "n": 1,
+      "status": "pending",
+      "children": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "n": 2,
+      "status": "pending",
+      "children": [
+        13
+      ]
+    }
+  ],
+  "children": [
+    {
+      "number": 10,
+      "wave": 1,
+      "rank": 0,
+      "kind": "implement",
+      "status": "deferred",
+      "branch": null,
+      "base": {
+        "type": "default"
+      },
+      "worktree": null,
+      "pr": null,
+      "spend_usd": null,
+      "reason": null
+    },
+    {
+      "number": 11,
+      "wave": 1,
+      "rank": 1,
+      "kind": "implement",
+      "status": "deferred",
+      "branch": null,
+      "base": {
+        "type": "default"
+      },
+      "worktree": null,
+      "pr": null,
+      "spend_usd": null,
+      "reason": null
+    },
+    {
+      "number": 12,
+      "wave": 1,
+      "rank": 1,
+      "kind": "docs",
+      "status": "deferred",
+      "branch": null,
+      "base": {
+        "type": "default"
+      },
+      "worktree": null,
+      "pr": null,
+      "spend_usd": null,
+      "reason": null
+    },
+    {
+      "number": 13,
+      "wave": 2,
+      "rank": 2,
+      "kind": "implement",
+      "status": "deferred",
+      "branch": null,
+      "base": {
+        "type": "default"
+      },
+      "worktree": null,
+      "pr": null,
+      "spend_usd": null,
+      "reason": null
+    }
+  ],
+  "approvals": []
+}

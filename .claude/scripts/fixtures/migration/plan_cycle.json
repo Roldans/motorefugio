@@ -1,0 +1,7 @@
+{
+  "body": "<!-- kingdom-migration v1 -->\n# Retire the legacy shim\n\nSynthetic plan for the fixtures. The King edits the track fields by hand.\n\n<!-- kingdom-migration:steps -->\nS1 | Publish shared library v2 | repo:demo-org/lib | track:pr#41 | deps:- | gate:-\nS2 | Migrate service A | repo:demo-org/svc-a | track:- | deps:S4 | gate:-\nS3 | Migrate service B | repo:demo-org/svc-b | track:issue#7 | deps:S1 | gate:-\nS4 | Remove legacy shim | repo:demo-org/lib | track:- | deps:S2,S3 | gate:staging verified by the King\nS5 | Update docs site | repo:demo-org/docs | track:- | deps:S4 | gate:-\n<!-- /kingdom-migration:steps -->\n\nClosing notes.\n",
+  "author": {
+    "login": "demo-king"
+  },
+  "state": "OPEN"
+}

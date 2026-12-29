@@ -1,0 +1,10 @@
+{
+  "number": 9,
+  "title": "feat: #7 add thing",
+  "state": "MERGED",
+  "baseRefName": "main",
+  "headRefName": "feat/7-thing",
+  "mergedAt": "2026-01-05T16:29:00Z",
+  "reviewDecision": "APPROVED",
+  "statusCheckRollup": [{"name": "validate", "conclusion": "SUCCESS"}]
+}

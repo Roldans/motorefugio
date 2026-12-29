@@ -1,0 +1,6 @@
+github.com
+  ✓ Logged in to github.com account first-demo (keyring)
+  - Active account: false
+
+  ✓ Logged in to github.com account second-demo (keyring)
+  - Active account: false

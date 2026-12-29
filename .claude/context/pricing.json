@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "currency": "USD",
+  "unit": "per_million_tokens",
+  "as_of": "2026-11-27",
+  "source": "Anthropic API pricing page, Model pricing table (platform.claude.com/docs/en/about-claude/pricing)",
+  "models": {
+    "claude-haiku-5-5": {
+      "input": 0.1,
+      "output": 0.5,
+      "cache_write": 0.125,
+      "cache_read": 0.01
+    },
+    "claude-opus-5-5": {
+      "input": 4,
+      "output": 20,
+      "cache_write": 5,
+      "cache_read": 0.2
+    },
+    "claude-sonnet-5": {
+      "input": 2,
+      "output": 10,
+      "cache_write": 2.5,
+      "cache_read": 0.2
+    },
+    "claude-sonnet-5-5": {
+      "input": 2,
+      "output": 10,
+      "cache_write": 2.5,
+      "cache_read": 0.1
+    }
+  }
+}

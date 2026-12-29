@@ -1,0 +1,7 @@
+[
+  {"name": "r1", "status": "completed", "conclusion": "success", "createdAt": "2026-03-10T06:00:00Z", "headBranch": "main", "url": "https://example.test/demo-org/demo/actions/runs/1"},
+  {"name": "r2", "status": "completed", "conclusion": "failure", "createdAt": "2026-03-09T18:00:00Z", "headBranch": "main", "url": "https://example.test/demo-org/demo/actions/runs/2"},
+  {"name": "r3", "status": "completed", "conclusion": "failure", "createdAt": "2026-03-08T18:00:00Z", "headBranch": "main", "url": "https://example.test/demo-org/demo/actions/runs/3"},
+  {"name": "r4", "status": "in_progress", "conclusion": "", "createdAt": "2026-03-10T11:30:00Z", "headBranch": "main", "url": "https://example.test/demo-org/demo/actions/runs/4"},
+  {"name": "r5", "status": "completed", "conclusion": "failure", "createdAt": "2026-03-10T05:00:00Z", "headBranch": "feature", "url": "https://example.test/demo-org/demo/actions/runs/5"}
+]

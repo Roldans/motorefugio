@@ -1,0 +1,11 @@
+{
+  "S1": {
+    "state": "MERGED"
+  },
+  "S2": {
+    "state": "CLOSED"
+  },
+  "S3": {
+    "state": "CLOSED"
+  }
+}

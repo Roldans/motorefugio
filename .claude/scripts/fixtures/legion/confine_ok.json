@@ -1,0 +1,57 @@
+{
+  "main": {
+    "path": "/repo",
+    "before": {
+      "head": "abc1234",
+      "changed": [
+        "notes.txt"
+      ]
+    },
+    "after": {
+      "head": "abc1234",
+      "changed": [
+        "notes.txt"
+      ]
+    }
+  },
+  "children": [
+    {
+      "number": 10,
+      "branch": "feat/10-a",
+      "worktree": "/wt/10",
+      "plan": "PLANNED-FILES\n- modify: src/a.py\nEND-PLANNED-FILES\n",
+      "before": {
+        "head": "c0ffee",
+        "changed": []
+      },
+      "after": {
+        "branch": "feat/10-a",
+        "head": "c0ffee",
+        "changed": [
+          "src/a.py"
+        ],
+        "commits_ahead": 0,
+        "remote_branch_exists": false
+      }
+    },
+    {
+      "number": 11,
+      "branch": "feat/11-b",
+      "worktree": "/wt/11",
+      "plan": "PLANNED-FILES\n- modify: src/b.py\nEND-PLANNED-FILES\n",
+      "before": {
+        "head": "c0ffee",
+        "changed": []
+      },
+      "after": {
+        "branch": "feat/11-b",
+        "head": "c0ffee",
+        "changed": [
+          "src/b.py"
+        ],
+        "commits_ahead": 0,
+        "remote_branch_exists": false
+      }
+    }
+  ]
+}

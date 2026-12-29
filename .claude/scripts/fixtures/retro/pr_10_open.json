@@ -1,0 +1,10 @@
+{
+  "number": 10,
+  "title": "fix: #7 handle edge",
+  "state": "OPEN",
+  "baseRefName": "main",
+  "headRefName": "fix/7-edge",
+  "mergedAt": null,
+  "reviewDecision": "REVIEW_REQUIRED",
+  "statusCheckRollup": [{"name": "validate", "conclusion": "FAILURE"}]
+}

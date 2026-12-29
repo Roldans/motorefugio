@@ -1,0 +1,4 @@
+Implemented the thing.
+
+## Agent report
+agent: planner | status: finished | summary: Plan written with three steps.

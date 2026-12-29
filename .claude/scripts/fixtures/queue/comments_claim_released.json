@@ -1,0 +1,18 @@
+[
+  {
+    "body": "<!-- kingdom-claim v1 run=RUN0 by=captain at=2026-03-02T09:00:00Z -->\nGrabbing this.",
+    "createdAt": "2026-03-02T09:00:00Z",
+    "author": {
+      "login": "king"
+    },
+    "url": "https://example.invalid/c"
+  },
+  {
+    "body": "<!-- kingdom-claim-release v1 run=RUN0 at=2026-03-02T09:30:00Z -->\nReleased: done here",
+    "createdAt": "2026-03-02T09:30:00Z",
+    "author": {
+      "login": "king"
+    },
+    "url": "https://example.invalid/c"
+  }
+]

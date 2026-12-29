@@ -1,0 +1,258 @@
+{
+  "_synthetic": "synthetic fixture; field names mirror gh JSON and are to be checked against a real capture on the first sandbox run",
+  "issues": [
+    {
+      "number": 1,
+      "title": "Fix parser edge case",
+      "state": "OPEN",
+      "labels": [
+        {
+          "name": "bug"
+        },
+        {
+          "name": "P1"
+        }
+      ],
+      "assignees": [],
+      "createdAt": "2026-02-01T09:00:00Z",
+      "body": "",
+      "comments": []
+    },
+    {
+      "number": 2,
+      "title": "Already closed",
+      "state": "CLOSED",
+      "labels": [
+        {
+          "name": "P1"
+        }
+      ],
+      "assignees": [],
+      "createdAt": "2026-02-01T09:00:00Z",
+      "body": "",
+      "comments": []
+    },
+    {
+      "number": 3,
+      "title": "Needs more detail",
+      "state": "OPEN",
+      "labels": [
+        {
+          "name": "needs-info"
+        },
+        {
+          "name": "P1"
+        }
+      ],
+      "assignees": [],
+      "createdAt": "2026-02-01T09:00:00Z",
+      "body": "",
+      "comments": []
+    },
+    {
+      "number": 4,
+      "title": "Conclave plan holder",
+      "state": "OPEN",
+      "labels": [
+        {
+          "name": "conclave"
+        },
+        {
+          "name": "P1"
+        }
+      ],
+      "assignees": [],
+      "createdAt": "2026-02-01T09:00:00Z",
+      "body": "",
+      "comments": []
+    },
+    {
+      "number": 5,
+      "title": "Execution log anchor",
+      "state": "OPEN",
+      "labels": [
+        {
+          "name": "execution-log"
+        }
+      ],
+      "assignees": [],
+      "createdAt": "2026-02-01T09:00:00Z",
+      "body": "",
+      "comments": []
+    },
+    {
+      "number": 6,
+      "title": "Release candidate",
+      "state": "OPEN",
+      "labels": [
+        {
+          "name": "release-candidate"
+        }
+      ],
+      "assignees": [],
+      "createdAt": "2026-02-01T09:00:00Z",
+      "body": "",
+      "comments": []
+    },
+    {
+      "number": 7,
+      "title": "Has an open pull request",
+      "state": "OPEN",
+      "labels": [
+        {
+          "name": "P1"
+        }
+      ],
+      "assignees": [],
+      "createdAt": "2026-02-01T09:00:00Z",
+      "body": "",
+      "comments": []
+    },
+    {
+      "number": 8,
+      "title": "Assigned to someone else",
+      "state": "OPEN",
+      "labels": [
+        {
+          "name": "P1"
+        }
+      ],
+      "assignees": [
+        {
+          "login": "stranger"
+        }
+      ],
+      "createdAt": "2026-02-01T09:00:00Z",
+      "body": "",
+      "comments": []
+    },
+    {
+      "number": 9,
+      "title": "Blocked by an open issue",
+      "state": "OPEN",
+      "labels": [
+        {
+          "name": "P1"
+        }
+      ],
+      "assignees": [],
+      "createdAt": "2026-02-01T09:00:00Z",
+      "body": "",
+      "comments": [],
+      "blocked_by": [
+        1
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Blocked through a comment line",
+      "state": "OPEN",
+      "labels": [
+        {
+          "name": "P1"
+        }
+      ],
+      "assignees": [],
+      "createdAt": "2026-02-01T09:00:00Z",
+      "body": "",
+      "comments": [
+        {
+          "body": "Blocked by #1 ",
+          "createdAt": "2026-02-02T09:00:00Z",
+          "author": {
+            "login": "king"
+          }
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Blocker already closed",
+      "state": "OPEN",
+      "labels": [
+        {
+          "name": "P1"
+        }
+      ],
+      "assignees": [],
+      "createdAt": "2026-02-03T09:00:00Z",
+      "body": "",
+      "comments": [],
+      "blocked_by": [
+        2
+      ]
+    },
+    {
+      "number": 12,
+      "title": "No priority label",
+      "state": "OPEN",
+      "labels": [
+        {
+          "name": "enhancement"
+        }
+      ],
+      "assignees": [],
+      "createdAt": "2026-01-01T09:00:00Z",
+      "body": "",
+      "comments": []
+    },
+    {
+      "number": 13,
+      "title": "Two priority labels",
+      "state": "OPEN",
+      "labels": [
+        {
+          "name": "P2"
+        },
+        {
+          "name": "P0"
+        }
+      ],
+      "assignees": [],
+      "createdAt": "2026-02-04T09:00:00Z",
+      "body": "",
+      "comments": []
+    },
+    {
+      "number": 14,
+      "title": "Invalid created date",
+      "state": "OPEN",
+      "labels": [
+        {
+          "name": "P1"
+        }
+      ],
+      "assignees": [],
+      "createdAt": "not-a-date",
+      "body": "",
+      "comments": []
+    },
+    {
+      "number": 15,
+      "title": "Document the queue",
+      "state": "OPEN",
+      "labels": [
+        {
+          "name": "docs"
+        },
+        {
+          "name": "P3"
+        }
+      ],
+      "assignees": [],
+      "createdAt": "2026-02-05T09:00:00Z",
+      "body": "",
+      "comments": []
+    }
+  ],
+  "open_prs": [
+    {
+      "number": 70,
+      "headRefName": "feat/7-has-pr"
+    },
+    {
+      "number": 71,
+      "headRefName": "no-issue-branch"
+    }
+  ]
+}

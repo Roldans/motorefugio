@@ -1,0 +1,49 @@
+{
+  "_synthetic": "synthetic fixture; field names mirror gh JSON and are to be checked against a real capture on the first sandbox run",
+  "marker": {
+    "scope": "1w",
+    "window": "2026-03-02..2026-03-09",
+    "ceiling": null,
+    "status": "complete",
+    "at": "2026-03-02T10:00:00Z"
+  },
+  "interests": [],
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Task 1",
+      "issue": null,
+      "prio": "P2",
+      "deps": [],
+      "kind": "implement",
+      "size": "S",
+      "serves": []
+    },
+    {
+      "id": "T2",
+      "title": "Task 2",
+      "issue": null,
+      "prio": "P2",
+      "deps": [
+        "T1"
+      ],
+      "kind": "implement",
+      "size": "S",
+      "serves": []
+    },
+    {
+      "id": "T3",
+      "title": "Task 3",
+      "issue": null,
+      "prio": "P2",
+      "deps": [
+        "T1",
+        "T2"
+      ],
+      "kind": "implement",
+      "size": "S",
+      "serves": []
+    }
+  ],
+  "children": []
+}

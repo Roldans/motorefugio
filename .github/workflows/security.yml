@@ -1,0 +1,53 @@
+name: Security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Both tools are free and run only here, never locally. Actions reuse the SHAs of validate.yml.
+# Pins verified read-only on 2026-12-24: bandit 1.9.4 from https://pypi.org/pypi/bandit/json (.info.version);
+# gitleaks v8.30.1 from `gh api repos/gitleaks/gitleaks/releases/latest`, and the sha256 below from the
+# `gitleaks_8.30.1_checksums.txt` asset of that same release (trusting the release is the accepted level).
+# To bump: re-resolve the versions the same way and update the version and checksum together.
+jobs:
+  bandit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (v4.4.0)
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Install Bandit
+        run: pip install bandit==1.9.4
+      - name: Bandit report (all severities, warn only)
+        run: bandit -r .claude/scripts --exit-zero
+      - name: Bandit fail on High
+        run: bandit -r .claude/scripts --severity-level high
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (v4.4.0)
+        with:
+          persist-credentials: false
+      - name: Scan working tree for secrets
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          f="gitleaks_8.30.1_linux_x64.tar.gz"
+          curl -fsSL -o "$tmp/$f" "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/$f"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $tmp/$f" | sha256sum -c -
+          tar -xzf "$tmp/$f" -C "$tmp" gitleaks
+          "$tmp/gitleaks" dir . --redact --no-banner

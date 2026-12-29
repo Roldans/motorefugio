@@ -1,0 +1,18 @@
+[
+  {
+    "body": "<!-- kingdom-captain v1 kind=checkpoint run=RUN1 cp=12:cp1 hash=34edae340e4e at=2026-03-02T09:00:00Z -->\nPlan text\nReply on a new comment: approve | amend <text> | reject <reason>.",
+    "createdAt": "2026-03-02T09:00:00Z",
+    "author": {
+      "login": "king"
+    },
+    "url": "https://example.invalid/c"
+  },
+  {
+    "body": "approve",
+    "createdAt": "2026-03-02T09:05:00Z",
+    "author": {
+      "login": "mallory"
+    },
+    "url": "https://example.invalid/c"
+  }
+]
