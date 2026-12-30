@@ -145,6 +145,10 @@ Docker, which the laptop does not run; CI uses a GitHub service container instea
 parser in tests at first (AngleSharp may be added later, **test-only**, if regex-based checks in
 the public-page scans become fragile; it needs its own justification in that PR).
 
+**Plan amendment (build-time tooling, issue #4)**: `Microsoft.EntityFrameworkCore.Design` (referenced with
+`PrivateAssets=all`, so it does not flow to referencing projects such as the test projects) and the `dotnet-ef` local tool
+(`.config/dotnet-tools.json`) are Microsoft build-time tooling for creating migrations; they are not runtime packages.
+
 **Supply chain**: package versions are pinned in `Directory.Packages.props` (central package
 management) with a `packages.lock.json` lock file. `dotnet restore --locked-mode` runs in CI.
 Dependabot (free on public repositories) opens update PRs. `dotnet list package --vulnerable`

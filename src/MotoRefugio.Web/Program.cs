@@ -1,5 +1,8 @@
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.EntityFrameworkCore;
 using MotoRefugio.Web.Cli;
 using MotoRefugio.Web.Configuration;
+using MotoRefugio.Web.Data;
 using MotoRefugio.Web.Domain;
 
 if (CommandRunner.IsVerb(args))
@@ -11,6 +14,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorPages();
 builder.Services.AddAppOptions(builder.Configuration);
 builder.Services.AddClock(builder.Configuration, builder.Environment);
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("Main")));
+builder.Services.AddDataProtection().PersistKeysToDbContext<AppDbContext>();
 
 var app = builder.Build();
 app.MapRazorPages();
