@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using Microsoft.Extensions.Configuration;
 using MotoRefugio.Web.Cli;
 using Xunit;
@@ -72,7 +73,7 @@ public class CommandRunnerTests
         var settings = new Dictionary<string, string?>
         {
             ["ConnectionStrings:Main"] = "Host=db;Database=x",
-            ["Security:AbuseKey"] = "0123456789abcdef0123456789abcdef",
+            ["Security:AbuseKey"] = Convert.ToHexString(RandomNumberGenerator.GetBytes(24)),
             ["Email:Sink"] = "File",
             [key] = "abcSENTINEL",
         };

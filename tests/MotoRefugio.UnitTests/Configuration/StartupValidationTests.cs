@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -24,7 +25,7 @@ public class StartupValidationTests
     private static Dictionary<string, string?> Production() => new()
     {
         ["ConnectionStrings:Main"] = "Host=db;Database=x;Username=u;Passfile=/not/a/real/file",
-        ["Security:AbuseKey"] = "0123456789abcdef0123456789abcdef",
+        ["Security:AbuseKey"] = Convert.ToHexString(RandomNumberGenerator.GetBytes(24)),
         ["Email:Sink"] = "Console",
     };
 

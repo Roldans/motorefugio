@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using Microsoft.Extensions.Configuration;
 using MotoRefugio.Web.Cli;
 using MotoRefugio.Web.Configuration;
@@ -7,7 +8,7 @@ namespace MotoRefugio.UnitTests.Configuration;
 
 public class AppSettingsValidatorTests
 {
-    private const string Key = "0123456789abcdef0123456789abcdef";
+    private static readonly string Key = Convert.ToHexString(RandomNumberGenerator.GetBytes(24));
 
     private static Dictionary<string, string?> Valid() => new()
     {
