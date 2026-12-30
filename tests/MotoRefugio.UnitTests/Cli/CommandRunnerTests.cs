@@ -1,0 +1,93 @@
+using System.Security.Cryptography;
+using Microsoft.Extensions.Configuration;
+using MotoRefugio.Web.Cli;
+using Xunit;
+
+namespace MotoRefugio.UnitTests.Cli;
+
+public class CommandRunnerTests
+{
+    private static (int Code, string Out, string Err) Run(string environment, Dictionary<string, string?>? settings, params string[] args)
+    {
+        var config = new ConfigurationBuilder().AddInMemoryCollection(settings ?? []).Build();
+        using var stdout = new StringWriter();
+        using var stderr = new StringWriter();
+        var code = CommandRunner.Run(args, config, environment, stdout, stderr);
+        return (code, stdout.ToString(), stderr.ToString());
+    }
+
+    [Fact]
+    public void UnknownVerb_ExitsNonZeroAndListsVerbs()
+    {
+        var r = Run("Development", null, "frobnicate");
+        Assert.Equal(CommandRunner.UnknownVerb, r.Code);
+        foreach (var verb in CommandRunner.VerbNames)
+        {
+            Assert.Contains(verb, r.Err);
+        }
+    }
+
+    [Theory]
+    [InlineData("migrate")]
+    [InlineData("seed-synthetic")]
+    [InlineData("run-job", "retention")]
+    [InlineData("run-job", "relay")]
+    [InlineData("set-moderator", "someone@example.invalid")]
+    [InlineData("load-cities", "cities.csv")]
+    public void KnownVerbs_ReachTheirHandler(params string[] args)
+    {
+        var r = Run("Development", null, args);
+        Assert.Equal(CommandRunner.NotImplemented, r.Code);
+        Assert.Contains("not implemented yet", r.Err);
+        Assert.DoesNotContain("example.invalid", r.Err);
+    }
+
+    [Theory]
+    [InlineData("run-job")]
+    [InlineData("run-job", "other")]
+    [InlineData("set-moderator")]
+    [InlineData("load-cities")]
+    [InlineData("migrate", "extra")]
+    public void BadArguments_ExitWithUsageError(params string[] args)
+        => Assert.Equal(CommandRunner.Usage, Run("Development", null, args).Code);
+
+    [Fact]
+    public void CheckConfig_ReachesTheValidator()
+    {
+        var bad = Run("Production", null, "check-config");
+        Assert.Equal(CommandRunner.ConfigInvalid, bad.Code);
+        Assert.Contains("Retention:ProofDays", bad.Err);
+    }
+
+    [Fact]
+    public void CheckConfig_WithAnOptionAfterTheVerb_IsAUsageError()
+        => Assert.Equal(CommandRunner.Usage, Run("Development", null, "check-config", "--X=1").Code);
+
+    [Theory]
+    [InlineData("Jobs:RetentionMinutes")]
+    [InlineData("Jobs:Enabled")]
+    [InlineData("Clock:OffsetDays")]
+    [InlineData("Retention:ProofDays")]
+    public void CheckConfig_UnparseableValue_ExitsOneNamingTheKeyWithoutTheValue(string key)
+    {
+        var settings = new Dictionary<string, string?>
+        {
+            ["ConnectionStrings:Main"] = "Host=db;Database=x",
+            ["Security:AbuseKey"] = Convert.ToHexString(RandomNumberGenerator.GetBytes(24)),
+            ["Email:Sink"] = "File",
+            [key] = "abcSENTINEL",
+        };
+        var r = Run("Development", settings, "check-config");
+        Assert.Equal(CommandRunner.ConfigInvalid, r.Code);
+        Assert.Contains(key, r.Err);
+        Assert.DoesNotContain("SENTINEL", r.Err + r.Out);
+    }
+
+    [Theory]
+    [InlineData("--urls", false)]
+    [InlineData("/x", false)]
+    [InlineData("a=b", false)]
+    [InlineData("migrate", true)]
+    public void IsVerb_DistinguishesVerbsFromHostArguments(string first, bool expected)
+        => Assert.Equal(expected, CommandRunner.IsVerb([first]));
+}

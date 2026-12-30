@@ -1,0 +1,42 @@
+# Configuration
+
+Settings are read from `appsettings*.json`, environment variables (a `:` in a key becomes `__`), .NET user secrets
+(Development only) and the command line. Secrets live only in user secrets or environment variables; never write
+them to a file in the repository. Validation messages name the key and never print its value.
+
+| Key | Environment variable | Type | Default | Allowed values | Required | Secret | Notes |
+|---|---|---|---|---|---|---|---|
+| `ConnectionStrings:Main` | `ConnectionStrings__Main` | string | none | PostgreSQL connection string | Production start; `check-config` everywhere | yes | Use user secrets locally and `pgpass.conf`. |
+| `Security:AbuseKey` | `Security__AbuseKey` | string | none | at least 32 characters | Production start; `check-config` everywhere | yes | Key for the HMAC that hashes abuse-log keys. |
+| `Email:Sink` | `Email__Sink` | enum | `File` in Development | `File`, `Console`, `InMemory` (case-insensitive) | Outside Development | no | `File` writes `.eml` files under `.mail/`. Any other value is refused. |
+| `Jobs:Enabled` | `Jobs__Enabled` | bool | `true` | `true`, `false` | no | no | Switches the in-process background jobs. |
+| `Jobs:RetentionMinutes` | `Jobs__RetentionMinutes` | int | `60` | 1 or more | no | no | Interval of the retention job. |
+| `Jobs:RelaySeconds` | `Jobs__RelaySeconds` | int | `60` | 1 or more | no | no | Interval of the mail relay job. |
+| `Clock:OffsetDays` | `Clock__OffsetDays` | int | `0` | any integer in Development; `0` elsewhere | no | no | Shifts "now" for manual testing; refused outside Development. |
+| `Retention:ProofDays` | `Retention__ProofDays` | int | none (see below) | 1 or more | Production | no | Days the consent proof is kept. |
+
+## Retention:ProofDays
+
+`Retention:ProofDays` has no default on purpose. The retention period is a pending legal decision
+(`TODO(RETENTION_PROOF)`); the app must not launch in Production until it is set. Do not put a value in a committed
+`appsettings*.json` file.
+
+## Refusals
+
+- **Production start**: the web host validates the options at startup and fails while `Retention:ProofDays` is unset
+  (and when `ConnectionStrings:Main`, `Security:AbuseKey` or `Email:Sink` is missing or invalid).
+  `ConnectionStrings:Main` and `Security:AbuseKey` are required at startup only in Production (a key that is set is refused if shorter
+  than 32 characters, in any environment), and `Email:Sink` is required in every environment
+  except Development. A value that is not a valid integer or boolean is refused by name in every environment.
+- **`check-config`** (`dotnet MotoRefugio.Web.dll check-config`) exits 1, with key names only on stderr, when
+  `Retention:ProofDays` is unset in Production, `Clock:OffsetDays` is non-zero outside Development, `Email:Sink` is
+  not `File`, `Console` or `InMemory`, a required setting is missing, or a numeric setting is out of range. It exits 0
+  and prints `Configuration OK` otherwise. It does not connect to the database.
+  It reads `appsettings*.json`, user secrets (Development) and environment variables only; a command-line
+  `--Key=value` override after the verb is rejected with a usage error (exit 64), so use `Section__Key` environment
+  variables instead.
+  The remaining `check-config` checks in the jobs contract (SMTP allowlist, `Site:Private`, template origins) arrive
+  with the tasks that introduce those features.
+
+Command-line verbs and exit codes: see [contracts/jobs.md](../specs/001-host-network-v1/contracts/jobs.md). Exit
+codes: 0 success, 1 invalid configuration, 2 unknown verb, 3 verb not implemented yet, 64 usage error.
