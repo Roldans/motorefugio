@@ -23,7 +23,7 @@ public class StartupValidationTests
 
     private static Dictionary<string, string?> Production() => new()
     {
-        ["ConnectionStrings:Main"] = "Host=db;Database=x;Username=u;Password=not-a-real-password",
+        ["ConnectionStrings:Main"] = "Host=db;Database=x;Username=u;Passfile=/not/a/real/file",
         ["Security:AbuseKey"] = "0123456789abcdef0123456789abcdef",
         ["Email:Sink"] = "Console",
     };

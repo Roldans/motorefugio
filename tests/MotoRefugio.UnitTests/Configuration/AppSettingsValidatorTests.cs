@@ -11,7 +11,7 @@ public class AppSettingsValidatorTests
 
     private static Dictionary<string, string?> Valid() => new()
     {
-        ["ConnectionStrings:Main"] = "Host=db;Database=x;Username=u;Password=not-a-real-password-SENTINEL",
+        ["ConnectionStrings:Main"] = "Host=db;Database=x;Username=u;Passfile=/not/a/real/file",
         ["Security:AbuseKey"] = Key,
         ["Email:Sink"] = "File",
         ["Retention:ProofDays"] = "30",
@@ -115,7 +115,7 @@ public class AppSettingsValidatorTests
         Assert.All(more, e => Assert.DoesNotContain("SENTINEL", e));
 
         var withMain = Valid();
-        withMain["ConnectionStrings:Main"] = "Host=db;Password=SENTINEL";
+        withMain["ConnectionStrings:Main"] = "Host=db;Application Name=SENTINEL";
         withMain["Security:AbuseKey"] = "short";
         Assert.All(Check("Production", withMain), e => Assert.DoesNotContain("SENTINEL", e));
     }
