@@ -1,0 +1,4 @@
+@page "/legal/{document}/{version?}"
+@model MotoRefugio.Web.Pages.Legal.DocumentModel
+<p class="draft-notice">@L["LegalDraftNotice"]</p>
+<partial name="@Model.PartialPath" />

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.NetStandard.ResXResourceReader, System.Resources.NetStandard, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51</value></resheader>
+  <resheader name="writer"><value>System.Resources.NetStandard.ResXResourceWriter, System.Resources.NetStandard, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51</value></resheader>
+  <data name="SiteName" xml:space="preserve"><value>MotoRefugio</value></data>
+  <data name="HomeHeading" xml:space="preserve"><value>A host network for motorcyclists</value></data>
+  <data name="HomeIntro" xml:space="preserve"><value>MotoRefugio connects travelling motorcyclists with hosts who offer a place to rest.</value></data>
+  <data name="FooterPrivacy" xml:space="preserve"><value>Privacy notice</value></data>
+  <data name="FooterCookies" xml:space="preserve"><value>Cookie notice</value></data>
+  <data name="FooterTerms" xml:space="preserve"><value>Terms of use</value></data>
+  <data name="FooterRules" xml:space="preserve"><value>Community rules</value></data>
+  <data name="FooterReport" xml:space="preserve"><value>Report</value></data>
+  <data name="PrivacyLinkText" xml:space="preserve"><value>privacy notice</value></data>
+  <data name="LegalDraftNotice" xml:space="preserve"><value>Provisional draft: this text has not yet had a legal review.</value></data>
+  <data name="FooterLabel" xml:space="preserve"><value>Legal information</value></data>
+</root>

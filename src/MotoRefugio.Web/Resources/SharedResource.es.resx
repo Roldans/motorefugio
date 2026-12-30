@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.NetStandard.ResXResourceReader, System.Resources.NetStandard, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51</value></resheader>
+  <resheader name="writer"><value>System.Resources.NetStandard.ResXResourceWriter, System.Resources.NetStandard, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51</value></resheader>
+  <data name="SiteName" xml:space="preserve"><value>MotoRefugio</value></data>
+  <data name="HomeHeading" xml:space="preserve"><value>Una red de anfitriones para motoristas</value></data>
+  <data name="HomeIntro" xml:space="preserve"><value>MotoRefugio conecta a motoristas viajeros con anfitriones que ofrecen un lugar donde descansar.</value></data>
+  <data name="FooterPrivacy" xml:space="preserve"><value>Aviso de privacidad</value></data>
+  <data name="FooterCookies" xml:space="preserve"><value>Aviso de cookies</value></data>
+  <data name="FooterTerms" xml:space="preserve"><value>Términos de uso</value></data>
+  <data name="FooterRules" xml:space="preserve"><value>Normas de la comunidad</value></data>
+  <data name="FooterReport" xml:space="preserve"><value>Denunciar</value></data>
+  <data name="PrivacyLinkText" xml:space="preserve"><value>aviso de privacidad</value></data>
+  <data name="LegalDraftNotice" xml:space="preserve"><value>Borrador provisional: este texto aún no ha sido revisado jurídicamente.</value></data>
+  <data name="FooterLabel" xml:space="preserve"><value>Información legal</value></data>
+</root>

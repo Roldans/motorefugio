@@ -1,0 +1,29 @@
+@{
+  var lang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+}
+<!DOCTYPE html>
+<html lang="@lang">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@L["SiteName"]</title>
+  <link rel="stylesheet" href="~/static/css/site.css" />
+</head>
+<body>
+  <header>
+    <a href="/@lang/">@L["SiteName"]</a>
+  </header>
+  <main>
+    @RenderBody()
+  </main>
+  <footer>
+    <nav aria-label="@L["FooterLabel"]">
+      <a href="/@lang/legal/privacy_notice/">@L["FooterPrivacy"]</a>
+      <a href="/@lang/legal/cookie_notice/">@L["FooterCookies"]</a>
+      <a href="/@lang/legal/terms/">@L["FooterTerms"]</a>
+      <a href="/@lang/legal/community_rules/">@L["FooterRules"]</a>
+      <a href="/@lang/report/">@L["FooterReport"]</a>
+    </nav>
+  </footer>
+</body>
+</html>
