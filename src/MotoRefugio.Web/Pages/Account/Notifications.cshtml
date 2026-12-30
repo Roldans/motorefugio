@@ -1,0 +1,8 @@
+@page "/account/notifications"
+@model MotoRefugio.Web.Pages.Account.NotificationsModel
+<h1>@L["NotificationsHeading"]</h1>
+<p>@(Model.OptOut ? L["NotificationsOffState"] : L["NotificationsOnState"])</p>
+<form method="post" action="/@Model.Language/account/notifications/" asp-antiforgery="true">
+  <input type="hidden" name="optOut" value="@(Model.OptOut ? "false" : "true")" />
+  <button type="submit">@(Model.OptOut ? L["NotificationsResubscribeButton"] : L["NotificationsStopButton"])</button>
+</form>

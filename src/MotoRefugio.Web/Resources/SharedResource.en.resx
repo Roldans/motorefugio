@@ -41,4 +41,14 @@
   <data name="EmailMagicLinkIntro" xml:space="preserve"><value>Use this link to sign in to MotoRefugio:</value></data>
   <data name="EmailMagicLinkValidity" xml:space="preserve"><value>The link works once and expires in 15 minutes.</value></data>
   <data name="EmailMagicLinkIgnore" xml:space="preserve"><value>If you did not ask for it, you can ignore this email.</value></data>
+  <data name="UnsubscribeDoneHeading" xml:space="preserve"><value>You will no longer get notifications</value></data>
+  <data name="UnsubscribeDoneBody" xml:space="preserve"><value>We have turned off notification emails for your account. Emails about your account and sign-in are still sent.</value></data>
+  <data name="UnsubscribeResubscribeLink" xml:space="preserve"><value>Turn notifications back on</value></data>
+  <data name="UnsubscribeInvalidHeading" xml:space="preserve"><value>This link is not valid</value></data>
+  <data name="UnsubscribeInvalidBody" xml:space="preserve"><value>The link is incomplete or damaged. Nothing was changed. Sign in and use your notification settings instead.</value></data>
+  <data name="NotificationsHeading" xml:space="preserve"><value>Notification emails</value></data>
+  <data name="NotificationsOnState" xml:space="preserve"><value>You get notification emails.</value></data>
+  <data name="NotificationsOffState" xml:space="preserve"><value>Notification emails are turned off.</value></data>
+  <data name="NotificationsStopButton" xml:space="preserve"><value>Stop notifications</value></data>
+  <data name="NotificationsResubscribeButton" xml:space="preserve"><value>Turn notifications on</value></data>
 </root>

@@ -64,8 +64,8 @@ public sealed class SupportedLanguageConstraint : IRouteConstraint
 // Puts the language segment in front of every page route and keeps a single URL for the home page.
 public sealed class LanguageRouteConvention : IPageRouteModelConvention
 {
-    // Pages here keep the route they declare; they choose the language themselves (the sign-in link page, /s/{token}).
-    private static readonly string[] UnprefixedFolders = ["/Pages/S/"];
+    // Pages here keep the route they declare; they choose the language themselves (the sign-in link page /s/{token}, the unsubscribe page /u/{token}).
+    private static readonly string[] UnprefixedFolders = ["/Pages/S/", "/Pages/U/"];
 
     public void Apply(PageRouteModel model)
     {
