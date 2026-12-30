@@ -15,4 +15,9 @@
   <data name="PrivacyLinkText" xml:space="preserve"><value>aviso de privacidad</value></data>
   <data name="LegalDraftNotice" xml:space="preserve"><value>Borrador provisional: este texto aún no ha sido revisado jurídicamente.</value></data>
   <data name="FooterLabel" xml:space="preserve"><value>Información legal</value></data>
+  <data name="EmailFooterPrivacy" xml:space="preserve"><value>Aviso de privacidad</value></data>
+  <data name="EmailFooterContact" xml:space="preserve"><value>Contacto</value></data>
+  <data name="EmailFooterAccount" xml:space="preserve"><value>Tu cuenta (exportar o borrar tus datos)</value></data>
+  <data name="EmailFooterUnsubscribe" xml:space="preserve"><value>Dejar de recibir estas notificaciones</value></data>
+  <data name="EmailPreviewBody" xml:space="preserve"><value>Esta es una vista previa del diseño del correo.</value></data>
 </root>
