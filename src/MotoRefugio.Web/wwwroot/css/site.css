@@ -1,0 +1,16 @@
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  margin: 0 auto;
+  max-width: 48rem;
+  padding: 1rem;
+  line-height: 1.5;
+}
+
+footer nav a {
+  margin-right: 1rem;
+}
+
+.draft-notice {
+  border: 1px solid currentcolor;
+  padding: 0.5rem;
+}

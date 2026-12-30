@@ -1,9 +1,13 @@
+using System.Globalization;
 using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Localization.Routing;
 using Microsoft.EntityFrameworkCore;
 using MotoRefugio.Web.Cli;
 using MotoRefugio.Web.Configuration;
 using MotoRefugio.Web.Data;
 using MotoRefugio.Web.Domain;
+using MotoRefugio.Web.Web;
 
 if (CommandRunner.IsVerb(args))
 {
@@ -11,14 +15,40 @@ if (CommandRunner.IsVerb(args))
 }
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddRazorPages();
+builder.Services.AddRazorPages(options => options.Conventions.Add(new LanguageRouteConvention()))
+    .AddViewLocalization();
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    var cultures = SupportedLanguages.All.Select(l => new CultureInfo(l)).ToList();
+    options.DefaultRequestCulture = new RequestCulture(SupportedLanguages.Default);
+    options.SupportedCultures = cultures;
+    options.SupportedUICultures = cultures;
+    options.RequestCultureProviders.Clear();
+    options.RequestCultureProviders.Add(new RouteDataRequestCultureProvider
+    {
+        RouteDataStringKey = SupportedLanguages.RouteKey,
+        UIRouteDataStringKey = SupportedLanguages.RouteKey,
+    });
+});
+builder.Services.Configure<RouteOptions>(options =>
+    options.ConstraintMap[SupportedLanguages.ConstraintName] = typeof(SupportedLanguageConstraint));
 builder.Services.AddAppOptions(builder.Configuration);
 builder.Services.AddClock(builder.Configuration, builder.Environment);
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("Main")));
+builder.Services.AddDbContext<AppDbContext>((services, options) =>
+    options.UseNpgsql(services.GetRequiredService<IConfiguration>().GetConnectionString("Main")));
 builder.Services.AddDataProtection().PersistKeysToDbContext<AppDbContext>();
 
 var app = builder.Build();
+app.UseStaticFiles(new StaticFileOptions { RequestPath = "/static" });
+app.UseRouting();
+app.UseRequestLocalization();
+app.MapGet("/", (HttpContext context) =>
+{
+    context.Response.Headers.Append("Vary", "Accept-Language");
+    var language = SupportedLanguages.Pick(context.Request.Headers.AcceptLanguage.ToString());
+    return Results.Redirect("/" + language + "/", permanent: false);
+});
 app.MapRazorPages();
 app.Run();
 return 0;
