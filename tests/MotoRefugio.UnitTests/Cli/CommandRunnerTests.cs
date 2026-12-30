@@ -28,7 +28,6 @@ public class CommandRunnerTests
     }
 
     [Theory]
-    [InlineData("migrate")]
     [InlineData("seed-synthetic")]
     [InlineData("run-job", "retention")]
     [InlineData("run-job", "relay")]
@@ -40,6 +39,27 @@ public class CommandRunnerTests
         Assert.Equal(CommandRunner.NotImplemented, r.Code);
         Assert.Contains("not implemented yet", r.Err);
         Assert.DoesNotContain("example.invalid", r.Err);
+    }
+
+    [Fact]
+    public void Migrate_WithoutAConnectionString_ExitsOneNamingTheKey()
+    {
+        var r = Run("Development", null, "migrate");
+        Assert.Equal(CommandRunner.ConfigInvalid, r.Code);
+        Assert.Contains("ConnectionStrings:Main is required.", r.Err);
+    }
+
+    [Fact]
+    public void Migrate_WithAnUnreachableDatabase_ExitsWithDatabaseErrorAndDoesNotEchoTheSettings()
+    {
+        var settings = new Dictionary<string, string?>
+        {
+            ["ConnectionStrings:Main"] = "Host=127.0.0.1;Port=1;Database=x;Username=SENTINELUSER;Timeout=1;Command Timeout=1",
+        };
+        var r = Run("Development", settings, "migrate");
+        Assert.Equal(CommandRunner.DatabaseError, r.Code);
+        Assert.DoesNotContain("SENTINEL", r.Err + r.Out);
+        Assert.DoesNotContain("127.0.0.1", r.Err + r.Out);
     }
 
     [Theory]

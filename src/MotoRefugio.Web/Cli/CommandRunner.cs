@@ -1,4 +1,5 @@
 using MotoRefugio.Web.Configuration;
+using MotoRefugio.Web.Data;
 
 namespace MotoRefugio.Web.Cli;
 
@@ -8,6 +9,7 @@ public static class CommandRunner
     public const int ConfigInvalid = 1;
     public const int UnknownVerb = 2;
     public const int NotImplemented = 3;
+    public const int DatabaseError = 4;
     public const int Usage = 64;
 
     private static readonly (string Verb, string Task, string Usage)[] Verbs =
@@ -50,6 +52,11 @@ public static class CommandRunner
             return CheckConfig(config, environmentName, stdout, stderr);
         }
 
+        if (entry.Verb == "migrate")
+        {
+            return Migrate(config, stdout, stderr);
+        }
+
         stderr.WriteLine($"'{entry.Verb}' is not implemented yet (task {entry.Task}).");
         return NotImplemented;
     }
@@ -60,6 +67,30 @@ public static class CommandRunner
         "set-moderator" or "load-cities" => args.Length == 2 && !string.IsNullOrWhiteSpace(args[1]),
         _ => args.Length == 1,
     };
+
+    private static int Migrate(IConfiguration config, TextWriter stdout, TextWriter stderr)
+    {
+        var connectionString = config.GetConnectionString("Main");
+        if (string.IsNullOrWhiteSpace(connectionString))
+        {
+            stderr.WriteLine("ConnectionStrings:Main is required.");
+            return ConfigInvalid;
+        }
+
+        try
+        {
+            DatabaseMigrator.Migrate(connectionString);
+        }
+        catch (Exception ex)
+        {
+            // Only the type: provider messages can echo the connection string.
+            stderr.WriteLine("Migration failed: " + ex.GetType().Name);
+            return DatabaseError;
+        }
+
+        stdout.WriteLine("Migrations applied");
+        return Ok;
+    }
 
     private static int CheckConfig(IConfiguration config, string environmentName, TextWriter stdout, TextWriter stderr)
     {
