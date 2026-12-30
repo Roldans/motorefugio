@@ -16,3 +16,15 @@ appsettings.*.local.json
 kingdom.config.local.json
 __pycache__/
 
+.env*
+!.env.example
+!.env.sample
+!.env.template
+!.env.dist
+# Dumps, backups and mail files are never committed
+*.dump
+*.sql.gz
+*.eml
+# Map tiles: only the placeholder is committed
+*.pmtiles
+!**/tiles/placeholder.pmtiles

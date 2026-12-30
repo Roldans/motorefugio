@@ -75,7 +75,7 @@ personal-data scan before every push (Principle X).
 dotnet build -warnaserror
 dotnet format --verify-no-changes
 dotnet test                                   # unit + integration tests, against local PostgreSQL 18
-dotnet test --filter "Category=Constitution"  # the mandatory suite alone
+dotnet test --filter-trait "Category=Constitution"  # the mandatory suite alone (xunit v3 on Microsoft.Testing.Platform; exit code 8 = no test matched)
 dotnet run --project src/MotoRefugio.Web -- check-config
 ```
 
