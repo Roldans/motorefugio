@@ -75,7 +75,7 @@ email files, the retention-job framework and the moderator gate. Every user stor
 
 ### Test infrastructure
 
-- [ ] T016 Build the integration test host in `tests/MotoRefugio.IntegrationTests/Infrastructure/`: `AppFactory` (`WebApplicationFactory<Program>`, `Jobs__Enabled=false`, `FakeTimeProvider`, `Email__Sink=InMemory`), a per-class database cloned from `motorefugio_test_template` built from the migrations (`ConnectionStrings__Test`), a no-JS form client that reads the antiforgery token from the page, synthetic data builders (`@example.invalid` only), and a generic "snapshot every table in the EF model" helper used by later tests
+- [x] T016 Build the integration test host in `tests/MotoRefugio.IntegrationTests/Infrastructure/`: `AppFactory` (`WebApplicationFactory<Program>`, `Jobs__Enabled=false`, `FakeTimeProvider`, `Email__Sink=InMemory`), a per-class database cloned from `motorefugio_test_template` built from the migrations (`ConnectionStrings__Test`), a no-JS form client that reads the antiforgery token from the page, synthetic data builders (`@example.invalid` only), and a generic "snapshot every table in the EF model" helper used by later tests
 
 ### Security primitives, localisation, layout
 
