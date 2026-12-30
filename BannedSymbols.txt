@@ -1,0 +1,5 @@
+P:System.DateTime.Now;Use TimeProvider instead of reading the system clock directly
+P:System.DateTime.UtcNow;Use TimeProvider instead of reading the system clock directly
+P:System.DateTime.Today;Use TimeProvider instead of reading the system clock directly
+P:System.DateTimeOffset.Now;Use TimeProvider instead of reading the system clock directly
+P:System.DateTimeOffset.UtcNow;Use TimeProvider instead of reading the system clock directly
