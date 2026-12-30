@@ -1,0 +1,6 @@
+#!/bin/sh
+# Runs the repository secret and personal-data scan before every push (Principle X).
+root=$(git rev-parse --show-toplevel) || exit 2
+cd "$root" || exit 2
+[ -f scripts/repo-scan.sh ] || { echo "pre-push: scripts/repo-scan.sh is missing" >&2; exit 2; }
+exec sh scripts/repo-scan.sh

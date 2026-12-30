@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+
+# actions/checkout and the gitleaks pin (version and sha256) are shared with security.yml; bump both files
+# together. actions/setup-dotnet is pinned here only. There is no image build and no deploy step: both are deferred
+# until public launch (research R7).
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18
+        # trust auth is acceptable here: the service is ephemeral, empty, CI-only and reachable only from this job.
+        env:
+          POSTGRES_USER: motorefugio_ci
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U motorefugio_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (v4.4.0)
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Install gitleaks
+        run: |
+          set -euo pipefail
+          tmp="$RUNNER_TEMP/gitleaks"
+          mkdir -p "$tmp"
+          f="gitleaks_8.30.1_linux_x64.tar.gz"
+          curl -fsSL -o "$tmp/$f" "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/$f"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $tmp/$f" | sha256sum -c -
+          tar -xzf "$tmp/$f" -C "$tmp" gitleaks
+          echo "$tmp" >> "$GITHUB_PATH"
+
+      - name: Repository scan (secrets and personal data)
+        env:
+          CI: "true"
+        run: bash scripts/repo-scan.sh
+
+      - name: Restore (locked mode)
+        run: dotnet restore --locked-mode
+
+      - name: Build
+        run: dotnet build --no-restore -warnaserror
+
+      - name: Format check
+        run: dotnet format --verify-no-changes --no-restore
+
+      - name: Test
+        env:
+          ConnectionStrings__Test: Host=localhost;Port=5432;Username=motorefugio_ci
+        run: dotnet test --no-build
+
+      # TODO: remove --ignore-exit-code 8 (no tests matched) when the first Constitution test lands.
+      - name: Constitution tests (required)
+        env:
+          ConnectionStrings__Test: Host=localhost;Port=5432;Username=motorefugio_ci
+        run: dotnet test --no-build --filter-trait "Category=Constitution" --ignore-exit-code 8
+
+      - name: Vulnerable packages
+        env:
+          DOTNET_CLI_UI_LANGUAGE: en
+        run: |
+          set -euo pipefail
+          dotnet list package --vulnerable --include-transitive 2>&1 | tee vulnerable.txt
+          if grep -q "has the following vulnerable packages" vulnerable.txt; then
+            echo "Vulnerable packages found." >&2
+            exit 1
+          fi
+          if grep -q "NU1900" vulnerable.txt; then
+            echo "Vulnerability source unreachable (NU1900)." >&2
+            exit 1
+          fi
