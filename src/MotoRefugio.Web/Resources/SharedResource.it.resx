@@ -20,4 +20,25 @@
   <data name="EmailFooterAccount" xml:space="preserve"><value>Il tuo account (esporta o elimina i tuoi dati)</value></data>
   <data name="EmailFooterUnsubscribe" xml:space="preserve"><value>Smetti di ricevere queste notifiche</value></data>
   <data name="EmailPreviewBody" xml:space="preserve"><value>Questa è un'anteprima del layout dell'email.</value></data>
+  <data name="AccountNavLabel" xml:space="preserve"><value>Account</value></data>
+  <data name="SignInLink" xml:space="preserve"><value>Accedi</value></data>
+  <data name="SignInHeading" xml:space="preserve"><value>Accedi</value></data>
+  <data name="SignInIntro" xml:space="preserve"><value>Inserisci il tuo indirizzo email e ti invieremo un link per accedere. Non ci sono password.</value></data>
+  <data name="SignInEmailLabel" xml:space="preserve"><value>Indirizzo email</value></data>
+  <data name="SignInSubmit" xml:space="preserve"><value>Inviami un link</value></data>
+  <data name="SignInInvalidEmail" xml:space="preserve"><value>Inserisci un indirizzo email valido.</value></data>
+  <data name="SignInSentHeading" xml:space="preserve"><value>Controlla la tua email</value></data>
+  <data name="SignInSentBody" xml:space="preserve"><value>Se l'indirizzo è utilizzabile, un link per accedere è in arrivo. Il link funziona una sola volta e scade dopo 15 minuti.</value></data>
+  <data name="LinkInvalidHeading" xml:space="preserve"><value>Questo link non è più valido</value></data>
+  <data name="LinkInvalidBody" xml:space="preserve"><value>Il link è già stato usato o è scaduto. Inserisci il tuo indirizzo email per riceverne uno nuovo.</value></data>
+  <data name="SignOutHeading" xml:space="preserve"><value>Esci</value></data>
+  <data name="SignOutConfirm" xml:space="preserve"><value>Vuoi uscire da questo dispositivo?</value></data>
+  <data name="SignOutButton" xml:space="preserve"><value>Esci</value></data>
+  <data name="SignOutEverywhereHeading" xml:space="preserve"><value>Esci ovunque</value></data>
+  <data name="SignOutEverywhereConfirm" xml:space="preserve"><value>Questo termina tutte le sessioni del tuo account, su tutti i dispositivi.</value></data>
+  <data name="SignOutEverywhereButton" xml:space="preserve"><value>Esci ovunque</value></data>
+  <data name="EmailMagicLinkSubject" xml:space="preserve"><value>Il tuo link di accesso a MotoRefugio</value></data>
+  <data name="EmailMagicLinkIntro" xml:space="preserve"><value>Usa questo link per accedere a MotoRefugio:</value></data>
+  <data name="EmailMagicLinkValidity" xml:space="preserve"><value>Il link funziona una sola volta e scade tra 15 minuti.</value></data>
+  <data name="EmailMagicLinkIgnore" xml:space="preserve"><value>Se non l'hai richiesto tu, puoi ignorare questa email.</value></data>
 </root>

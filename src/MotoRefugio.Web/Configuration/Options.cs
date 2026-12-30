@@ -64,3 +64,27 @@ public sealed class ConnectionStringsOptions
 
     public string? Main { get; set; }
 }
+
+public sealed class RateLimitingOptions
+{
+    public const string SectionName = "RateLimiting";
+
+    /// <summary>Sign-in POSTs allowed per IP address in one window.</summary>
+    public int SignInPerIpPermits { get; set; } = 10;
+
+    /// <summary>Report POSTs allowed per IP address in one window.</summary>
+    public int ReportPerIpPermits { get; set; } = 10;
+
+    /// <summary>Length of the per-IP window in seconds.</summary>
+    public int WindowSeconds { get; set; } = 60;
+
+    /// <summary>Sign-in requests allowed per email hash in one email window.</summary>
+    public int SignInPerEmailPermits { get; set; } = 5;
+
+    /// <summary>Length of the per-email window in minutes.</summary>
+    public int SignInPerEmailWindowMinutes { get; set; } = 60;
+
+    public bool IsValid()
+        => SignInPerIpPermits >= 1 && ReportPerIpPermits >= 1 && WindowSeconds >= 1
+            && SignInPerEmailPermits >= 1 && SignInPerEmailWindowMinutes >= 1;
+}

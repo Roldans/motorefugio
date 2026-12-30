@@ -22,7 +22,7 @@ public sealed partial class EmailRenderer(
     IOptions<EmailOptions> options,
     TimeProvider time)
 {
-    [GeneratedRegex("^[a-z0-9_]+$")]
+    [GeneratedRegex("^[A-Za-z0-9_]+$")]
     private static partial Regex TemplateIdPattern();
 
     [GeneratedRegex("<[^>]*>")]
@@ -39,7 +39,7 @@ public sealed partial class EmailRenderer(
 
         if (!TemplateIdPattern().IsMatch(request.TemplateId))
         {
-            throw new ArgumentException("TemplateId must contain only lowercase letters, digits and underscores.", nameof(request));
+            throw new ArgumentException("TemplateId must contain only letters, digits and underscores.", nameof(request));
         }
 
         if (request.Kind == EmailKind.Notification && string.IsNullOrWhiteSpace(request.UnsubscribeUrl))
@@ -59,7 +59,8 @@ public sealed partial class EmailRenderer(
             $"{baseUrl}/{language}/legal/privacy_notice/",
             contact,
             request.IncludeAccountLink && request.Recipient is not null ? request.AccountUrl : null,
-            request.Kind == EmailKind.Notification ? request.UnsubscribeUrl : null);
+            request.Kind == EmailKind.Notification ? request.UnsubscribeUrl : null,
+            request.ActionUrl);
 
         var html = await RenderViewAsync($"/Emails/{request.TemplateId}/{language}.cshtml", model, language, cancellationToken)
             .ConfigureAwait(false);
@@ -89,6 +90,7 @@ public sealed partial class EmailRenderer(
 
         RequireAbsoluteHttpUrl(request.UnsubscribeUrl, "UnsubscribeUrl");
         RequireAbsoluteHttpUrl(request.AccountUrl, "AccountUrl");
+        RequireAbsoluteHttpUrl(request.ActionUrl, "ActionUrl");
     }
 
     private static void RequireAbsoluteHttpUrl(string? value, string name)

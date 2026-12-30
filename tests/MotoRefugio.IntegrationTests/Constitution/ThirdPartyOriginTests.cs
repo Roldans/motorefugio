@@ -1,8 +1,5 @@
 using System.Net;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Testing;
-using Microsoft.AspNetCore.Routing;
-using Microsoft.AspNetCore.Routing.Patterns;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
@@ -17,8 +14,6 @@ public class ThirdPartyOriginTests(AppFactory factory) : IClassFixture<AppFactor
 {
     private const string SiteCss = "/static/css/site.css";
 
-    private static readonly string[] Documents = ["privacy_notice", "cookie_notice", "terms", "community_rules"];
-
     private static readonly Dictionary<string, HttpStatusCode> ExpectedStatus = new(StringComparer.Ordinal);
 
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
@@ -26,7 +21,7 @@ public class ThirdPartyOriginTests(AppFactory factory) : IClassFixture<AppFactor
     private HttpClient Client()
     {
         TestEnvironment.RequireDatabase();
-        return factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+        return factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false, BaseAddress = new Uri("https://localhost") });
     }
 
     [Fact]
@@ -34,7 +29,7 @@ public class ThirdPartyOriginTests(AppFactory factory) : IClassFixture<AppFactor
     {
         using var client = Client();
         var problems = new List<string>();
-        var urls = BuildCrawlUrls(problems);
+        var urls = RouteCrawler.BuildGetUrls(factory.Services, problems);
         var stylesheets = new SortedSet<string>(StringComparer.Ordinal) { SiteCss };
 
         foreach (var url in urls)
@@ -109,75 +104,6 @@ public class ThirdPartyOriginTests(AppFactory factory) : IClassFixture<AppFactor
         return url == "/" && (int)response.StatusCode is >= 300 and < 400
             && response.Headers.Location is { IsAbsoluteUri: false };
     }
-
-    private List<string> BuildCrawlUrls(List<string> problems)
-    {
-        var endpoints = factory.Services.GetRequiredService<EndpointDataSource>().Endpoints.OfType<RouteEndpoint>();
-        var urls = new SortedSet<string>(StringComparer.Ordinal);
-        foreach (var endpoint in endpoints)
-        {
-            var methods = endpoint.Metadata.GetMetadata<HttpMethodMetadata>();
-            if (methods is not null && !methods.HttpMethods.Contains(HttpMethods.Get, StringComparer.OrdinalIgnoreCase))
-            {
-                continue;
-            }
-
-            urls.UnionWith(Expand(endpoint.RoutePattern, problems));
-        }
-
-        return [.. urls];
-    }
-
-    private static IEnumerable<string> Expand(RoutePattern pattern, List<string> problems)
-    {
-        var paths = new List<string> { string.Empty };
-        foreach (var segment in pattern.PathSegments)
-        {
-            var variants = new List<string> { string.Empty };
-            var dropped = false;
-            foreach (var part in segment.Parts)
-            {
-                switch (part)
-                {
-                    case RoutePatternLiteralPart literal:
-                        variants = [.. variants.Select(v => v + literal.Content)];
-                        break;
-                    case RoutePatternParameterPart parameter:
-                        var values = ValuesFor(parameter.Name);
-                        if (values.Count == 0 && !parameter.IsOptional)
-                        {
-                            problems.Add($"{pattern.RawText}: no sample value for required parameter '{parameter.Name}'. Add it to ValuesFor.");
-                            return [];
-                        }
-
-                        var next = variants.SelectMany(v => values.Select(value => v + value)).ToList();
-                        if (parameter.IsOptional)
-                        {
-                            next.AddRange(variants);
-                            dropped = segment.Parts.Count == 1;
-                        }
-
-                        variants = next;
-                        break;
-                    default:
-                        problems.Add($"{pattern.RawText}: unsupported route part {part.GetType().Name}.");
-                        return [];
-                }
-            }
-
-            paths = [.. paths.SelectMany(p => variants.Select(v => dropped && v.Length == 0 ? p : p + "/" + v))];
-        }
-
-        return paths.Select(p => p.Length == 0 ? "/" : p).Distinct(StringComparer.Ordinal);
-    }
-
-    private static List<string> ValuesFor(string parameter) => parameter switch
-    {
-        SupportedLanguages.RouteKey => [.. SupportedLanguages.All],
-        "document" => [.. Documents],
-        "version" => ["draft"],
-        _ => [],
-    };
 
     private static bool IsHtml(HttpResponseMessage response)
         => response.Content.Headers.ContentType?.MediaType == "text/html";

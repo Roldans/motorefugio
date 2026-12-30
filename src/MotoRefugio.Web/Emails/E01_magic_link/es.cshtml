@@ -1,0 +1,6 @@
+@model EmailViewModel
+<p>@L["EmailMagicLinkIntro"]</p>
+<p><a href="@Model.ActionUrl">@Model.ActionUrl</a></p>
+<p>@L["EmailMagicLinkValidity"]</p>
+<p>@L["EmailMagicLinkIgnore"]</p>
+@await Html.PartialAsync("/Emails/_Footer.cshtml", Model)

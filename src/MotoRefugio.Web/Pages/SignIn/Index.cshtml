@@ -1,0 +1,17 @@
+@page "/signin"
+@model MotoRefugio.Web.Pages.SignIn.IndexModel
+@if (Model.Sent)
+{
+    <h1>@L["SignInSentHeading"]</h1>
+    <p>@L["SignInSentBody"]</p>
+}
+else
+{
+    <h1>@L["SignInHeading"]</h1>
+    <p>@L["SignInIntro"]</p>
+    @if (Model.InvalidEmail)
+    {
+        <p role="alert">@L["SignInInvalidEmail"]</p>
+    }
+    <partial name="/Pages/Shared/_SignInForm.cshtml" model="new MotoRefugio.Web.Pages.SignIn.SignInFormModel(Model.Language, Model.Next, Model.Email)" />
+}

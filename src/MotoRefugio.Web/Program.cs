@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Localization.Routing;
 using Microsoft.EntityFrameworkCore;
+using MotoRefugio.Web.Auth;
 using MotoRefugio.Web.Cli;
 using MotoRefugio.Web.Configuration;
 using MotoRefugio.Web.Data;
@@ -16,8 +17,10 @@ if (CommandRunner.IsVerb(args))
 }
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.Warning);
 builder.Services.AddRazorPages(options => options.Conventions.Add(new LanguageRouteConvention()))
-    .AddViewLocalization();
+    .AddViewLocalization()
+    .AddMvcOptions(options => options.Filters.Add<ActivityPageFilter>());
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 builder.Services.Configure<RequestLocalizationOptions>(options =>
 {
@@ -42,12 +45,23 @@ builder.Services.AddDataProtection().PersistKeysToDbContext<AppDbContext>();
 builder.Services.AddAppAntiforgery();
 builder.Services.AddEmailSender();
 builder.Services.AddSingleton<EmailRenderer>();
+builder.Services.AddAppAuthentication();
+builder.Services.AddAppRateLimiting();
+builder.Services.AddSingleton<TargetRouteTable>();
+builder.Services.AddScoped<SignInLinkService>();
+builder.Services.AddScoped<ActivityTracker>();
+builder.Services.AddScoped<AbuseLog>();
+builder.Services.AddSingleton<PendingSignup>();
 
 var app = builder.Build();
 app.UseSecurityHeaders();
 app.UseStaticFiles(new StaticFileOptions { RequestPath = "/static" });
 app.UseRouting();
 app.UseRequestLocalization();
+app.UseRateLimiter();
+app.UseMiddleware<FreshSignInMiddleware>();
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapGet("/", (HttpContext context) =>
 {
     context.Response.Headers.Append("Vary", "Accept-Language");

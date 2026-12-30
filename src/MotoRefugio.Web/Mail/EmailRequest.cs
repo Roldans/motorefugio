@@ -3,7 +3,7 @@ using MotoRefugio.Web.Data.Entities;
 namespace MotoRefugio.Web.Mail;
 
 /// <summary>What the renderer needs to build one email.</summary>
-/// <param name="TemplateId">Folder under Emails/, lowercase letters, digits and underscores (for example "preview").</param>
+/// <param name="TemplateId">Folder under Emails/, letters, digits and underscores (for example "preview" or "E01_magic_link").</param>
 /// <param name="Kind">Transactional or notification.</param>
 /// <param name="ToAddress">Recipient address; used only in the To header.</param>
 /// <param name="Subject">Already localised by the caller.</param>
@@ -12,6 +12,7 @@ namespace MotoRefugio.Web.Mail;
 /// <param name="IncludeAccountLink">False for E17 account_deleted; the link also needs a recipient and an account URL.</param>
 /// <param name="AccountUrl">Absolute account-page URL (an email sign-in link, built by the caller).</param>
 /// <param name="UnsubscribeUrl">Absolute unsubscribe URL; required for a notification.</param>
+/// <param name="ActionUrl">Absolute URL of the one action the email asks for (for example a sign-in link).</param>
 public sealed record EmailRequest(
     string TemplateId,
     EmailKind Kind,
@@ -21,7 +22,8 @@ public sealed record EmailRequest(
     string? Language = null,
     bool IncludeAccountLink = true,
     string? AccountUrl = null,
-    string? UnsubscribeUrl = null);
+    string? UnsubscribeUrl = null,
+    string? ActionUrl = null);
 
 /// <summary>Model handed to the Razor templates.</summary>
 public sealed record EmailViewModel(
@@ -30,4 +32,5 @@ public sealed record EmailViewModel(
     string PrivacyUrl,
     string ContactAddress,
     string? AccountUrl,
-    string? UnsubscribeUrl);
+    string? UnsubscribeUrl,
+    string? ActionUrl = null);

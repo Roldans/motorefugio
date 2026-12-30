@@ -76,6 +76,8 @@ public class AppFactory : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("Jobs:Enabled", "false");
         builder.UseSetting("Email:Sink", "InMemory");
         builder.UseSetting("Security:AbuseKey", TestEnvironment.RuntimeSecret());
+        builder.UseSetting("Email:PublicBaseUrl", "https://localhost");
+        builder.UseSetting("Email:ContactAddress", "contact@example.invalid");
         builder.ConfigureTestServices(services =>
         {
             services.RemoveAll<TimeProvider>();

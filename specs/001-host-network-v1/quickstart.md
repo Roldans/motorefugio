@@ -53,6 +53,7 @@ git clone <repo-url>; cd motorefugio
 dotnet restore --locked-mode
 dotnet user-secrets --project src/MotoRefugio.Web set "ConnectionStrings:Main" "Host=localhost;Database=motorefugio_dev;Username=motorefugio;Password=<local password>"
 dotnet user-secrets --project src/MotoRefugio.Web set "Security:AbuseKey" "<random 32+ chars>"
+dotnet user-secrets --project src/MotoRefugio.Web set "Email:PublicBaseUrl" "http://localhost:5080"
 $env:ConnectionStrings__Test = "Host=localhost;Username=motorefugio;Password=<local password>"   # tests create their own databases
 dotnet run --project src/MotoRefugio.Web -- migrate
 dotnet run --project src/MotoRefugio.Web -- load-cities data/cities.csv

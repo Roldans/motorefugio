@@ -1,0 +1,5 @@
+@page "/s/{token}"
+@model MotoRefugio.Web.Pages.S.TokenModel
+<h1>@L["LinkInvalidHeading"]</h1>
+<p>@L["LinkInvalidBody"]</p>
+<partial name="/Pages/Shared/_SignInForm.cshtml" model="new MotoRefugio.Web.Pages.SignIn.SignInFormModel(Model.Language, Model.Next, null)" />
