@@ -18,6 +18,11 @@ them to a file in the repository. Validation messages name the key and never pri
 | `Jobs:RelaySeconds` | `Jobs__RelaySeconds` | int | `60` | 1 or more | no | no | Interval of the mail relay job. |
 | `Clock:OffsetDays` | `Clock__OffsetDays` | int | `0` | any integer in Development; `0` elsewhere | no | no | Shifts "now" for manual testing; refused outside Development. |
 | `Retention:ProofDays` | `Retention__ProofDays` | int | none (see below) | 1 or more | Production | no | Days the consent proof is kept. |
+| `RateLimiting:SignInPerIpPermits` | `RateLimiting__SignInPerIpPermits` | int | `10` | 1 or more | no | no | Sign-in POSTs allowed per IP address in one window. GET requests are never limited. |
+| `RateLimiting:ReportPerIpPermits` | `RateLimiting__ReportPerIpPermits` | int | `10` | 1 or more | no | no | Report POSTs allowed per IP address in one window. |
+| `RateLimiting:WindowSeconds` | `RateLimiting__WindowSeconds` | int | `60` | 1 or more | no | no | Length of the per-IP window, in seconds. |
+| `RateLimiting:SignInPerEmailPermits` | `RateLimiting__SignInPerEmailPermits` | int | `5` | 1 or more | no | no | Sign-in requests allowed per email in one email window; the count uses the abuse log (hashed keys only). Past the limit no email is sent and the page looks the same. |
+| `RateLimiting:SignInPerEmailWindowMinutes` | `RateLimiting__SignInPerEmailWindowMinutes` | int | `60` | 1 or more | no | no | Length of the per-email window, in minutes. |
 
 ## Retention:ProofDays
 
@@ -32,6 +37,7 @@ them to a file in the repository. Validation messages name the key and never pri
   `ConnectionStrings:Main` and `Security:AbuseKey` are required at startup only in Production (a key that is set is refused if shorter
   than 32 characters, in any environment), and `Email:Sink` is required in every environment
   except Development. A value that is not a valid integer or boolean is refused by name in every environment.
+  Any `RateLimiting:*` value below 1 also refuses startup.
 - **`check-config`** (`dotnet MotoRefugio.Web.dll check-config`) exits 1, with key names only on stderr, when
   `Retention:ProofDays` is unset in Production, `Clock:OffsetDays` is non-zero outside Development, `Email:Sink` is
   not `File`, `Console` or `InMemory`, a required setting is missing, or a numeric setting is out of range. It exits 0
@@ -41,6 +47,10 @@ them to a file in the repository. Validation messages name the key and never pri
   variables instead.
   The remaining `check-config` checks in the jobs contract (SMTP allowlist, `Site:Private`, template origins) arrive
   with the tasks that introduce those features.
+
+**Logging.** The sign-in link token travels in the request path (`/s/{token}`), so the code raises the
+`Microsoft.AspNetCore.Hosting.Diagnostics` category (the "Request starting" line that prints the path) to Warning.
+This is fixed in code and has no setting; do not lower it in `Logging:LogLevel` for production.
 
 Command-line verbs and exit codes: see [contracts/jobs.md](../specs/001-host-network-v1/contracts/jobs.md). Exit
 codes: 0 success, 1 invalid configuration, 2 unknown verb, 3 verb not implemented yet, 64 usage error.

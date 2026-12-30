@@ -1,0 +1,7 @@
+@page "/signout-everywhere"
+@model MotoRefugio.Web.Pages.SignIn.SignOutEverywhereModel
+<h1>@L["SignOutEverywhereHeading"]</h1>
+<p>@L["SignOutEverywhereConfirm"]</p>
+<form method="post" action="/@Model.Language/signout-everywhere/" asp-antiforgery="true">
+  <button type="submit">@L["SignOutEverywhereButton"]</button>
+</form>

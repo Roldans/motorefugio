@@ -1,0 +1,7 @@
+@model MotoRefugio.Web.Pages.SignIn.SignInFormModel
+<form method="post" action="/@Model.Language/signin/" asp-antiforgery="true">
+  <label for="signin-email">@L["SignInEmailLabel"]</label>
+  <input id="signin-email" name="Email" type="email" value="@Model.Email" maxlength="254" autocomplete="email" required />
+  <input type="hidden" name="Next" value="@Model.Next" />
+  <button type="submit">@L["SignInSubmit"]</button>
+</form>

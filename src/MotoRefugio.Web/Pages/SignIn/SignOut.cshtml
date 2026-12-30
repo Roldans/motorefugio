@@ -1,0 +1,7 @@
+@page "/signout"
+@model MotoRefugio.Web.Pages.SignIn.SignOutModel
+<h1>@L["SignOutHeading"]</h1>
+<p>@L["SignOutConfirm"]</p>
+<form method="post" action="/@Model.Language/signout/" asp-antiforgery="true">
+  <button type="submit">@L["SignOutButton"]</button>
+</form>

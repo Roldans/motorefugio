@@ -180,7 +180,7 @@ public class EmailRendererTests : IClassFixture<WebApplicationFactory<Program>>
 
     [Theory]
     [InlineData("../secret")]
-    [InlineData("Preview")]
+    [InlineData("pre view")]
     [InlineData("a/b")]
     public async Task Render_BadTemplateIdThrows(string id)
     {

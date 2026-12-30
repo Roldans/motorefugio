@@ -287,6 +287,114 @@ namespace MotoRefugio.Web.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MotoRefugio.Web.Data.Entities.Session", b =>
+                {
+                    b.Property<string>("Key")
+                        .HasMaxLength(43)
+                        .HasColumnType("character varying(43)")
+                        .HasColumnName("key");
+
+                    b.Property<long>("AccountId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("account_id");
+
+                    b.Property<DateTimeOffset>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expires_at");
+
+                    b.Property<string>("SignInKind")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("sign_in_kind");
+
+                    b.Property<byte[]>("Ticket")
+                        .IsRequired()
+                        .HasColumnType("bytea")
+                        .HasColumnName("ticket");
+
+                    b.HasKey("Key")
+                        .HasName("pk_session");
+
+                    b.HasIndex("AccountId")
+                        .HasDatabaseName("ix_session_account_id");
+
+                    b.HasIndex("ExpiresAt")
+                        .HasDatabaseName("ix_session_expires_at");
+
+                    b.ToTable("session", t =>
+                        {
+                            t.HasCheckConstraint("ck_session_sign_in_kind", "sign_in_kind IN ('magic', 'email_link')");
+                        });
+                });
+
+            modelBuilder.Entity("MotoRefugio.Web.Data.Entities.SignInLink", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long?>("AccountId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("account_id");
+
+                    b.Property<DateTimeOffset>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expires_at");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("kind");
+
+                    b.Property<string>("PendingEmail")
+                        .HasMaxLength(254)
+                        .HasColumnType("character varying(254)")
+                        .HasColumnName("pending_email");
+
+                    b.Property<string>("TargetPath")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("target_path");
+
+                    b.Property<byte[]>("TokenHash")
+                        .IsRequired()
+                        .HasColumnType("bytea")
+                        .HasColumnName("token_hash");
+
+                    b.Property<DateTimeOffset?>("UsedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("used_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_sign_in_link");
+
+                    b.HasIndex("AccountId")
+                        .HasDatabaseName("ix_sign_in_link_account_id");
+
+                    b.HasIndex("ExpiresAt")
+                        .HasDatabaseName("ix_sign_in_link_expires_at");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique()
+                        .HasDatabaseName("ix_sign_in_link_token_hash");
+
+                    b.HasIndex("UsedAt")
+                        .HasDatabaseName("ix_sign_in_link_used_at");
+
+                    b.ToTable("sign_in_link", t =>
+                        {
+                            t.HasCheckConstraint("ck_sign_in_link_account_or_pending", "(account_id IS NOT NULL AND pending_email IS NULL) OR (kind = 'magic' AND account_id IS NULL AND pending_email IS NOT NULL)");
+
+                            t.HasCheckConstraint("ck_sign_in_link_kind", "kind IN ('magic', 'email_link')");
+
+                            t.HasCheckConstraint("ck_sign_in_link_token_hash_length", "octet_length(token_hash) = 32");
+                        });
+                });
+
             modelBuilder.Entity("MotoRefugio.Web.Data.Entities.SiteSetting", b =>
                 {
                     b.Property<long>("Id")
@@ -329,6 +437,25 @@ namespace MotoRefugio.Web.Data.Migrations
                         .HasForeignKey("LegalTextVersionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("fk_consent_record_legal_text_version_legal_text_version_id");
+                });
+
+            modelBuilder.Entity("MotoRefugio.Web.Data.Entities.Session", b =>
+                {
+                    b.HasOne("MotoRefugio.Web.Data.Entities.Account", null)
+                        .WithMany()
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_session_account_account_id");
+                });
+
+            modelBuilder.Entity("MotoRefugio.Web.Data.Entities.SignInLink", b =>
+                {
+                    b.HasOne("MotoRefugio.Web.Data.Entities.Account", null)
+                        .WithMany()
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasConstraintName("fk_sign_in_link_account_account_id");
                 });
 #pragma warning restore 612, 618
         }

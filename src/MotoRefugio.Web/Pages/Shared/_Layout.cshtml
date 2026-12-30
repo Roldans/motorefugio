@@ -12,6 +12,18 @@
 <body>
   <header>
     <a href="/@lang/">@L["SiteName"]</a>
+    <nav aria-label="@L["AccountNavLabel"]">
+      @if (User.Identity?.IsAuthenticated == true)
+      {
+        <form method="post" action="/@lang/signout/" asp-antiforgery="true">
+          <button type="submit">@L["SignOutButton"]</button>
+        </form>
+      }
+      else
+      {
+        <a href="/@lang/signin/">@L["SignInLink"]</a>
+      }
+    </nav>
   </header>
   <main>
     @RenderBody()

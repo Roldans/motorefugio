@@ -179,6 +179,10 @@ public static class OptionsRegistration
             .Configure(o => o.ProofDays = AppSettings.ReadNullableInt(configuration, "Retention:ProofDays", null))
             .ValidateOnStart();
         services.AddSingleton<IValidateOptions<RetentionOptions>, AppSettingsValidateOptions>();
+        services.AddOptions<RateLimitingOptions>()
+            .Bind(configuration.GetSection(RateLimitingOptions.SectionName))
+            .Validate(o => o.IsValid(), "RateLimiting values must all be at least 1.")
+            .ValidateOnStart();
         return services;
     }
 }
