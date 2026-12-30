@@ -9,6 +9,10 @@ them to a file in the repository. Validation messages name the key and never pri
 | `ConnectionStrings:Main` | `ConnectionStrings__Main` | string | none | PostgreSQL connection string | Production start; `check-config` everywhere | yes | Use user secrets locally and `pgpass.conf`. |
 | `Security:AbuseKey` | `Security__AbuseKey` | string | none | at least 32 characters | Production start; `check-config` everywhere | yes | Key for the HMAC that hashes abuse-log keys. |
 | `Email:Sink` | `Email__Sink` | enum | `File` in Development | `File`, `Console`, `InMemory` (case-insensitive) | Outside Development | no | `File` writes `.eml` files under `.mail/`. Any other value is refused. |
+| `Email:OutboxDirectory` | `Email__OutboxDirectory` | string | `.mail/outbox` | path; relative paths resolve against the content root | no | no | Where the `File` sink writes its `.eml` files. Keep it inside the gitignored `.mail/`. |
+| `Email:FromAddress` | `Email__FromAddress` | string | `no-reply@example.invalid` | one email address | no | no | The From address. Placeholder until the sending domain is decided. |
+| `Email:ContactAddress` | `Email__ContactAddress` | string | none | one email address, for example `contact@example.invalid` | when an email is rendered | no | Project contact shown in every email footer. Not checked at startup. |
+| `Email:PublicBaseUrl` | `Email__PublicBaseUrl` | string | none | absolute URL without a path, for example `http://localhost:5000` in Development | when an email is rendered | no | Base of the links in emails, such as the privacy notice. Not checked at startup. |
 | `Jobs:Enabled` | `Jobs__Enabled` | bool | `true` | `true`, `false` | no | no | Switches the in-process background jobs. |
 | `Jobs:RetentionMinutes` | `Jobs__RetentionMinutes` | int | `60` | 1 or more | no | no | Interval of the retention job. |
 | `Jobs:RelaySeconds` | `Jobs__RelaySeconds` | int | `60` | 1 or more | no | no | Interval of the mail relay job. |

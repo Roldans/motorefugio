@@ -88,8 +88,8 @@ email files, the retention-job framework and the moderator gate. Every user stor
 
 ### Email files
 
-- [ ] T023 Implement `IEmailSender` with `FileEmailSender` (MimeKit message written as `.eml` to `./.mail/outbox/`, one-line console summary without the address), `ConsoleEmailSender` and `InMemoryEmailSender` in `src/MotoRefugio.Web/Mail/`; every message gets `Auto-Submitted: auto-generated`; sink chosen by `Email:Sink`
-- [ ] T024 Implement Razor email rendering to string in the recipient's `InterfaceLanguage` in `src/MotoRefugio.Web/Mail/EmailRenderer.cs`, the shared footer `src/MotoRefugio.Web/Emails/_Footer.cshtml` (privacy notice, project contact; the account page with export and delete only in emails to the holder of an existing account, never in E17 `account_deleted` nor in emails whose recipient has no account; unsubscribe link for notification emails), and the transactional/notification kind check that suppresses notification emails when `Account.NotificationsOptOut` (data-model.md Account.NotificationsOptOut) is set (contracts/emails.md rules 1, 5)
+- [x] T023 Implement `IEmailSender` with `FileEmailSender` (MimeKit message written as `.eml` to `./.mail/outbox/`, one-line console summary without the address), `ConsoleEmailSender` and `InMemoryEmailSender` in `src/MotoRefugio.Web/Mail/`; every message gets `Auto-Submitted: auto-generated`; sink chosen by `Email:Sink`
+- [x] T024 Implement Razor email rendering to string in the recipient's `InterfaceLanguage` in `src/MotoRefugio.Web/Mail/EmailRenderer.cs`, the shared footer `src/MotoRefugio.Web/Emails/_Footer.cshtml` (privacy notice, project contact; the account page with export and delete only in emails to the holder of an existing account, never in E17 `account_deleted` nor in emails whose recipient has no account; unsubscribe link for notification emails), and the transactional/notification kind check that suppresses notification emails when `Account.NotificationsOptOut` (data-model.md Account.NotificationsOptOut) is set (contracts/emails.md rules 1, 5)
 
 ### Sessions and sign-in
 

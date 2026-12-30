@@ -1,0 +1,12 @@
+@model EmailViewModel
+<hr>
+<p>@L["EmailFooterPrivacy"]: <a href="@Model.PrivacyUrl">@Model.PrivacyUrl</a></p>
+<p>@L["EmailFooterContact"]: @Model.ContactAddress</p>
+@if (Model.AccountUrl is not null)
+{
+    <p>@L["EmailFooterAccount"]: <a href="@Model.AccountUrl">@Model.AccountUrl</a></p>
+}
+@if (Model.UnsubscribeUrl is not null)
+{
+    <p>@L["EmailFooterUnsubscribe"]: <a href="@Model.UnsubscribeUrl">@Model.UnsubscribeUrl</a></p>
+}

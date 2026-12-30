@@ -7,6 +7,7 @@ using MotoRefugio.Web.Cli;
 using MotoRefugio.Web.Configuration;
 using MotoRefugio.Web.Data;
 using MotoRefugio.Web.Domain;
+using MotoRefugio.Web.Mail;
 using MotoRefugio.Web.Web;
 
 if (CommandRunner.IsVerb(args))
@@ -39,6 +40,8 @@ builder.Services.AddDbContext<AppDbContext>((services, options) =>
     options.UseNpgsql(services.GetRequiredService<IConfiguration>().GetConnectionString("Main")));
 builder.Services.AddDataProtection().PersistKeysToDbContext<AppDbContext>();
 builder.Services.AddAppAntiforgery();
+builder.Services.AddEmailSender();
+builder.Services.AddSingleton<EmailRenderer>();
 
 var app = builder.Build();
 app.UseSecurityHeaders();
