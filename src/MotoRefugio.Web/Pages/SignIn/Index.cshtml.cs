@@ -90,7 +90,7 @@ public sealed class IndexModel(
     {
         try
         {
-            var account = await db.Set<Account>().AsNoTracking()
+            var account = await db.Set<Data.Entities.Account>().AsNoTracking()
                 .FirstOrDefaultAsync(a => a.Email.ToLower() == email, ct);
             var token = account is null
                 ? await links.CreateMagicForNewEmailAsync(email, routeLanguage, ct)

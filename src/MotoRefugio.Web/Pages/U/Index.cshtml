@@ -1,0 +1,13 @@
+@page "/u/{token}"
+@model MotoRefugio.Web.Pages.U.IndexModel
+@if (Model.Valid)
+{
+  <h1>@L["UnsubscribeDoneHeading"]</h1>
+  <p>@L["UnsubscribeDoneBody"]</p>
+  <p><a href="/@Model.Language/account/notifications/">@L["UnsubscribeResubscribeLink"]</a></p>
+}
+else
+{
+  <h1>@L["UnsubscribeInvalidHeading"]</h1>
+  <p>@L["UnsubscribeInvalidBody"]</p>
+}

@@ -14,7 +14,13 @@ public class ThirdPartyOriginTests(AppFactory factory) : IClassFixture<AppFactor
 {
     private const string SiteCss = "/static/css/site.css";
 
-    private static readonly Dictionary<string, HttpStatusCode> ExpectedStatus = new(StringComparer.Ordinal);
+    // Pages that need a session answer a signed-out GET with a redirect to the sign-in page.
+    private static readonly Dictionary<string, HttpStatusCode> ExpectedStatus = new(StringComparer.Ordinal)
+    {
+        ["/en/account/notifications"] = HttpStatusCode.Redirect,
+        ["/es/account/notifications"] = HttpStatusCode.Redirect,
+        ["/it/account/notifications"] = HttpStatusCode.Redirect,
+    };
 
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 

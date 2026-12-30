@@ -41,4 +41,14 @@
   <data name="EmailMagicLinkIntro" xml:space="preserve"><value>Usa este enlace para entrar en MotoRefugio:</value></data>
   <data name="EmailMagicLinkValidity" xml:space="preserve"><value>El enlace funciona una sola vez y caduca en 15 minutos.</value></data>
   <data name="EmailMagicLinkIgnore" xml:space="preserve"><value>Si no lo has pedido tú, puedes ignorar este correo.</value></data>
+  <data name="UnsubscribeDoneHeading" xml:space="preserve"><value>Ya no recibirás notificaciones</value></data>
+  <data name="UnsubscribeDoneBody" xml:space="preserve"><value>Hemos desactivado los correos de notificación de tu cuenta. Seguirás recibiendo los correos sobre tu cuenta y el acceso.</value></data>
+  <data name="UnsubscribeResubscribeLink" xml:space="preserve"><value>Volver a activar las notificaciones</value></data>
+  <data name="UnsubscribeInvalidHeading" xml:space="preserve"><value>Este enlace no es válido</value></data>
+  <data name="UnsubscribeInvalidBody" xml:space="preserve"><value>El enlace está incompleto o dañado. No se ha cambiado nada. Inicia sesión y usa los ajustes de notificaciones.</value></data>
+  <data name="NotificationsHeading" xml:space="preserve"><value>Correos de notificación</value></data>
+  <data name="NotificationsOnState" xml:space="preserve"><value>Recibes correos de notificación.</value></data>
+  <data name="NotificationsOffState" xml:space="preserve"><value>Los correos de notificación están desactivados.</value></data>
+  <data name="NotificationsStopButton" xml:space="preserve"><value>Dejar de recibir notificaciones</value></data>
+  <data name="NotificationsResubscribeButton" xml:space="preserve"><value>Activar las notificaciones</value></data>
 </root>

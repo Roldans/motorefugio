@@ -49,6 +49,8 @@ builder.Services.AddAppAuthentication();
 builder.Services.AddAppRateLimiting();
 builder.Services.AddSingleton<TargetRouteTable>();
 builder.Services.AddScoped<SignInLinkService>();
+builder.Services.AddSingleton<UnsubscribeTokens>();
+builder.Services.AddScoped<EmailLinkFactory>();
 builder.Services.AddScoped<ActivityTracker>();
 builder.Services.AddScoped<AbuseLog>();
 builder.Services.AddSingleton<PendingSignup>();

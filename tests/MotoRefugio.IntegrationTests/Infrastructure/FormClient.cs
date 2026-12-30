@@ -23,6 +23,12 @@ public sealed partial class FormClient : IDisposable
 
     public Task<HttpResponseMessage> GetAsync(string url, CancellationToken ct) => _http.GetAsync(url, ct);
 
+    public async Task<HttpResponseMessage> HeadAsync(string url, CancellationToken ct)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Head, url);
+        return await _http.SendAsync(request, ct);
+    }
+
     public async Task<string> GetTokenAsync(string formPageUrl, CancellationToken ct)
     {
         using var page = await _http.GetAsync(formPageUrl, ct);
@@ -51,6 +57,10 @@ public sealed partial class FormClient : IDisposable
         using var content = new FormUrlEncodedContent(fields);
         return await _http.PostAsync(postUrl, content, ct);
     }
+
+    // Posts the content as is, with no antiforgery token and no field added; for one-click and other token-less posts.
+    public Task<HttpResponseMessage> PostRawAsync(string url, HttpContent content, CancellationToken ct)
+        => _http.PostAsync(url, content, ct);
 
     public static string? ExtractToken(string html)
     {

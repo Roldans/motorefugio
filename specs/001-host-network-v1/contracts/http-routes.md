@@ -68,7 +68,7 @@ unless marked public. Every signed-in POST updates `last_activity_on`.
 | GET | `/{lang}/account/export.json` | session | Download all own data (JSON, `Content-Disposition: attachment`) | FR-008 |
 | GET | `/{lang}/account/delete/` | session | Confirmation page listing what will be deleted | FR-009 |
 | POST | `/{lang}/account/delete/` | session | **One confirmation** → full cascade (data-model.md), sign out, confirmation page | FR-009, FR-010 |
-| POST | `/{lang}/account/notifications/` | session | Opt in or out of notification emails | Inventory |
+| GET, POST | `/{lang}/account/notifications/` | session | Shows whether notification emails are on; POST opts in or out (also the resubscribe target of `/u/`) | Inventory, FR-055 |
 
 ## Host (session + host)
 
