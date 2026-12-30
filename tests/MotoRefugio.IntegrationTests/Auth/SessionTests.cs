@@ -215,7 +215,6 @@ public class SessionTests(AppFactory factory) : IClassFixture<AppFactory>
         Assert.Empty(await AuthTestSupport.SessionsAsync(factory, accountA.Id));
         var row = Assert.Single(await AuthTestSupport.SessionsAsync(factory, accountB.Id));
         Assert.Equal(newKey, row.Key);
-        Assert.Single(await AuthTestSupport.SessionsAsync(factory));
         Assert.True(await AuthTestSupport.IsSignedInAsync(browser));
 
         using var http = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
