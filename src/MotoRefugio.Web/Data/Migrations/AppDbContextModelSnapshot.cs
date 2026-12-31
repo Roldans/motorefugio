@@ -159,6 +159,50 @@ namespace MotoRefugio.Web.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MotoRefugio.Web.Data.Entities.City", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<decimal>("Lat")
+                        .HasPrecision(7, 4)
+                        .HasColumnType("numeric(7,4)")
+                        .HasColumnName("lat");
+
+                    b.Property<decimal>("Lon")
+                        .HasPrecision(7, 4)
+                        .HasColumnType("numeric(7,4)")
+                        .HasColumnName("lon");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name");
+
+                    b.Property<long>("RegionId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("region_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_city");
+
+                    b.HasIndex("RegionId", "Name")
+                        .IsUnique()
+                        .HasDatabaseName("ix_city_region_id_name");
+
+                    b.ToTable("city", t =>
+                        {
+                            t.HasCheckConstraint("ck_city_lat_range", "lat BETWEEN -90 AND 90");
+
+                            t.HasCheckConstraint("ck_city_lon_range", "lon BETWEEN -180 AND 180");
+                        });
+                });
+
             modelBuilder.Entity("MotoRefugio.Web.Data.Entities.ConsentRecord", b =>
                 {
                     b.Property<long>("Id")
@@ -335,6 +379,187 @@ namespace MotoRefugio.Web.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MotoRefugio.Web.Data.Entities.Listing", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<bool>("BikeSpace")
+                        .HasColumnType("boolean")
+                        .HasColumnName("bike_space");
+
+                    b.Property<long>("CityId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("city_id");
+
+                    b.Property<long>("HostId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("host_id");
+
+                    b.Property<string>("HouseRules")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("house_rules");
+
+                    b.Property<short>("MaxNights")
+                        .HasColumnType("smallint")
+                        .HasColumnName("max_nights");
+
+                    b.Property<short>("MaxPeople")
+                        .HasColumnType("smallint")
+                        .HasColumnName("max_people");
+
+                    b.Property<bool>("OffersRoom")
+                        .HasColumnType("boolean")
+                        .HasColumnName("offers_room");
+
+                    b.Property<bool>("OffersSofa")
+                        .HasColumnType("boolean")
+                        .HasColumnName("offers_sofa");
+
+                    b.Property<bool>("OffersTent")
+                        .HasColumnType("boolean")
+                        .HasColumnName("offers_tent");
+
+                    b.Property<string>("RejectionReason")
+                        .HasColumnType("text")
+                        .HasColumnName("rejection_reason");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("status");
+
+                    b.HasKey("Id")
+                        .HasName("pk_listing");
+
+                    b.HasIndex("CityId")
+                        .HasDatabaseName("ix_listing_city_id");
+
+                    b.HasIndex("HostId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_listing_host_id");
+
+                    b.ToTable("listing", t =>
+                        {
+                            t.HasCheckConstraint("ck_listing_max_nights", "max_nights BETWEEN 1 AND 7");
+
+                            t.HasCheckConstraint("ck_listing_max_people", "max_people BETWEEN 1 AND 5");
+
+                            t.HasCheckConstraint("ck_listing_offers_something", "offers_sofa OR offers_room OR offers_tent");
+
+                            t.HasCheckConstraint("ck_listing_rejection_reason", "status <> 'rejected' OR (rejection_reason IS NOT NULL AND rejection_reason ~ '[^[:space:]]')");
+
+                            t.HasCheckConstraint("ck_listing_status", "status IN ('pending', 'approved', 'rejected', 'paused')");
+                        });
+                });
+
+            modelBuilder.Entity("MotoRefugio.Web.Data.Entities.ModeratorDecision", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("action");
+
+                    b.Property<DateTimeOffset>("DecidedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("decided_at");
+
+                    b.Property<string>("Reason")
+                        .HasColumnType("text")
+                        .HasColumnName("reason");
+
+                    b.Property<Guid?>("SubjectPublicId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("subject_public_id");
+
+                    b.Property<string>("TargetLabel")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("target_label");
+
+                    b.HasKey("Id")
+                        .HasName("pk_moderator_decision");
+
+                    b.HasIndex("DecidedAt")
+                        .HasDatabaseName("ix_moderator_decision_decided_at");
+
+                    b.ToTable("moderator_decision", t =>
+                        {
+                            t.HasCheckConstraint("ck_moderator_decision_action", "action IN ('approve', 'reject', 'remove_listing', 'remove_reference', 'delete_user', 'switch_open', 'switch_close')");
+
+                            t.HasCheckConstraint("ck_moderator_decision_reason", "action IN ('approve', 'switch_open', 'switch_close') OR (reason IS NOT NULL AND reason ~ '[^[:space:]]')");
+                        });
+                });
+
+            modelBuilder.Entity("MotoRefugio.Web.Data.Entities.Region", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("code");
+
+                    b.Property<string>("Country")
+                        .IsRequired()
+                        .HasMaxLength(2)
+                        .HasColumnType("character varying(2)")
+                        .HasColumnName("country");
+
+                    b.Property<bool>("IsOpen")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_open");
+
+                    b.Property<string>("NameEn")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name_en");
+
+                    b.Property<string>("NameEs")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name_es");
+
+                    b.Property<string>("NameIt")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name_it");
+
+                    b.HasKey("Id")
+                        .HasName("pk_region");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_region_code");
+
+                    b.ToTable("region", t =>
+                        {
+                            t.HasCheckConstraint("ck_region_country", "country IN ('ES', 'IT')");
+                        });
+                });
+
             modelBuilder.Entity("MotoRefugio.Web.Data.Entities.Session", b =>
                 {
                     b.Property<string>("Key")
@@ -471,6 +696,16 @@ namespace MotoRefugio.Web.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MotoRefugio.Web.Data.Entities.City", b =>
+                {
+                    b.HasOne("MotoRefugio.Web.Data.Entities.Region", null)
+                        .WithMany()
+                        .HasForeignKey("RegionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_city_region_region_id");
+                });
+
             modelBuilder.Entity("MotoRefugio.Web.Data.Entities.ConsentRecord", b =>
                 {
                     b.HasOne("MotoRefugio.Web.Data.Entities.Account", null)
@@ -494,6 +729,23 @@ namespace MotoRefugio.Web.Data.Migrations
                         .HasForeignKey("RecipientAccountId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .HasConstraintName("fk_email_failure_account_recipient_account_id");
+                });
+
+            modelBuilder.Entity("MotoRefugio.Web.Data.Entities.Listing", b =>
+                {
+                    b.HasOne("MotoRefugio.Web.Data.Entities.City", null)
+                        .WithMany()
+                        .HasForeignKey("CityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_listing_city_city_id");
+
+                    b.HasOne("MotoRefugio.Web.Data.Entities.Account", null)
+                        .WithMany()
+                        .HasForeignKey("HostId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_listing_account_host_id");
                 });
 
             modelBuilder.Entity("MotoRefugio.Web.Data.Entities.Session", b =>

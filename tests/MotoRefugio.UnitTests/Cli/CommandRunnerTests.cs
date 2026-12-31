@@ -28,16 +28,6 @@ public class CommandRunnerTests
     }
 
     [Theory]
-    [InlineData("load-cities", "cities.csv")]
-    public void KnownVerbs_ReachTheirHandler(params string[] args)
-    {
-        var r = Run("Development", null, args);
-        Assert.Equal(CommandRunner.NotImplemented, r.Code);
-        Assert.Contains("not implemented yet", r.Err);
-        Assert.DoesNotContain("example.invalid", r.Err);
-    }
-
-    [Theory]
     [InlineData("Production")]
     [InlineData("production")]
     [InlineData("Prod")]
@@ -59,6 +49,7 @@ public class CommandRunnerTests
     [Theory]
     [InlineData("seed-synthetic")]
     [InlineData("set-moderator", "someone@example.invalid")]
+    [InlineData("load-cities", "cities.csv")]
     public void DatabaseVerbs_WithoutAConnectionString_ExitOneNamingTheKey(params string[] args)
     {
         var r = Run("Development", null, args);

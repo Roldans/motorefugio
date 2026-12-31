@@ -75,6 +75,11 @@ public static class CommandRunner
             return SetModerator.RunVerb(args[1], config, stdout, stderr);
         }
 
+        if (entry.Verb == "load-cities")
+        {
+            return LoadCities.RunVerb(args[1], config, stdout, stderr);
+        }
+
         stderr.WriteLine($"'{entry.Verb}' is not implemented yet (task {entry.Task}).");
         return NotImplemented;
     }
