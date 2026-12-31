@@ -7,7 +7,7 @@
 # Paths skipped by the content rules, anchored to the repo root: a trailing / is a directory prefix, otherwise an exact path.
 CONTENT_EXCLUDES=".git/ .claude/scripts/ bin/ obj/ scripts/repo-scan.sh scripts/repo-scan.ps1"
 # Extra paths skipped by the email rule only.
-EMAIL_EXCLUDES=".specify/ kingdom.config.json"
+EMAIL_EXCLUDES=".specify/ kingdom.config.json src/MotoRefugio.Web/wwwroot/vendor/CHECKSUMS.sha256"
 # The email rule matches ASCII addresses only; non-ASCII local parts are a known false negative.
 EMAIL_RE='[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
 

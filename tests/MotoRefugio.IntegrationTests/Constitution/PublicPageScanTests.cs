@@ -38,7 +38,8 @@ public partial class PublicPageScanTests(AppFactory factory) : IClassFixture<App
             return value;
         }
 
-        var approvedCity = await AddPlantedCityAsync(Plant);
+        // An approved city's centre is public on the browse map (FR-020), so only the hidden city's coordinates are planted.
+        var approvedCity = await ListingTestSupport.AddCityAsync(factory);
         var hiddenCity = await AddPlantedCityAsync(Plant);
         _ = await AuthTestSupport.AddAccountAsync(factory, b => b.AsModerator().WithEmail(Plant(Synthetic.Email(), "email")));
         var approvedHost = await AuthTestSupport.AddAccountAsync(factory, b => b.WithEmail(Plant(Synthetic.Email(), "email")));

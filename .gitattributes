@@ -11,3 +11,8 @@
 *.ico binary
 *.woff binary
 *.woff2 binary
+*.pbf binary
+
+# Vendored third-party files must stay byte-identical (checksums in CHECKSUMS.sha256)
+src/MotoRefugio.Web/wwwroot/vendor/** -text
+src/MotoRefugio.Web/wwwroot/tiles/** -text
