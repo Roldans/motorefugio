@@ -47,6 +47,13 @@ them to a file in the repository. Validation messages name the key and never pri
   variables instead.
   The remaining `check-config` checks in the jobs contract (SMTP allowlist, `Site:Private`, template origins) arrive
   with the tasks that introduce those features.
+- **`run-job retention`** runs the retention rules once and prints `Retention run: rule7=N rule8=N rule9=N`. It needs
+  `ConnectionStrings:Main` (exit 1 naming the key otherwise) and exits 4 with only the exception type on a database
+  failure. A lease held by another runner prints `skipped (lease held)` and exits 0. `run-job relay` exits 3: the relay
+  job is not implemented yet (task T086).
+- **Startup gate.** With `Jobs:Enabled` true the host runs the retention job once before it serves requests, and a
+  lease or database failure stops startup (fail closed), while a failing rule is logged (rule number and exception
+  type) and the host starts; a timer then repeats it every `Jobs:RetentionMinutes`. With `Jobs:Enabled` false neither runs.
 
 **Logging.** The sign-in link token travels in the request path (`/s/{token}`), so the code raises the
 `Microsoft.AspNetCore.Hosting.Diagnostics` category (the "Request starting" line that prints the path) to Warning.

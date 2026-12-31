@@ -41,12 +41,16 @@ public static class Clock
     public static IServiceCollection AddClock(
         this IServiceCollection services, IConfiguration configuration, IHostEnvironment environment)
     {
+        services.AddSingleton(CreateProvider(configuration, environment.IsDevelopment()));
+        return services;
+    }
+
+    public static TimeProvider CreateProvider(IConfiguration configuration, bool isDevelopment)
+    {
         var offsetDays = AppSettings.ReadInt(configuration, "Clock:OffsetDays", 0);
-        TimeProvider provider = environment.IsDevelopment() && offsetDays != 0
+        return isDevelopment && offsetDays != 0
             ? new OffsetTimeProvider(TimeProvider.System, offsetDays)
             : TimeProvider.System;
-        services.AddSingleton(provider);
-        return services;
     }
 
     private static TimeZoneInfo FindMadrid()

@@ -25,7 +25,7 @@ public class EmailRendererTests : IClassFixture<WebApplicationFactory<Program>>
 
     private readonly WebApplicationFactory<Program> _factory;
 
-    public EmailRendererTests(WebApplicationFactory<Program> factory) => _factory = factory;
+    public EmailRendererTests(WebApplicationFactory<Program> factory) => _factory = factory.WithWebHostBuilder(b => b.UseSetting("Jobs:Enabled", "false"));
 
     private EmailRenderer Renderer() => new(
         _factory.Services.GetRequiredService<IRazorViewEngine>(),

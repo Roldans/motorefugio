@@ -29,8 +29,6 @@ public class CommandRunnerTests
 
     [Theory]
     [InlineData("seed-synthetic")]
-    [InlineData("run-job", "retention")]
-    [InlineData("run-job", "relay")]
     [InlineData("set-moderator", "someone@example.invalid")]
     [InlineData("load-cities", "cities.csv")]
     public void KnownVerbs_ReachTheirHandler(params string[] args)
@@ -39,6 +37,35 @@ public class CommandRunnerTests
         Assert.Equal(CommandRunner.NotImplemented, r.Code);
         Assert.Contains("not implemented yet", r.Err);
         Assert.DoesNotContain("example.invalid", r.Err);
+    }
+
+    [Fact]
+    public void RunJobRelay_IsNotImplementedAndNamesTheTask()
+    {
+        var r = Run("Development", null, "run-job", "relay");
+        Assert.Equal(CommandRunner.NotImplemented, r.Code);
+        Assert.Contains("T086", r.Err);
+    }
+
+    [Fact]
+    public void RunJobRetention_WithoutAConnectionString_ExitsOneNamingTheKey()
+    {
+        var r = Run("Development", null, "run-job", "retention");
+        Assert.Equal(CommandRunner.ConfigInvalid, r.Code);
+        Assert.Contains("ConnectionStrings:Main", r.Err);
+    }
+
+    [Fact]
+    public void RunJobRetention_WithAnUnreachableDatabase_ExitsWithDatabaseErrorAndDoesNotEchoTheSettings()
+    {
+        var settings = new Dictionary<string, string?>
+        {
+            ["ConnectionStrings:Main"] = "Host=127.0.0.1;Port=1;Database=x;Username=SENTINELUSER;Timeout=1;Command Timeout=1",
+        };
+        var r = Run("Development", settings, "run-job", "retention");
+        Assert.Equal(CommandRunner.DatabaseError, r.Code);
+        Assert.DoesNotContain("SENTINEL", r.Err + r.Out);
+        Assert.DoesNotContain("127.0.0.1", r.Err + r.Out);
     }
 
     [Fact]

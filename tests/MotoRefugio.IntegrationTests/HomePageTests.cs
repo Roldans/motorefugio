@@ -8,7 +8,7 @@ public class HomePageTests : IClassFixture<WebApplicationFactory<Program>>
 {
     private readonly WebApplicationFactory<Program> _factory;
 
-    public HomePageTests(WebApplicationFactory<Program> factory) => _factory = factory;
+    public HomePageTests(WebApplicationFactory<Program> factory) => _factory = factory.WithWebHostBuilder(b => b.UseSetting("Jobs:Enabled", "false"));
 
     [Fact]
     public async Task GetHomePage_ReturnsOk()

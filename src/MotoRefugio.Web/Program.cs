@@ -8,6 +8,7 @@ using MotoRefugio.Web.Cli;
 using MotoRefugio.Web.Configuration;
 using MotoRefugio.Web.Data;
 using MotoRefugio.Web.Domain;
+using MotoRefugio.Web.Jobs;
 using MotoRefugio.Web.Mail;
 using MotoRefugio.Web.Web;
 
@@ -54,6 +55,7 @@ builder.Services.AddScoped<EmailLinkFactory>();
 builder.Services.AddScoped<ActivityTracker>();
 builder.Services.AddScoped<AbuseLog>();
 builder.Services.AddSingleton<PendingSignup>();
+builder.Services.AddJobs();
 
 var app = builder.Build();
 app.UseSecurityHeaders();
@@ -71,6 +73,7 @@ app.MapGet("/", (HttpContext context) =>
     return Results.Redirect("/" + language + "/", permanent: false);
 });
 app.MapRazorPages();
+await StartupGate.RunAsync(app.Services, CancellationToken.None);
 app.Run();
 return 0;
 

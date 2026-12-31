@@ -39,4 +39,33 @@ public class InMemoryEmailSenderTests
 
         Assert.Equal(50, sender.Sent.Count);
     }
+
+    [Fact]
+    public async Task FailNext_ThrowsBeforeRecordingThenSucceeds()
+    {
+        var sender = new InMemoryEmailSender(new FakeTimeProvider());
+        sender.FailNext(2, new TimeoutException());
+        var ct = TestContext.Current.CancellationToken;
+
+        await Assert.ThrowsAsync<TimeoutException>(() => sender.SendAsync(EmailTestSupport.Message(), ct));
+        await Assert.ThrowsAsync<TimeoutException>(() => sender.SendAsync(EmailTestSupport.Message(), ct));
+        await sender.SendAsync(EmailTestSupport.Message("ok"), ct);
+
+        Assert.Equal(["ok"], sender.Sent.Select(m => m.Subject));
+        Assert.Equal(3, sender.AttemptTimes.Count);
+    }
+
+    [Fact]
+    public async Task FailAlways_ThrowsUntilStopFailing()
+    {
+        var sender = new InMemoryEmailSender(new FakeTimeProvider());
+        sender.FailAlways(new TimeoutException());
+        var ct = TestContext.Current.CancellationToken;
+
+        await Assert.ThrowsAsync<TimeoutException>(() => sender.SendAsync(EmailTestSupport.Message(), ct));
+        sender.StopFailing();
+        await sender.SendAsync(EmailTestSupport.Message(), ct);
+
+        Assert.Single(sender.Sent);
+    }
 }

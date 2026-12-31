@@ -6,13 +6,18 @@ namespace MotoRefugio.Web.Mail;
 public static class EmailSenderRegistration
 {
     /// <summary>
-    /// Registers <see cref="IEmailSender"/> for the sink named by Email:Sink (File when unset). A bad value is
+    /// Registers <see cref="IEmailSender"/> (a retrying wrapper) for the sink named by Email:Sink (File when unset). A bad value is
     /// refused by the startup validator; resolving the sender with one throws.
     /// </summary>
     public static IServiceCollection AddEmailSender(this IServiceCollection services)
     {
         services.AddSingleton<InMemoryEmailSender>(sp => new InMemoryEmailSender(sp.GetRequiredService<TimeProvider>()));
-        services.AddSingleton<IEmailSender>(Create);
+        services.AddSingleton<RetryingEmailSender>(sp => new RetryingEmailSender(
+            Create(sp),
+            sp.GetRequiredService<IServiceScopeFactory>(),
+            sp.GetRequiredService<TimeProvider>(),
+            sp.GetRequiredService<ILogger<RetryingEmailSender>>()));
+        services.AddSingleton<IEmailSender>(sp => sp.GetRequiredService<RetryingEmailSender>());
         return services;
     }
 
