@@ -11,7 +11,8 @@ public static class RouteCrawler
 {
     private static readonly string[] Documents = ["privacy_notice", "cookie_notice", "terms", "community_rules"];
 
-    public static List<string> BuildGetUrls(IServiceProvider services, List<string> problems)
+    public static List<string> BuildGetUrls(
+        IServiceProvider services, List<string> problems, IReadOnlyDictionary<string, IReadOnlyList<string>>? overrides = null)
     {
         ArgumentNullException.ThrowIfNull(services);
         ArgumentNullException.ThrowIfNull(problems);
@@ -25,15 +26,16 @@ public static class RouteCrawler
                 continue;
             }
 
-            urls.UnionWith(Expand(endpoint.RoutePattern, problems));
+            urls.UnionWith(Expand(endpoint.RoutePattern, problems, overrides));
         }
 
         return [.. urls];
     }
 
-    public static IEnumerable<string> ExpandPattern(RoutePattern pattern, List<string> problems) => Expand(pattern, problems);
+    public static IEnumerable<string> ExpandPattern(RoutePattern pattern, List<string> problems) => Expand(pattern, problems, null);
 
-    private static IEnumerable<string> Expand(RoutePattern pattern, List<string> problems)
+    private static IEnumerable<string> Expand(
+        RoutePattern pattern, List<string> problems, IReadOnlyDictionary<string, IReadOnlyList<string>>? overrides)
     {
         var paths = new List<string> { string.Empty };
         foreach (var segment in pattern.PathSegments)
@@ -48,7 +50,7 @@ public static class RouteCrawler
                         variants = [.. variants.Select(v => v + literal.Content)];
                         break;
                     case RoutePatternParameterPart parameter:
-                        var values = ValuesFor(parameter.Name);
+                        var values = overrides is not null && overrides.TryGetValue(parameter.Name, out var custom) ? [.. custom] : ValuesFor(parameter.Name);
                         if (values.Count == 0 && !parameter.IsOptional)
                         {
                             problems.Add($"{pattern.RawText}: no sample value for required parameter '{parameter.Name}'. Add it to ValuesFor.");
@@ -83,6 +85,8 @@ public static class RouteCrawler
         "version" => ["draft"],
         "token" => ["sample"],
         "id" => ["1"],
+        "cityId" => ["0"],
+        "listingId" => ["0"],
         "pseudonym" => ["sample-pseudonym"],
         _ => [],
     };

@@ -145,4 +145,21 @@
   <data name="ConsentsVersionColumn" xml:space="preserve"><value>Versión</value></data>
   <data name="ConsentsAcceptedColumn" xml:space="preserve"><value>Aceptado el</value></data>
   <data name="ConsentsNone" xml:space="preserve"><value>Sin consentimientos registrados.</value></data>
+  <data name="BrowseNavLink" xml:space="preserve"><value>Explorar anfitriones</value></data>
+  <data name="BrowseHeading" xml:space="preserve"><value>Explorar anfitriones</value></data>
+  <data name="BrowseEmpty" xml:space="preserve"><value>Todavía no hay anuncios aprobados.</value></data>
+  <data name="BrowseCountryES" xml:space="preserve"><value>España</value></data>
+  <data name="BrowseCountryIT" xml:space="preserve"><value>Italia</value></data>
+  <data name="BrowseListingsCount" xml:space="preserve"><value>{0} anuncio(s)</value></data>
+  <data name="BrowseHomeLink" xml:space="preserve"><value>Volver a la página de inicio</value></data>
+  <data name="PublicOffersLabel" xml:space="preserve"><value>Qué se ofrece</value></data>
+  <data name="PublicMaxPeopleLabel" xml:space="preserve"><value>Máximo de personas</value></data>
+  <data name="PublicMaxNightsLabel" xml:space="preserve"><value>Máximo de noches</value></data>
+  <data name="PublicBikeSpaceLabel" xml:space="preserve"><value>Espacio para la moto</value></data>
+  <data name="PublicHouseRulesLabel" xml:space="preserve"><value>Normas de la casa</value></data>
+  <data name="PublicRecommendationsLabel" xml:space="preserve"><value>Recomendaciones</value></data>
+  <data name="PublicMaxPeopleSentence" xml:space="preserve"><value>Máximo {0} personas.</value></data>
+  <data name="PublicRequestPlaceholder" xml:space="preserve"><value>Todavía no se pueden enviar solicitudes de alojamiento.</value></data>
+  <data name="PublicViewListing" xml:space="preserve"><value>Ver el anuncio</value></data>
+  <data name="PublicBrowseBack" xml:space="preserve"><value>Volver a la lista de anfitriones</value></data>
 </root>

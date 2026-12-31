@@ -59,6 +59,12 @@ public class ThirdPartyOriginTests(AppFactory factory) : IClassFixture<AppFactor
         ["/en/mod/users/sample-pseudonym/consents"] = HttpStatusCode.Redirect,
         ["/es/mod/users/sample-pseudonym/consents"] = HttpStatusCode.Redirect,
         ["/it/mod/users/sample-pseudonym/consents"] = HttpStatusCode.Redirect,
+        ["/en/cities/0"] = HttpStatusCode.NotFound,
+        ["/en/listings/0"] = HttpStatusCode.NotFound,
+        ["/es/cities/0"] = HttpStatusCode.NotFound,
+        ["/es/listings/0"] = HttpStatusCode.NotFound,
+        ["/it/cities/0"] = HttpStatusCode.NotFound,
+        ["/it/listings/0"] = HttpStatusCode.NotFound,
     };
 
     private static CancellationToken Ct => TestContext.Current.CancellationToken;

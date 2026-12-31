@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
@@ -6,6 +7,7 @@ using Microsoft.Extensions.DependencyInjection;
 using MotoRefugio.IntegrationTests.Infrastructure;
 using MotoRefugio.Web.Data.Entities;
 using MotoRefugio.Web.Domain;
+using MotoRefugio.Web.Listings;
 using MotoRefugio.Web.Mail;
 using Xunit;
 
@@ -24,7 +26,7 @@ public sealed record AllowedChange(Type Entity, string? Property, bool RowAdded 
 public sealed record EmailLinkType(
     string Name, Func<AppFactory, Account, Task<string>> BuildUrl, IReadOnlyList<AllowedChange> Allowed);
 
-public static class EmailLinkTypes
+public static partial class EmailLinkTypes
 {
     private static readonly AllowedChange[] SignInChanges =
     [
@@ -38,6 +40,8 @@ public static class EmailLinkTypes
     [
         new("magic", (f, a) => Link(f, a, SignInKinds.Magic), SignInChanges),
         new("email_link", (f, a) => Link(f, a, SignInKinds.EmailLink), SignInChanges),
+        new("e04_listing_approved", (f, a) => ListingMailLink(f, a, (emails, account, ct) => emails.SendApprovedAsync(account, ct)), SignInChanges),
+        new("e05_listing_rejected", (f, a) => ListingMailLink(f, a, (emails, account, ct) => emails.SendRejectedAsync(account, "Needs more detail.", ct)), SignInChanges),
         new("unsubscribe", Unsubscribe, [AllowedChange.Cell<Account>(nameof(Account.NotificationsOptOut))]),
     ];
 
@@ -47,6 +51,26 @@ public static class EmailLinkTypes
 
     private static async Task<string> Link(AppFactory factory, Account account, string kind)
         => "/s/" + await AuthTestSupport.CreateLinkAsync(factory, account, kind);
+
+    // Sends the real email and returns the path of the sign-in link it carries.
+    private static async Task<string> ListingMailLink(
+        AppFactory factory, Account account, Func<ListingEmails, Account, CancellationToken, Task> send)
+    {
+        var outbox = factory.Services.GetRequiredService<InMemoryEmailSender>();
+        var already = outbox.Sent.Count;
+        using (var scope = factory.Services.CreateScope())
+        {
+            await send(scope.ServiceProvider.GetRequiredService<ListingEmails>(), account, TestContext.Current.CancellationToken);
+        }
+
+        var message = outbox.Sent.Skip(already).Single(m => m.To.Mailboxes.Any(b => b.Address == account.Email));
+        var match = SignInPath().Match(message.HtmlBody ?? string.Empty);
+        Assert.True(match.Success, "The email carries no sign-in link.");
+        return match.Value;
+    }
+
+    [GeneratedRegex("/s/[A-Za-z0-9_-]+", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 2000)]
+    private static partial Regex SignInPath();
 
     private static Task<string> Unsubscribe(AppFactory factory, Account account)
         => Task.FromResult("/u/" + factory.Services.GetRequiredService<UnsubscribeTokens>().Protect(account.PublicId));
@@ -165,13 +189,15 @@ public class EmailLinkNoStateChangeTests(AppFactory factory) : IClassFixture<App
     }
 
     [Fact]
-    public void TheRegistry_ListsMagicEmailLinkAndUnsubscribe()
+    public void TheRegistry_ListsMagicEmailLinkListingMailsAndUnsubscribe()
     {
         var names = EmailLinkTypes.All.Select(t => t.Name).ToList();
 
         Assert.Contains("magic", names);
         Assert.Contains("email_link", names);
         Assert.Contains("unsubscribe", names);
+        Assert.Contains("e04_listing_approved", names);
+        Assert.Contains("e05_listing_rejected", names);
         Assert.Equal(names.Count, names.Distinct(StringComparer.Ordinal).Count());
     }
 

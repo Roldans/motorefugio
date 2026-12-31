@@ -1,0 +1,24 @@
+@page "/browse"
+@model MotoRefugio.Web.Pages.Browse.IndexModel
+<h1>@L["BrowseHeading"]</h1>
+@if (Model.Countries.Count == 0)
+{
+  <p>@L["BrowseEmpty"]</p>
+}
+@foreach (var country in Model.Countries)
+{
+  <section>
+    <h2>@(L["BrowseCountry" + country.Code].ResourceNotFound ? country.Code : L["BrowseCountry" + country.Code].Value)</h2>
+    @foreach (var region in country.Regions)
+    {
+      <h3>@region.Name (@string.Format(System.Globalization.CultureInfo.CurrentCulture, L["BrowseListingsCount"].Value, region.Total))</h3>
+      <ul>
+        @foreach (var city in region.Cities)
+        {
+          <li><a href="/@Model.Language/cities/@city.Id/">@city.Name</a> (@string.Format(System.Globalization.CultureInfo.CurrentCulture, L["BrowseListingsCount"].Value, city.Count))</li>
+        }
+      </ul>
+    }
+  </section>
+}
+<p><a href="/@Model.Language/">@L["BrowseHomeLink"]</a></p>

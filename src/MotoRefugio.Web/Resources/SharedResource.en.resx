@@ -145,4 +145,21 @@
   <data name="ConsentsVersionColumn" xml:space="preserve"><value>Version</value></data>
   <data name="ConsentsAcceptedColumn" xml:space="preserve"><value>Accepted at</value></data>
   <data name="ConsentsNone" xml:space="preserve"><value>No consents recorded.</value></data>
+  <data name="BrowseNavLink" xml:space="preserve"><value>Browse hosts</value></data>
+  <data name="BrowseHeading" xml:space="preserve"><value>Browse hosts</value></data>
+  <data name="BrowseEmpty" xml:space="preserve"><value>There are no approved listings yet.</value></data>
+  <data name="BrowseCountryES" xml:space="preserve"><value>Spain</value></data>
+  <data name="BrowseCountryIT" xml:space="preserve"><value>Italy</value></data>
+  <data name="BrowseListingsCount" xml:space="preserve"><value>{0} listing(s)</value></data>
+  <data name="BrowseHomeLink" xml:space="preserve"><value>Back to the home page</value></data>
+  <data name="PublicOffersLabel" xml:space="preserve"><value>What is offered</value></data>
+  <data name="PublicMaxPeopleLabel" xml:space="preserve"><value>Maximum people</value></data>
+  <data name="PublicMaxNightsLabel" xml:space="preserve"><value>Maximum nights</value></data>
+  <data name="PublicBikeSpaceLabel" xml:space="preserve"><value>Space for the bike</value></data>
+  <data name="PublicHouseRulesLabel" xml:space="preserve"><value>House rules</value></data>
+  <data name="PublicRecommendationsLabel" xml:space="preserve"><value>Recommendations</value></data>
+  <data name="PublicMaxPeopleSentence" xml:space="preserve"><value>Maximum {0} people.</value></data>
+  <data name="PublicRequestPlaceholder" xml:space="preserve"><value>Requests to stay are not available yet.</value></data>
+  <data name="PublicViewListing" xml:space="preserve"><value>View the listing</value></data>
+  <data name="PublicBrowseBack" xml:space="preserve"><value>Back to the list of hosts</value></data>
 </root>

@@ -9,22 +9,26 @@ namespace MotoRefugio.IntegrationTests.Infrastructure;
 // Synthetic geography only: region codes and city names are random so tests never collide in a shared database.
 public static class ListingTestSupport
 {
-    public static async Task<City> AddCityAsync(AppFactory factory, bool regionOpen = true)
+    public static async Task<City> AddCityAsync(AppFactory factory, bool regionOpen = true, string country = "ES", long? regionId = null, decimal lat = 40.4168m, decimal lon = -3.7038m)
     {
         var suffix = Convert.ToHexString(RandomNumberGenerator.GetBytes(4)).ToLowerInvariant();
         var region = new Region
         {
             Code = "T" + suffix,
-            Country = "ES",
+            Country = country,
             NameEs = "Region " + suffix,
             NameIt = "Region " + suffix,
             NameEn = "Region " + suffix,
             IsOpen = regionOpen,
         };
         await using var db = factory.CreateDbContext();
-        db.Add(region);
-        await db.SaveChangesAsync(TestContext.Current.CancellationToken);
-        var city = new City { RegionId = region.Id, Name = "City " + suffix, Lat = 40.4168m, Lon = -3.7038m };
+        if (regionId is null)
+        {
+            db.Add(region);
+            await db.SaveChangesAsync(TestContext.Current.CancellationToken);
+        }
+
+        var city = new City { RegionId = regionId ?? region.Id, Name = "City " + suffix, Lat = lat, Lon = lon };
         db.Add(city);
         await db.SaveChangesAsync(TestContext.Current.CancellationToken);
         return city;
