@@ -14,8 +14,12 @@ public static class ListingTestSupport
         var suffix = Convert.ToHexString(RandomNumberGenerator.GetBytes(4)).ToLowerInvariant();
         var region = new Region
         {
-            Code = "T" + suffix, Country = "ES", NameEs = "Region " + suffix, NameIt = "Region " + suffix,
-            NameEn = "Region " + suffix, IsOpen = regionOpen,
+            Code = "T" + suffix,
+            Country = "ES",
+            NameEs = "Region " + suffix,
+            NameIt = "Region " + suffix,
+            NameEn = "Region " + suffix,
+            IsOpen = regionOpen,
         };
         await using var db = factory.CreateDbContext();
         db.Add(region);
@@ -30,8 +34,13 @@ public static class ListingTestSupport
     {
         var listing = new Listing
         {
-            HostId = hostId, CityId = cityId, OffersSofa = true, MaxPeople = 2, MaxNights = 3,
-            HouseRules = "Quiet after ten.", Status = ListingStatuses.Pending,
+            HostId = hostId,
+            CityId = cityId,
+            OffersSofa = true,
+            MaxPeople = 2,
+            MaxNights = 3,
+            HouseRules = "Quiet after ten.",
+            Status = ListingStatuses.Pending,
         };
         configure?.Invoke(listing);
         return listing;
