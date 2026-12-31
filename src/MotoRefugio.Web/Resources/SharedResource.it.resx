@@ -55,4 +55,28 @@
   <data name="ModerationHeading" xml:space="preserve"><value>Area di moderazione</value></data>
   <data name="ModerationIntro" xml:space="preserve"><value>Gli strumenti di moderazione appariranno qui.</value></data>
   <data name="SignInModeratorNeedsMagicLink" xml:space="preserve"><value>Le pagine di moderazione richiedono un nuovo link di accesso. Richiedi un link qui sotto e aprilo per continuare.</value></data>
+  <data name="SignupHeading" xml:space="preserve"><value>Crea il tuo account</value></data>
+  <data name="SignupIntro" xml:space="preserve"><value>Il tuo indirizzo email è confermato. Scegli uno pseudonimo e accetta le condizioni per finire.</value></data>
+  <data name="SignupErrorsSummary" xml:space="preserve"><value>Alcuni campi richiedono la tua attenzione.</value></data>
+  <data name="PseudonymLabel" xml:space="preserve"><value>Pseudonimo</value></data>
+  <data name="PseudonymHelp" xml:space="preserve"><value>Da 3 a 30 caratteri. Non usare il tuo nome, un indirizzo email o un telefono.</value></data>
+  <data name="PseudonymError" xml:space="preserve"><value>Scegli un altro pseudonimo: da 3 a 30 caratteri, senza @, meno di 7 cifre e non già in uso.</value></data>
+  <data name="SpokenLanguagesLabel" xml:space="preserve"><value>Lingue che parli</value></data>
+  <data name="SpokenLanguagesError" xml:space="preserve"><value>Scegli almeno una lingua.</value></data>
+  <data name="InterfaceLanguageLabel" xml:space="preserve"><value>Lingua dell'interfaccia</value></data>
+  <data name="InterfaceLanguageError" xml:space="preserve"><value>Scegli una lingua disponibile.</value></data>
+  <data name="ConsentOver18" xml:space="preserve"><value>Ho almeno 18 anni.</value></data>
+  <data name="ConsentPrivacyBefore" xml:space="preserve"><value>Ho letto e accetto la nostra</value></data>
+  <data name="ConsentTermsBefore" xml:space="preserve"><value>Accetto i</value></data>
+  <data name="ConsentTermsLink" xml:space="preserve"><value>termini di utilizzo</value></data>
+  <data name="ConsentRequired" xml:space="preserve"><value>Questa casella deve essere spuntata.</value></data>
+  <data name="SignupSubmit" xml:space="preserve"><value>Crea account</value></data>
+  <data name="AccountHeading" xml:space="preserve"><value>Il tuo account</value></data>
+  <data name="AccountEmailLabel" xml:space="preserve"><value>Indirizzo email</value></data>
+  <data name="AccountListingHeading" xml:space="preserve"><value>Il tuo annuncio</value></data>
+  <data name="AccountNoListing" xml:space="preserve"><value>Non hai ancora nessun annuncio.</value></data>
+  <data name="AccountEditLink" xml:space="preserve"><value>Modifica il tuo profilo</value></data>
+  <data name="AccountEditHeading" xml:space="preserve"><value>Modifica il tuo profilo</value></data>
+  <data name="AccountEditSave" xml:space="preserve"><value>Salva le modifiche</value></data>
+  <data name="AccountBackLink" xml:space="preserve"><value>Torna al tuo account</value></data>
 </root>

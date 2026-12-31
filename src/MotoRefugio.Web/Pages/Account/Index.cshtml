@@ -1,0 +1,26 @@
+@page "/account"
+@model MotoRefugio.Web.Pages.Account.IndexModel
+@using MotoRefugio.Web.Accounts
+@{
+  var account = Model.Account!;
+}
+<h1>@L["AccountHeading"]</h1>
+<dl>
+  <dt>@L["AccountEmailLabel"]</dt>
+  <dd>@account.Email</dd>
+  <dt>@L["PseudonymLabel"]</dt>
+  <dd>@account.Pseudonym</dd>
+  <dt>@L["SpokenLanguagesLabel"]</dt>
+  <dd>@string.Join(", ", account.Languages.Select(c => AccountRules.SpokenLanguages.TryGetValue(c, out var name) ? name : c))</dd>
+  <dt>@L["InterfaceLanguageLabel"]</dt>
+  <dd>@(AccountRules.SpokenLanguages.TryGetValue(account.InterfaceLanguage, out var ui) ? ui : account.InterfaceLanguage)</dd>
+</dl>
+<h2>@L["AccountListingHeading"]</h2>
+<p>@L["AccountNoListing"]</p>
+<p>
+  <a href="/@Model.Language/account/edit/">@L["AccountEditLink"]</a>
+  <a href="/@Model.Language/account/notifications/">@L["NotificationsHeading"]</a>
+</p>
+<form method="post" action="/@Model.Language/signout/" asp-antiforgery="true">
+  <button type="submit">@L["SignOutButton"]</button>
+</form>

@@ -55,4 +55,28 @@
   <data name="ModerationHeading" xml:space="preserve"><value>Zona de moderación</value></data>
   <data name="ModerationIntro" xml:space="preserve"><value>Las herramientas de moderación aparecerán aquí.</value></data>
   <data name="SignInModeratorNeedsMagicLink" xml:space="preserve"><value>Las páginas de moderación requieren un enlace de acceso nuevo. Solicita un enlace abajo y ábrelo para continuar.</value></data>
+  <data name="SignupHeading" xml:space="preserve"><value>Crea tu cuenta</value></data>
+  <data name="SignupIntro" xml:space="preserve"><value>Tu correo está confirmado. Elige un seudónimo y acepta las condiciones para terminar.</value></data>
+  <data name="SignupErrorsSummary" xml:space="preserve"><value>Algunos campos necesitan tu atención.</value></data>
+  <data name="PseudonymLabel" xml:space="preserve"><value>Seudónimo</value></data>
+  <data name="PseudonymHelp" xml:space="preserve"><value>De 3 a 30 caracteres. No uses tu nombre, un correo ni un teléfono.</value></data>
+  <data name="PseudonymError" xml:space="preserve"><value>Elige otro seudónimo: de 3 a 30 caracteres, sin @, menos de 7 dígitos y que no esté en uso.</value></data>
+  <data name="SpokenLanguagesLabel" xml:space="preserve"><value>Idiomas que hablas</value></data>
+  <data name="SpokenLanguagesError" xml:space="preserve"><value>Elige al menos un idioma.</value></data>
+  <data name="InterfaceLanguageLabel" xml:space="preserve"><value>Idioma de la interfaz</value></data>
+  <data name="InterfaceLanguageError" xml:space="preserve"><value>Elige un idioma disponible.</value></data>
+  <data name="ConsentOver18" xml:space="preserve"><value>Tengo al menos 18 años.</value></data>
+  <data name="ConsentPrivacyBefore" xml:space="preserve"><value>He leído y acepto el</value></data>
+  <data name="ConsentTermsBefore" xml:space="preserve"><value>Acepto las</value></data>
+  <data name="ConsentTermsLink" xml:space="preserve"><value>condiciones de uso</value></data>
+  <data name="ConsentRequired" xml:space="preserve"><value>Debes marcar esta casilla.</value></data>
+  <data name="SignupSubmit" xml:space="preserve"><value>Crear cuenta</value></data>
+  <data name="AccountHeading" xml:space="preserve"><value>Tu cuenta</value></data>
+  <data name="AccountEmailLabel" xml:space="preserve"><value>Correo electrónico</value></data>
+  <data name="AccountListingHeading" xml:space="preserve"><value>Tu anuncio</value></data>
+  <data name="AccountNoListing" xml:space="preserve"><value>Todavía no tienes ningún anuncio.</value></data>
+  <data name="AccountEditLink" xml:space="preserve"><value>Editar tu perfil</value></data>
+  <data name="AccountEditHeading" xml:space="preserve"><value>Editar tu perfil</value></data>
+  <data name="AccountEditSave" xml:space="preserve"><value>Guardar cambios</value></data>
+  <data name="AccountBackLink" xml:space="preserve"><value>Volver a tu cuenta</value></data>
 </root>

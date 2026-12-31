@@ -1,0 +1,50 @@
+@page "/signup"
+@model MotoRefugio.Web.Pages.Signup.IndexModel
+@using MotoRefugio.Web.Accounts
+@using MotoRefugio.Web.Web
+<h1>@L["SignupHeading"]</h1>
+<p>@L["SignupIntro"]</p>
+@if (Model.Errors.Count > 0)
+{
+    <p role="alert">@L["SignupErrorsSummary"]</p>
+}
+<form method="post" action="/@Model.Language/signup/" asp-antiforgery="true">
+  <input type="hidden" name="p" value="@Model.P" />
+  <p>
+    <label for="Pseudonym">@L["PseudonymLabel"]</label>
+    <input id="Pseudonym" name="Pseudonym" type="text" value="@Model.Pseudonym" minlength="3" maxlength="30" required autocomplete="off" />
+    <small>@L["PseudonymHelp"]</small>
+    @if (Model.Errors.Contains(AccountFields.Pseudonym)) { <span role="alert">@L["PseudonymError"]</span> }
+  </p>
+  <fieldset>
+    <legend>@L["SpokenLanguagesLabel"]</legend>
+    @foreach (var (code, name) in AccountRules.SpokenLanguageList)
+    {
+      <label><input type="checkbox" name="Languages" value="@code" checked="@Model.Languages.Contains(code)" /> @name</label>
+    }
+    @if (Model.Errors.Contains(AccountFields.Languages)) { <span role="alert">@L["SpokenLanguagesError"]</span> }
+  </fieldset>
+  <p>
+    <label for="InterfaceLanguage">@L["InterfaceLanguageLabel"]</label>
+    <select id="InterfaceLanguage" name="InterfaceLanguage">
+      @foreach (var code in SupportedLanguages.All)
+      {
+        <option value="@code" selected="@(code == Model.InterfaceLanguage)">@AccountRules.SpokenLanguages[code]</option>
+      }
+    </select>
+    @if (Model.Errors.Contains(AccountFields.InterfaceLanguage)) { <span role="alert">@L["InterfaceLanguageError"]</span> }
+  </p>
+  <p>
+    <label><input type="checkbox" name="Over18" value="true" /> @L["ConsentOver18"]</label>
+    @if (Model.Errors.Contains(AccountFields.Over18)) { <span role="alert">@L["ConsentRequired"]</span> }
+  </p>
+  <p>
+    <label><input type="checkbox" name="AcceptPrivacy" value="true" /> @L["ConsentPrivacyBefore"] <a href="/@Model.Language/legal/privacy_notice/">@L["PrivacyLinkText"]</a></label>
+    @if (Model.Errors.Contains(AccountFields.AcceptPrivacy)) { <span role="alert">@L["ConsentRequired"]</span> }
+  </p>
+  <p>
+    <label><input type="checkbox" name="AcceptTerms" value="true" /> @L["ConsentTermsBefore"] <a href="/@Model.Language/legal/terms/">@L["ConsentTermsLink"]</a></label>
+    @if (Model.Errors.Contains(AccountFields.AcceptTerms)) { <span role="alert">@L["ConsentRequired"]</span> }
+  </p>
+  <button type="submit">@L["SignupSubmit"]</button>
+</form>

@@ -14,12 +14,21 @@ public class ThirdPartyOriginTests(AppFactory factory) : IClassFixture<AppFactor
 {
     private const string SiteCss = "/static/css/site.css";
 
-    // Pages that need a session answer a signed-out GET with a redirect to the sign-in page.
+    // Pages that need a session answer a signed-out GET with a redirect to the sign-in page; the signup page does the same without a valid pending value.
     private static readonly Dictionary<string, HttpStatusCode> ExpectedStatus = new(StringComparer.Ordinal)
     {
         ["/en/account/notifications"] = HttpStatusCode.Redirect,
         ["/es/account/notifications"] = HttpStatusCode.Redirect,
         ["/it/account/notifications"] = HttpStatusCode.Redirect,
+        ["/en/account"] = HttpStatusCode.Redirect,
+        ["/es/account"] = HttpStatusCode.Redirect,
+        ["/it/account"] = HttpStatusCode.Redirect,
+        ["/en/account/edit"] = HttpStatusCode.Redirect,
+        ["/es/account/edit"] = HttpStatusCode.Redirect,
+        ["/it/account/edit"] = HttpStatusCode.Redirect,
+        ["/en/signup"] = HttpStatusCode.Redirect,
+        ["/es/signup"] = HttpStatusCode.Redirect,
+        ["/it/signup"] = HttpStatusCode.Redirect,
         ["/en/mod"] = HttpStatusCode.Redirect,
         ["/es/mod"] = HttpStatusCode.Redirect,
         ["/it/mod"] = HttpStatusCode.Redirect,
