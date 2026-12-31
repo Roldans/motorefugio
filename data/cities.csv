@@ -1,0 +1,8 @@
+region_code,country,name_es,name_it,name_en,is_open,city_name,lat,lon
+ES-AN,ES,Andalucía,Andalusia,Andalusia,true,Sevilla,37.3891,-5.9845
+ES-AN,ES,Andalucía,Andalusia,Andalusia,true,Málaga,36.7213,-4.4214
+ES-AN,ES,Andalucía,Andalusia,Andalusia,true,Granada,37.1773,-3.5986
+IT-25,IT,Lombardía,Lombardia,Lombardy,true,Milano,45.4642,9.1900
+IT-25,IT,Lombardía,Lombardia,Lombardy,true,Bergamo,45.6983,9.6773
+ES-CT,ES,Cataluña,Catalogna,Catalonia,false,Barcelona,41.3874,2.1686
+IT-62,IT,Lacio,Lazio,Lazio,false,Roma,41.9028,12.4964

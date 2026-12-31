@@ -25,8 +25,8 @@ public partial class NoMoneyFieldsTests
         var entityTypes = context.Model.GetEntityTypes().ToList();
 
         // Guards against a vacuous pass: the model must actually contain the entities built so far.
-        Assert.True(entityTypes.Count >= 7, $"Expected at least 7 entity types, found {entityTypes.Count}.");
-        foreach (var expected in new[] { "Account", "SiteSetting", "JobLease", "AbuseLogEntry", "LegalTextVersion", "ConsentRecord" })
+        Assert.True(entityTypes.Count >= 14, $"Expected at least 14 entity types, found {entityTypes.Count}.");
+        foreach (var expected in new[] { "Account", "SiteSetting", "JobLease", "AbuseLogEntry", "LegalTextVersion", "ConsentRecord", "Region", "City", "Listing", "ModeratorDecision" })
         {
             Assert.Contains(entityTypes, e => e.ClrType.Name == expected);
         }

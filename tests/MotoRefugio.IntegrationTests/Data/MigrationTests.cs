@@ -1,3 +1,6 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
 using MotoRefugio.Web.Cli;
 using Npgsql;
@@ -40,6 +43,7 @@ public class MigrationTests
         {
             "account", "site_setting", "job_lease", "abuse_log_entry",
             "legal_text_version", "consent_record", "data_protection_key", "email_failure",
+            "region", "city", "listing", "moderator_decision",
         })
         {
             Assert.Equal(1L, await db.ScalarAsync<long>(
@@ -107,5 +111,28 @@ public class MigrationTests
         Assert.Contains("Migrations applied", stdout);
         Assert.Equal(1L, await db.ScalarAsync<long>("SELECT count(*) FROM site_setting", Ct));
         Assert.Equal(4L, await db.ScalarAsync<long>("SELECT count(*) FROM legal_text_version", Ct));
+    }
+
+    [Fact]
+    public async Task Migrate_FromThePreviousSchema_AddsTheCityAndListingTables()
+    {
+        var db = await TestDatabase.CreateAsync(Ct);
+        Assert.SkipWhen(db is null, "ConnectionStrings__Test is not set.");
+        await using var database = db!;
+        await using (var context = new Web.Data.AppDbContext(
+            new DbContextOptionsBuilder<Web.Data.AppDbContext>().UseNpgsql(database.ConnectionString).Options))
+        {
+            context.GetService<IMigrator>().Migrate("20261231000852_AddEmailFailure");
+        }
+
+        Assert.Equal(0L, await database.ScalarAsync<long>(
+            "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'public' AND table_name IN ('region', 'city', 'listing', 'moderator_decision')", Ct));
+
+        Assert.Equal(CommandRunner.Ok, Migrate(database, out _, out var err));
+        Assert.Equal(string.Empty, err);
+        Assert.Equal(4L, await database.ScalarAsync<long>(
+            "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'public' AND table_name IN ('region', 'city', 'listing', 'moderator_decision')", Ct));
+        Assert.Equal(2L, await database.ScalarAsync<long>(
+            "SELECT count(*) FROM \"__EFMigrationsHistory\" WHERE \"MigrationId\" LIKE '%\\_AddRegionCity' OR \"MigrationId\" LIKE '%\\_AddListingAndModeratorDecision'", Ct));
     }
 }
