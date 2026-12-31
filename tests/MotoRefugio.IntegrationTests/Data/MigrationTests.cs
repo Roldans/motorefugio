@@ -39,7 +39,7 @@ public class MigrationTests
         foreach (var table in new[]
         {
             "account", "site_setting", "job_lease", "abuse_log_entry",
-            "legal_text_version", "consent_record", "data_protection_key",
+            "legal_text_version", "consent_record", "data_protection_key", "email_failure",
         })
         {
             Assert.Equal(1L, await db.ScalarAsync<long>(

@@ -16,6 +16,7 @@ public class EmailSenderRegistrationTests
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(settings).Build();
         var services = new ServiceCollection();
         services.AddSingleton<TimeProvider>(new FakeTimeProvider());
+        services.AddLogging();
         services.AddSingleton<IHostEnvironment>(new FakeEnvironment());
         services.AddAppOptions(configuration);
         services.AddEmailSender();
@@ -35,7 +36,8 @@ public class EmailSenderRegistrationTests
     {
         using var provider = Build(sink);
 
-        Assert.IsType(expected, provider.GetRequiredService<IEmailSender>());
+        var sender = Assert.IsType<RetryingEmailSender>(provider.GetRequiredService<IEmailSender>());
+        Assert.IsType(expected, sender.Inner);
     }
 
     [Fact]
@@ -43,7 +45,9 @@ public class EmailSenderRegistrationTests
     {
         using var provider = Build("InMemory");
 
-        Assert.Same(provider.GetRequiredService<InMemoryEmailSender>(), provider.GetRequiredService<IEmailSender>());
+        Assert.Same(
+            provider.GetRequiredService<InMemoryEmailSender>(),
+            Assert.IsType<RetryingEmailSender>(provider.GetRequiredService<IEmailSender>()).Inner);
     }
 
     [Fact]

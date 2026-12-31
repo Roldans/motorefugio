@@ -1,5 +1,6 @@
 using MotoRefugio.Web.Configuration;
 using MotoRefugio.Web.Data;
+using MotoRefugio.Web.Jobs;
 
 namespace MotoRefugio.Web.Cli;
 
@@ -55,6 +56,11 @@ public static class CommandRunner
         if (entry.Verb == "migrate")
         {
             return Migrate(config, stdout, stderr);
+        }
+
+        if (entry.Verb == "run-job")
+        {
+            return JobRunner.RunVerb(args[1], config, environmentName, stdout, stderr);
         }
 
         stderr.WriteLine($"'{entry.Verb}' is not implemented yet (task {entry.Task}).");

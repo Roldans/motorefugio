@@ -200,6 +200,54 @@ namespace MotoRefugio.Web.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MotoRefugio.Web.Data.Entities.EmailFailure", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<short>("Attempts")
+                        .HasColumnType("smallint")
+                        .HasColumnName("attempts");
+
+                    b.Property<string>("ErrorKind")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("error_kind");
+
+                    b.Property<DateTimeOffset>("FailedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("failed_at");
+
+                    b.Property<long?>("RecipientAccountId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("recipient_account_id");
+
+                    b.Property<string>("TemplateId")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("template_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_email_failure");
+
+                    b.HasIndex("FailedAt")
+                        .HasDatabaseName("ix_email_failure_failed_at");
+
+                    b.HasIndex("RecipientAccountId")
+                        .HasDatabaseName("ix_email_failure_recipient_account_id");
+
+                    b.ToTable("email_failure", t =>
+                        {
+                            t.HasCheckConstraint("ck_email_failure_attempts", "attempts >= 1");
+                        });
+                });
+
             modelBuilder.Entity("MotoRefugio.Web.Data.Entities.JobLease", b =>
                 {
                     b.Property<string>("JobName")
@@ -437,6 +485,15 @@ namespace MotoRefugio.Web.Data.Migrations
                         .HasForeignKey("LegalTextVersionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("fk_consent_record_legal_text_version_legal_text_version_id");
+                });
+
+            modelBuilder.Entity("MotoRefugio.Web.Data.Entities.EmailFailure", b =>
+                {
+                    b.HasOne("MotoRefugio.Web.Data.Entities.Account", null)
+                        .WithMany()
+                        .HasForeignKey("RecipientAccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasConstraintName("fk_email_failure_account_recipient_account_id");
                 });
 
             modelBuilder.Entity("MotoRefugio.Web.Data.Entities.Session", b =>

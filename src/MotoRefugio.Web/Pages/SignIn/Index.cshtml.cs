@@ -111,7 +111,7 @@ public sealed class IndexModel(
             var message = await renderer.RenderAsync(request, ct);
             if (message is not null)
             {
-                await sender.SendAsync(message, ct);
+                await sender.SendAsync(message, new EmailContext("E01_magic_link", account?.Id), ct);
             }
         }
         catch (OperationCanceledException)
