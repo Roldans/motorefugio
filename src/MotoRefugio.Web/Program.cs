@@ -60,6 +60,7 @@ builder.Services.AddScoped<EmailLinkFactory>();
 builder.Services.AddScoped<ActivityTracker>();
 builder.Services.AddScoped<AbuseLog>();
 builder.Services.AddSingleton<PendingSignup>();
+builder.Services.AddScoped<MotoRefugio.Web.Accounts.SignupService>();
 builder.Services.AddJobs();
 
 var app = builder.Build();

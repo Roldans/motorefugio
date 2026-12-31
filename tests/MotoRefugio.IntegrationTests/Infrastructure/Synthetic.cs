@@ -12,7 +12,9 @@ public static class Synthetic
 
     public static string Email() => "rider-" + Hex(8) + EmailDomain;
 
-    public static string Pseudonym() => "Rider-" + Hex(6);
+    // Letters only, so it always passes the pseudonym rules (fewer than 7 digits).
+    public static string Pseudonym()
+        => "Rider-" + string.Concat(RandomNumberGenerator.GetBytes(8).Select(b => (char)('a' + (b % 26))));
 
     private static string Hex(int bytes) => Convert.ToHexString(RandomNumberGenerator.GetBytes(bytes)).ToLowerInvariant();
 }
