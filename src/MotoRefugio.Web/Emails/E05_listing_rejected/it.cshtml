@@ -1,0 +1,5 @@
+@model EmailViewModel
+<p>@L["EmailListingRejectedIntro"]</p>
+<p>@Model.Reason</p>
+<p>@L["EmailListingRejectedResubmit"]</p>
+@await Html.PartialAsync("/Emails/_Footer.cshtml", Model)

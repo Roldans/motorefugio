@@ -13,6 +13,7 @@ namespace MotoRefugio.Web.Mail;
 /// <param name="AccountUrl">Absolute account-page URL (an email sign-in link, built by the caller).</param>
 /// <param name="UnsubscribeUrl">Absolute unsubscribe URL; required for a notification.</param>
 /// <param name="ActionUrl">Absolute URL of the one action the email asks for (for example a sign-in link).</param>
+/// <param name="Reason">Free text a template shows to the recipient (for example a rejection reason); encoded by Razor.</param>
 public sealed record EmailRequest(
     string TemplateId,
     EmailKind Kind,
@@ -23,7 +24,8 @@ public sealed record EmailRequest(
     bool IncludeAccountLink = true,
     string? AccountUrl = null,
     string? UnsubscribeUrl = null,
-    string? ActionUrl = null);
+    string? ActionUrl = null,
+    string? Reason = null);
 
 /// <summary>Model handed to the Razor templates.</summary>
 public sealed record EmailViewModel(
@@ -33,4 +35,5 @@ public sealed record EmailViewModel(
     string ContactAddress,
     string? AccountUrl,
     string? UnsubscribeUrl,
-    string? ActionUrl = null);
+    string? ActionUrl = null,
+    string? Reason = null);

@@ -62,6 +62,20 @@ public class EmailRendererTests : IClassFixture<WebApplicationFactory<Program>>
         => Assert.IsType<MimeMessage>(await Renderer().RenderAsync(request, TestContext.Current.CancellationToken));
 
     [Fact]
+    public async Task Render_ShowsTheReasonHtmlEncoded()
+    {
+        var request = new EmailRequest(
+            "E05_listing_rejected", EmailKind.Transactional, "host@example.invalid", "Subject", Recipient("en"), AccountUrl: AccountUrl,
+            Reason: "Too <b>vague</b> & short");
+
+        var message = await RenderAsync(request);
+
+        Assert.Contains("Too &lt;b&gt;vague&lt;/b&gt; &amp; short", message.HtmlBody, StringComparison.Ordinal);
+        Assert.DoesNotContain("<b>vague</b>", message.HtmlBody, StringComparison.Ordinal);
+        Assert.Contains("Too <b>vague</b> & short", message.TextBody, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task Render_UsesTheRecipientLanguage()
     {
         var es = (await RenderAsync(Request(recipient: Recipient("es")))).HtmlBody;

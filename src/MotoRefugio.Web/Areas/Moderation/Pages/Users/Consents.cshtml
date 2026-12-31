@@ -1,0 +1,31 @@
+@page "/mod/users/{pseudonym}/consents"
+@model MotoRefugio.Web.Areas.Moderation.Pages.Users.ConsentsModel
+<h1>@L["ConsentsHeading"]: @Model.Pseudonym</h1>
+@if (Model.Rows.Count == 0)
+{
+    <p>@L["ConsentsNone"]</p>
+}
+else
+{
+  <table>
+    <thead>
+      <tr>
+        <th>@L["ConsentsKindColumn"]</th>
+        <th>@L["ConsentsDocumentColumn"]</th>
+        <th>@L["ConsentsVersionColumn"]</th>
+        <th>@L["ConsentsAcceptedColumn"]</th>
+      </tr>
+    </thead>
+    <tbody>
+      @foreach (var row in Model.Rows)
+      {
+        <tr>
+          <td>@row.Kind</td>
+          <td>@row.Document</td>
+          <td>@row.Version</td>
+          <td><time datetime="@row.AcceptedAt.ToString("O", CultureInfo.InvariantCulture)">@row.AcceptedAt.ToString("yyyy-MM-dd HH:mm 'UTC'", CultureInfo.InvariantCulture)</time></td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

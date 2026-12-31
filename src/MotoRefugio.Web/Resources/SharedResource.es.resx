@@ -79,4 +79,70 @@
   <data name="AccountEditHeading" xml:space="preserve"><value>Editar tu perfil</value></data>
   <data name="AccountEditSave" xml:space="preserve"><value>Guardar cambios</value></data>
   <data name="AccountBackLink" xml:space="preserve"><value>Volver a tu cuenta</value></data>
+  <data name="EmailListingPendingSubject" xml:space="preserve"><value>Nuevo anuncio pendiente de revisión</value></data>
+  <data name="EmailListingPendingIntro" xml:space="preserve"><value>Hay un anuncio pendiente de revisión en MotoRefugio. Abre la cola de moderación (necesitas iniciar sesión con un enlace mágico):</value></data>
+  <data name="EmailListingApprovedSubject" xml:space="preserve"><value>Tu anuncio ha sido aprobado</value></data>
+  <data name="EmailListingApprovedBody" xml:space="preserve"><value>Tu anuncio de MotoRefugio ha sido aprobado por la moderación.</value></data>
+  <data name="EmailListingRejectedSubject" xml:space="preserve"><value>Tu anuncio no ha sido aprobado</value></data>
+  <data name="EmailListingRejectedIntro" xml:space="preserve"><value>La moderación no ha aprobado tu anuncio de MotoRefugio. Motivo:</value></data>
+  <data name="EmailListingRejectedResubmit" xml:space="preserve"><value>Puedes editar el anuncio y se enviará de nuevo a revisión.</value></data>
+  <data name="ListingNewHeading" xml:space="preserve"><value>Crear tu anuncio</value></data>
+  <data name="ListingEditHeading" xml:space="preserve"><value>Editar tu anuncio</value></data>
+  <data name="ListingCityLabel" xml:space="preserve"><value>Ciudad</value></data>
+  <data name="ListingCityError" xml:space="preserve"><value>Elige una ciudad de una región abierta.</value></data>
+  <data name="ListingOffersLegend" xml:space="preserve"><value>Qué ofreces</value></data>
+  <data name="ListingOfferSofa" xml:space="preserve"><value>Sofá</value></data>
+  <data name="ListingOfferRoom" xml:space="preserve"><value>Habitación</value></data>
+  <data name="ListingOfferTent" xml:space="preserve"><value>Sitio para una tienda</value></data>
+  <data name="ListingOffersError" xml:space="preserve"><value>Elige al menos una opción.</value></data>
+  <data name="ListingMaxPeopleLabel" xml:space="preserve"><value>Máximo de personas (1 a 5)</value></data>
+  <data name="ListingMaxPeopleError" xml:space="preserve"><value>Indica un número de personas entre 1 y 5.</value></data>
+  <data name="ListingMaxNightsLabel" xml:space="preserve"><value>Máximo de noches (1 a 7)</value></data>
+  <data name="ListingMaxNightsError" xml:space="preserve"><value>Indica un número de noches entre 1 y 7.</value></data>
+  <data name="ListingHouseRulesLabel" xml:space="preserve"><value>Normas de la casa</value></data>
+  <data name="ListingHouseRulesHelp" xml:space="preserve"><value>Obligatorio, hasta 1000 caracteres. La moderación las revisa.</value></data>
+  <data name="ListingHouseRulesError" xml:space="preserve"><value>Escribe las normas de la casa (hasta 1000 caracteres).</value></data>
+  <data name="ListingBikeSpaceLabel" xml:space="preserve"><value>Hay sitio para la moto</value></data>
+  <data name="ListingConsentBefore" xml:space="preserve"><value>Acepto que mi anuncio se publique en MotoRefugio según el</value></data>
+  <data name="ListingSubmit" xml:space="preserve"><value>Enviar a revisión</value></data>
+  <data name="ListingSave" xml:space="preserve"><value>Guardar cambios</value></data>
+  <data name="ListingReviewNotice" xml:space="preserve"><value>Si cambias la ciudad o las normas de la casa, el anuncio vuelve a revisión.</value></data>
+  <data name="ListingStatusLabel" xml:space="preserve"><value>Estado</value></data>
+  <data name="ListingStatusPending" xml:space="preserve"><value>Pendiente de revisión</value></data>
+  <data name="ListingStatusApproved" xml:space="preserve"><value>Aprobado</value></data>
+  <data name="ListingStatusRejected" xml:space="preserve"><value>Rechazado</value></data>
+  <data name="ListingStatusPaused" xml:space="preserve"><value>En pausa</value></data>
+  <data name="ListingRejectionReasonLabel" xml:space="preserve"><value>Motivo del rechazo</value></data>
+  <data name="ListingCreateLink" xml:space="preserve"><value>Crear tu anuncio</value></data>
+  <data name="ListingEditLink" xml:space="preserve"><value>Editar tu anuncio</value></data>
+  <data name="ListingDeleteLink" xml:space="preserve"><value>Borrar tu anuncio</value></data>
+  <data name="ListingPauseButton" xml:space="preserve"><value>Pausar el anuncio</value></data>
+  <data name="ListingResumeButton" xml:space="preserve"><value>Reanudar el anuncio</value></data>
+  <data name="ListingDeleteHeading" xml:space="preserve"><value>Borrar tu anuncio</value></data>
+  <data name="ListingDeleteConfirm" xml:space="preserve"><value>¿Seguro que quieres borrar tu anuncio? Tu cuenta se conserva.</value></data>
+  <data name="ListingDeleteButton" xml:space="preserve"><value>Sí, borrar el anuncio</value></data>
+  <data name="ModerationPendingLink" xml:space="preserve"><value>Anuncios pendientes de revisión</value></data>
+  <data name="ModerationPendingHeading" xml:space="preserve"><value>Anuncios pendientes</value></data>
+  <data name="ModerationPendingEmpty" xml:space="preserve"><value>No hay anuncios pendientes.</value></data>
+  <data name="ModerationHostLabel" xml:space="preserve"><value>Anfitrión</value></data>
+  <data name="ModerationOffersLabel" xml:space="preserve"><value>Ofrece</value></data>
+  <data name="ModerationMaxPeopleLabel" xml:space="preserve"><value>Máximo de personas</value></data>
+  <data name="ModerationMaxNightsLabel" xml:space="preserve"><value>Máximo de noches</value></data>
+  <data name="ModerationBikeSpaceLabel" xml:space="preserve"><value>Sitio para la moto</value></data>
+  <data name="ModerationYes" xml:space="preserve"><value>Sí</value></data>
+  <data name="ModerationNo" xml:space="preserve"><value>No</value></data>
+  <data name="ModerationHouseRulesLabel" xml:space="preserve"><value>Normas de la casa (a revisar)</value></data>
+  <data name="ModerationApproveButton" xml:space="preserve"><value>Aprobar</value></data>
+  <data name="ModerationRejectButton" xml:space="preserve"><value>Rechazar</value></data>
+  <data name="ModerationReasonLabel" xml:space="preserve"><value>Motivo del rechazo (obligatorio)</value></data>
+  <data name="ModerationReasonError" xml:space="preserve"><value>Escribe un motivo para rechazar el anuncio.</value></data>
+  <data name="ModerationNotPending" xml:space="preserve"><value>Este anuncio ya no está pendiente.</value></data>
+  <data name="ModerationListingChanged" xml:space="preserve"><value>Este anuncio cambió después de abrir la cola. Revísalo de nuevo antes de decidir.</value></data>
+  <data name="ModerationReasonTooLong" xml:space="preserve"><value>El motivo debe tener 1000 caracteres o menos.</value></data>
+  <data name="ConsentsHeading" xml:space="preserve"><value>Registro de consentimientos</value></data>
+  <data name="ConsentsKindColumn" xml:space="preserve"><value>Tipo</value></data>
+  <data name="ConsentsDocumentColumn" xml:space="preserve"><value>Documento</value></data>
+  <data name="ConsentsVersionColumn" xml:space="preserve"><value>Versión</value></data>
+  <data name="ConsentsAcceptedColumn" xml:space="preserve"><value>Aceptado el</value></data>
+  <data name="ConsentsNone" xml:space="preserve"><value>Sin consentimientos registrados.</value></data>
 </root>

@@ -82,6 +82,8 @@ public static class RouteCrawler
         "document" => [.. Documents],
         "version" => ["draft"],
         "token" => ["sample"],
+        "id" => ["1"],
+        "pseudonym" => ["sample-pseudonym"],
         _ => [],
     };
 }

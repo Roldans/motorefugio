@@ -1,0 +1,49 @@
+@model MotoRefugio.Web.Areas.Moderation.Pages.Listings.PendingQueueModel
+<h1>@L["ModerationPendingHeading"]</h1>
+@if (Model.Items.Count == 0)
+{
+    <p>@L["ModerationPendingEmpty"]</p>
+}
+@if (Model.NoticeKey is not null)
+{
+    <p role="status">@L[Model.NoticeKey]</p>
+}
+@foreach (var item in Model.Items)
+{
+  var reasonId = $"reason-{item.Id}";
+  <article>
+    <h2>@L["ModerationHostLabel"]: @item.Pseudonym</h2>
+    <dl>
+      <dt>@L["ListingCityLabel"]</dt>
+      <dd>@item.City</dd>
+      <dt>@L["ModerationOffersLabel"]</dt>
+      <dd>@string.Join(", ", new[]
+      {
+          item.Sofa ? L["ListingOfferSofa"].Value : null,
+          item.Room ? L["ListingOfferRoom"].Value : null,
+          item.Tent ? L["ListingOfferTent"].Value : null,
+      }.Where(x => x is not null))</dd>
+      <dt>@L["ModerationMaxPeopleLabel"]</dt>
+      <dd>@item.MaxPeople</dd>
+      <dt>@L["ModerationMaxNightsLabel"]</dt>
+      <dd>@item.MaxNights</dd>
+      <dt>@L["ModerationBikeSpaceLabel"]</dt>
+      <dd>@(item.BikeSpace ? L["ModerationYes"] : L["ModerationNo"])</dd>
+      <dt>@L["ModerationHouseRulesLabel"]</dt>
+      <dd><mark class="house-rules">@item.HouseRules</mark></dd>
+    </dl>
+    <form method="post" action="/@Model.Language/mod/listings/@item.Id/approve/" asp-antiforgery="true">
+      <input type="hidden" name="reviewToken" value="@item.ReviewToken" />
+      <button type="submit">@L["ModerationApproveButton"]</button>
+    </form>
+    <form method="post" action="/@Model.Language/mod/listings/@item.Id/reject/" asp-antiforgery="true">
+      <input type="hidden" name="reviewToken" value="@item.ReviewToken" />
+      <p>
+        <label for="@reasonId">@L["ModerationReasonLabel"]</label>
+        <textarea id="@reasonId" name="reason" rows="3" maxlength="1000" required></textarea>
+        @if (Model.ReasonErrorFor == item.Id) { <span role="alert">@L[Model.ReasonTooLong ? "ModerationReasonTooLong" : "ModerationReasonError"]</span> }
+      </p>
+      <button type="submit">@L["ModerationRejectButton"]</button>
+    </form>
+  </article>
+}

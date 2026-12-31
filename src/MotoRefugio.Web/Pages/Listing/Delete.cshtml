@@ -1,0 +1,8 @@
+@page "/listing/delete"
+@model MotoRefugio.Web.Pages.Listing.DeleteModel
+<h1>@L["ListingDeleteHeading"]</h1>
+<p>@L["ListingDeleteConfirm"]</p>
+<form method="post" action="/@Model.Language/listing/delete/" asp-antiforgery="true">
+  <button type="submit">@L["ListingDeleteButton"]</button>
+</form>
+<p><a href="/@Model.Language/account/">@L["AccountBackLink"]</a></p>
