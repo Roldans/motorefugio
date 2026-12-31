@@ -57,9 +57,33 @@ else
   <p>@L["AccountNoListing"]</p>
   <p><a href="/@Model.Language/listing/new/">@L["ListingCreateLink"]</a></p>
 }
+@if (account.IsTraveller || Model.Sent.Count > 0)
+{
+  <h2>@L["AccountRequestsSentHeading"]</h2>
+  <partial name="_RequestList" model="Model.Sent" />
+}
+@if (Model.Listing is not null || Model.Received.Count > 0)
+{
+  <h2>@L["AccountRequestsReceivedHeading"]</h2>
+  <partial name="_RequestList" model="Model.Received" />
+}
+@if (Model.Stays.Count > 0)
+{
+  <h2>@L["AccountStaysHeading"]</h2>
+  <ul>
+    @foreach (var stay in Model.Stays)
+    {
+      <li>@string.Format(System.Globalization.CultureInfo.CurrentCulture, L["AccountStayLine"].Value, stay.Counterpart, stay.ArrivalOn.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), stay.DepartureOn.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture))</li>
+    }
+  </ul>
+}
 <p>
   <a href="/@Model.Language/account/edit/">@L["AccountEditLink"]</a>
   <a href="/@Model.Language/account/notifications/">@L["NotificationsHeading"]</a>
+  @if (!account.IsTraveller)
+  {
+    <a href="/@Model.Language/account/become-traveller/">@L["BecomeTravellerLink"]</a>
+  }
 </p>
 <form method="post" action="/@Model.Language/signout/" asp-antiforgery="true">
   <button type="submit">@L["SignOutButton"]</button>

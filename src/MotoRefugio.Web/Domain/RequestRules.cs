@@ -12,6 +12,7 @@ public static class RequestFields
     public const string Departure = "Departure";
     public const string Nights = "Nights";
     public const string People = "People";
+    public const string Message = "Message";
 }
 
 public sealed record RequestValidation(IReadOnlyList<string> Invalid, int Nights)
@@ -25,6 +26,12 @@ public static class RequestRules
     public const int MaxMonthsAhead = 5;
     public const int MaxNightsLimit = 7;
     public const int MaxPeopleLimit = 5;
+
+    /// <summary>The most nights a request to this listing may ask for: the host's limit, never above 7.</summary>
+    public static int EffectiveMaxNights(int listingMaxNights) => Math.Min(listingMaxNights, MaxNightsLimit);
+
+    /// <summary>The most people a request to this listing may ask for: the host's limit, never above 5.</summary>
+    public static int EffectiveMaxPeople(int listingMaxPeople) => Math.Min(listingMaxPeople, MaxPeopleLimit);
 
     public static RequestValidation Validate(RequestInput input, RequestLimits limits, DateOnly today)
     {
@@ -42,12 +49,12 @@ public static class RequestRules
             invalid.Add(RequestFields.Departure);
             nights = 0;
         }
-        else if (nights > Math.Min(limits.ListingMaxNights, MaxNightsLimit))
+        else if (nights > EffectiveMaxNights(limits.ListingMaxNights))
         {
             invalid.Add(RequestFields.Nights);
         }
 
-        if (input.People < 1 || input.People > Math.Min(limits.ListingMaxPeople, MaxPeopleLimit))
+        if (input.People < 1 || input.People > EffectiveMaxPeople(limits.ListingMaxPeople))
         {
             invalid.Add(RequestFields.People);
         }

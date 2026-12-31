@@ -1,0 +1,26 @@
+@page "/account/become-traveller"
+@model MotoRefugio.Web.Pages.Account.BecomeTravellerModel
+@using MotoRefugio.Web.Accounts
+<h1>@L["BecomeTravellerHeading"]</h1>
+@if (Model.AlreadyTraveller)
+{
+  <p>@L["BecomeTravellerAlready"]</p>
+}
+else if (!Model.SwitchOpen)
+{
+  <p role="alert">@L["BecomeTravellerClosed"]</p>
+}
+else
+{
+  <p>@L["BecomeTravellerIntro"]</p>
+  <form method="post" action="/@Model.Language/account/become-traveller/" asp-antiforgery="true">
+    <p>
+      <label for="Bike">@L["BikeLabel"]</label>
+      <input id="Bike" name="Bike" type="text" value="@Model.Bike" maxlength="@AccountRules.MaxBikeLength" required autocomplete="off" />
+      <small>@L["BikeHelp"]</small>
+      @if (Model.Errors.Contains(AccountFields.Bike)) { <span role="alert">@L["BikeError"]</span> }
+    </p>
+    <button type="submit">@L["BecomeTravellerSubmit"]</button>
+  </form>
+}
+<p><a href="/@Model.Language/account/">@L["AccountBackLink"]</a></p>

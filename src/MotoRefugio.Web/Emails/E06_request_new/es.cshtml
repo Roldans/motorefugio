@@ -1,0 +1,8 @@
+@model EmailViewModel
+<p>@string.Format(System.Globalization.CultureInfo.CurrentCulture, L["EmailRequestNewIntro"].Value, Model.Summary!.Pseudonym)</p>
+<p>@string.Format(System.Globalization.CultureInfo.CurrentCulture, L["EmailRequestDatesLine"].Value, Model.Summary!.ArrivalOn.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), Model.Summary!.DepartureOn.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture))</p>
+<p>@string.Format(System.Globalization.CultureInfo.CurrentCulture, L["EmailRequestPeopleLine"].Value, Model.Summary!.People)</p>
+<p>@L["EmailRequestMessageIntro"]</p>
+<p>@Model.Summary!.Message</p>
+<p>@L["EmailRequestOpenLink"] <a href="@Model.ActionUrl">@Model.ActionUrl</a></p>
+@await Html.PartialAsync("/Emails/_Footer.cshtml", Model)

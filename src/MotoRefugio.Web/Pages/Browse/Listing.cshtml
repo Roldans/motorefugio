@@ -29,5 +29,12 @@
   <dd>@Model.Recommendations</dd>
 </dl>
 <p>@string.Format(System.Globalization.CultureInfo.CurrentCulture, L["PublicMaxPeopleSentence"].Value, item.MaxPeople)</p>
-<p>@L["PublicRequestPlaceholder"]</p>
+@if (User.Identity?.IsAuthenticated == true)
+{
+  <p><a href="/@Model.Language/listings/@item.Id/request/">@L["RequestLink"]</a></p>
+}
+else
+{
+  <p>@L["RequestSignInPrompt"] <a href="/@Model.Language/signin/">@L["SignInLink"]</a></p>
+}
 <p><a href="/@Model.Language/browse/">@L["PublicBrowseBack"]</a></p>

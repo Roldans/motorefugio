@@ -54,7 +54,7 @@ public static class SeedSynthetic
         {
             using var db = new AppDbContext(new DbContextOptionsBuilder<AppDbContext>().UseNpgsql(connectionString).Options);
             var created = Seed(db);
-            stdout.WriteLine($"Synthetic seed done ({created.Accounts} accounts, {created.Cities} cities, {created.Listings} listings created)");
+            stdout.WriteLine($"Synthetic seed done ({created.Accounts} accounts, {created.Cities} cities, {created.Listings} listings, {created.Requests} requests, {created.Stays} stays created)");
             return CommandRunner.Ok;
         }
         catch (Exception ex)
@@ -65,7 +65,7 @@ public static class SeedSynthetic
         }
     }
 
-    private readonly record struct SeedCounts(int Accounts, int Cities, int Listings);
+    private readonly record struct SeedCounts(int Accounts, int Cities, int Listings, int Requests, int Stays);
 
     private sealed record SeedCity(string RegionCode, string Country, string RegionName, string CityName, decimal Lat, decimal Lon);
 
@@ -87,6 +87,27 @@ public static class SeedSynthetic
         new("seed-host-paused", "Seed-Paused", "Synthetica Baja", ListingStatuses.Paused, ["es", "it"], "No smoking indoors.", null),
     ];
 
+    private sealed record SeedTraveller(string Local, string Pseudonym, string Bike);
+
+    private sealed record SeedRequest(string Traveller, string Host, string State, int ArrivalInDays, int Nights, int People, bool Stay);
+
+    private static readonly SeedTraveller[] Travellers =
+    [
+        new("seed-traveller-one", "Seed-Traveller-One", "Synthetic Adventurer 800"),
+        new("seed-traveller-two", "Seed-Traveller-Two", "Synthetic Tourer 1200"),
+    ];
+
+    // Each traveller has at most two pending requests, below the limit of three (FR-023).
+    private static readonly SeedRequest[] Requests =
+    [
+        new("seed-traveller-one", "seed-host-approved-es", ContactRequestStates.Pending, 30, 2, 1, false),
+        new("seed-traveller-one", "seed-host-approved-it", ContactRequestStates.Pending, 45, 3, 2, false),
+        new("seed-traveller-one", "seed-host-approved-es", ContactRequestStates.Declined, 60, 2, 1, false),
+        new("seed-traveller-two", "seed-host-approved-es", ContactRequestStates.Accepted, 20, 2, 2, true),
+        new("seed-traveller-two", "seed-host-approved-it", ContactRequestStates.Expired, 10, 1, 1, false),
+        new("seed-traveller-two", "seed-host-approved-it", ContactRequestStates.Pending, 90, 2, 1, false),
+    ];
+
     private static SeedCounts Seed(AppDbContext db)
     {
         if (!db.Database.CanConnect())
@@ -106,7 +127,21 @@ public static class SeedSynthetic
             listings += EnsureListing(db, account, cities[host.City], host);
         }
 
-        return new SeedCounts(accounts, createdCities, listings);
+        foreach (var traveller in Travellers)
+        {
+            accounts += EnsureTraveller(db, traveller) is null ? 0 : 1;
+        }
+
+        var requests = 0;
+        var stays = 0;
+        foreach (var seed in Requests)
+        {
+            var (createdRequest, createdStay) = EnsureRequest(db, seed);
+            requests += createdRequest;
+            stays += createdStay;
+        }
+
+        return new SeedCounts(accounts, createdCities, listings, requests, stays);
     }
 
     private static Dictionary<string, long> SeedCities(AppDbContext db, out int created)
@@ -166,6 +201,66 @@ public static class SeedSynthetic
         db.Add(account);
         db.SaveChanges();
         return account;
+    }
+
+    private static Account? EnsureTraveller(AppDbContext db, SeedTraveller seed)
+    {
+        var email = Address(seed.Local);
+        if (db.Set<Account>().Any(a => a.Email == email))
+        {
+            return null;
+        }
+
+        var account = new Account
+        {
+            Email = email,
+            Pseudonym = seed.Pseudonym,
+            Languages = ["en"],
+            InterfaceLanguage = "en",
+            IsTraveller = true,
+            Bike = seed.Bike,
+            LastActivityOn = TodayInMadrid(),
+        };
+        db.Add(account);
+        db.SaveChanges();
+        return account;
+    }
+
+    // The message names the seed row, so a second run finds it and adds nothing.
+    private static (int Request, int Stay) EnsureRequest(AppDbContext db, SeedRequest seed)
+    {
+        var travellerId = db.Set<Account>().Where(a => a.Email == Address(seed.Traveller)).Select(a => a.Id).Single();
+        var hostId = db.Set<Account>().Where(a => a.Email == Address(seed.Host)).Select(a => a.Id).Single();
+        var listingId = db.Set<Listing>().Where(l => l.HostId == hostId).Select(l => l.Id).Single();
+        var message = $"Synthetic request ({seed.State}) from {seed.Traveller} to {seed.Host}.";
+        if (db.Set<ContactRequest>().Any(r => r.TravellerId == travellerId && r.ListingId == listingId && r.Message == message))
+        {
+            return (0, 0);
+        }
+
+        var arrival = TodayInMadrid().AddDays(seed.ArrivalInDays);
+        var departure = arrival.AddDays(seed.Nights);
+        db.Add(new ContactRequest
+        {
+            TravellerId = travellerId,
+            HostId = hostId,
+            ListingId = listingId,
+            ArrivalOn = arrival,
+            DepartureOn = departure,
+            People = (short)seed.People,
+            Message = message,
+            State = seed.State,
+            SentAt = TimeProvider.System.GetUtcNow(),
+        });
+        var stay = 0;
+        if (seed.Stay && !db.Set<StayRecord>().Any(s => s.HostId == hostId && s.TravellerId == travellerId && s.ArrivalOn == arrival))
+        {
+            db.Add(new StayRecord { HostId = hostId, TravellerId = travellerId, ArrivalOn = arrival, DepartureOn = departure });
+            stay = 1;
+        }
+
+        db.SaveChanges();
+        return (1, stay);
     }
 
     private static int EnsureListing(AppDbContext db, Account host, long cityId, SeedHost seed)

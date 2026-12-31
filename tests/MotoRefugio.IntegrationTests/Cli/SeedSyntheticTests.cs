@@ -31,6 +31,8 @@ public class SeedSyntheticTests(AppFactory factory) : IClassFixture<AppFactory>
             await db.Set<Listing>().CountAsync(Ct),
             await db.Set<Region>().CountAsync(Ct),
             await db.Set<City>().CountAsync(Ct),
+            await db.Set<ContactRequest>().CountAsync(Ct),
+            await db.Set<StayRecord>().CountAsync(Ct),
         ];
     }
 
@@ -63,6 +65,33 @@ public class SeedSyntheticTests(AppFactory factory) : IClassFixture<AppFactory>
     }
 
     [Fact]
+    public async Task InDevelopment_CreatesTravellersWithBikes_RequestsInEveryState_AndAStayForTheAcceptedOne()
+    {
+        TestEnvironment.RequireDatabase();
+
+        Assert.Equal(CommandRunner.Ok, Run("Development").Code);
+
+        await using var db = factory.CreateDbContext();
+        var travellers = await db.Set<Account>().AsNoTracking().Where(a => a.IsTraveller).ToListAsync(Ct);
+        Assert.True(travellers.Count >= 2);
+        Assert.All(travellers, t => Assert.False(string.IsNullOrWhiteSpace(t.Bike)));
+        var requests = await db.Set<ContactRequest>().AsNoTracking().ToListAsync(Ct);
+        foreach (var state in new[]
+            { ContactRequestStates.Pending, ContactRequestStates.Accepted, ContactRequestStates.Declined, ContactRequestStates.Expired })
+        {
+            Assert.Contains(requests, r => r.State == state);
+        }
+
+        Assert.All(
+            requests.Where(r => r.State == ContactRequestStates.Pending).GroupBy(r => r.TravellerId),
+            g => Assert.True(g.Count() <= 2));
+        var accepted = requests.First(r => r.State == ContactRequestStates.Accepted);
+        var stay = await db.Set<StayRecord>().AsNoTracking().SingleAsync(Ct);
+        Assert.Equal((accepted.HostId, accepted.TravellerId, accepted.ArrivalOn, accepted.DepartureOn),
+            (stay.HostId, stay.TravellerId, stay.ArrivalOn, stay.DepartureOn));
+    }
+
+    [Fact]
     public async Task ASecondRun_AddsNothing()
     {
         TestEnvironment.RequireDatabase();
@@ -73,7 +102,7 @@ public class SeedSyntheticTests(AppFactory factory) : IClassFixture<AppFactory>
 
         Assert.Equal(CommandRunner.Ok, second.Code);
         Assert.Equal(before, await CountsAsync());
-        Assert.Contains("(0 accounts, 0 cities, 0 listings created)", second.Out, StringComparison.Ordinal);
+        Assert.Contains("(0 accounts, 0 cities, 0 listings, 0 requests, 0 stays created)", second.Out, StringComparison.Ordinal);
     }
 
     [Fact]

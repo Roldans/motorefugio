@@ -160,7 +160,6 @@
   <data name="PublicHouseRulesLabel" xml:space="preserve"><value>Regole della casa</value></data>
   <data name="PublicRecommendationsLabel" xml:space="preserve"><value>Raccomandazioni</value></data>
   <data name="PublicMaxPeopleSentence" xml:space="preserve"><value>Massimo {0} persone.</value></data>
-  <data name="PublicRequestPlaceholder" xml:space="preserve"><value>Le richieste di ospitalità non sono ancora disponibili.</value></data>
   <data name="PublicViewListing" xml:space="preserve"><value>Vedi l'annuncio</value></data>
   <data name="PublicBrowseBack" xml:space="preserve"><value>Torna all'elenco degli ospitanti</value></data>
   <data name="BikeLabel" xml:space="preserve"><value>La tua moto</value></data>
@@ -175,4 +174,61 @@
   <data name="ModerationSwitchOpenButton" xml:space="preserve"><value>Apri le iscrizioni dei viaggiatori</value></data>
   <data name="ModerationSwitchCloseButton" xml:space="preserve"><value>Chiudi le iscrizioni dei viaggiatori</value></data>
   <data name="ModerationBackLink" xml:space="preserve"><value>Torna alla moderazione</value></data>
+  <data name="SignupRoleLegend" xml:space="preserve"><value>Voglio iscrivermi come</value></data>
+  <data name="SignupRoleHost" xml:space="preserve"><value>Host: offro ospitalità</value></data>
+  <data name="SignupRoleTraveller" xml:space="preserve"><value>Viaggiatore: chiedo ospitalità agli host</value></data>
+  <data name="SignupTravellerClosed" xml:space="preserve"><value>Le iscrizioni dei viaggiatori sono chiuse al momento. Puoi iscriverti come host.</value></data>
+  <data name="BecomeTravellerLink" xml:space="preserve"><value>Diventa viaggiatore</value></data>
+  <data name="BecomeTravellerHeading" xml:space="preserve"><value>Diventa viaggiatore</value></data>
+  <data name="BecomeTravellerIntro" xml:space="preserve"><value>Aggiungi la tua moto per chiedere ospitalità agli host. Il resto del tuo account non cambia.</value></data>
+  <data name="BecomeTravellerSubmit" xml:space="preserve"><value>Diventa viaggiatore</value></data>
+  <data name="BecomeTravellerClosed" xml:space="preserve"><value>Le iscrizioni dei viaggiatori sono chiuse al momento. Riprova più tardi.</value></data>
+  <data name="BecomeTravellerAlready" xml:space="preserve"><value>Sei già un viaggiatore.</value></data>
+  <data name="RequestLink" xml:space="preserve"><value>Chiedi ospitalità</value></data>
+  <data name="RequestSignInPrompt" xml:space="preserve"><value>Accedi per chiedere ospitalità a questo host.</value></data>
+  <data name="RequestBecomeTravellerPrompt" xml:space="preserve"><value>Per chiedere ospitalità devi essere un viaggiatore.</value></data>
+  <data name="RequestHeading" xml:space="preserve"><value>Chiedi ospitalità a {0}</value></data>
+  <data name="RequestLimitsHelp" xml:space="preserve"><value>Questo annuncio ammette fino a {0} notti e {1} persone. L'arrivo può essere oggi o entro {2} mesi al massimo.</value></data>
+  <data name="RequestArrivalLabel" xml:space="preserve"><value>Data di arrivo</value></data>
+  <data name="RequestDepartureLabel" xml:space="preserve"><value>Data di partenza</value></data>
+  <data name="RequestPeopleLabel" xml:space="preserve"><value>Numero di persone</value></data>
+  <data name="RequestMessageLabel" xml:space="preserve"><value>Messaggio per l'host</value></data>
+  <data name="RequestMessageHelp" xml:space="preserve"><value>Da 1 a 500 caratteri. Non scrivere numeri di telefono né indirizzi.</value></data>
+  <data name="RequestSubmit" xml:space="preserve"><value>Invia la richiesta</value></data>
+  <data name="RequestErrorsSummary" xml:space="preserve"><value>La richiesta non è stata inviata. Controlla i messaggi qui sotto.</value></data>
+  <data name="RequestArrivalError" xml:space="preserve"><value>Scegli una data di arrivo da oggi fino a 5 mesi.</value></data>
+  <data name="RequestDepartureError" xml:space="preserve"><value>La partenza deve essere dopo l'arrivo.</value></data>
+  <data name="RequestNightsError" xml:space="preserve"><value>Il soggiorno può durare al massimo {0} notti.</value></data>
+  <data name="RequestPeopleError" xml:space="preserve"><value>Scegli tra 1 e {0} persone. Questo annuncio ne ammette al massimo {0}.</value></data>
+  <data name="RequestMessageError" xml:space="preserve"><value>Scrivi un messaggio da 1 a 500 caratteri.</value></data>
+  <data name="RequestPendingLimitError" xml:space="preserve"><value>Hai già 3 richieste in attesa di risposta. Ritirane una o aspetta una risposta.</value></data>
+  <data name="RequestUnavailable" xml:space="preserve"><value>Questo annuncio non è disponibile.</value></data>
+  <data name="RequestNotTraveller" xml:space="preserve"><value>Solo i viaggiatori possono inviare richieste.</value></data>
+  <data name="AccountRequestsSentHeading" xml:space="preserve"><value>Richieste inviate</value></data>
+  <data name="AccountRequestsReceivedHeading" xml:space="preserve"><value>Richieste ricevute</value></data>
+  <data name="AccountRequestsNone" xml:space="preserve"><value>Ancora nessuna richiesta.</value></data>
+  <data name="AccountRequestLine" xml:space="preserve"><value>{0}: dal {1} al {2}, {3} persone, {4}</value></data>
+  <data name="RequestStatePending" xml:space="preserve"><value>in attesa di risposta</value></data>
+  <data name="RequestStateAccepted" xml:space="preserve"><value>accettata</value></data>
+  <data name="RequestStateDeclined" xml:space="preserve"><value>rifiutata</value></data>
+  <data name="RequestStateExpired" xml:space="preserve"><value>scaduta</value></data>
+  <data name="RequestStateWithdrawn" xml:space="preserve"><value>ritirata</value></data>
+  <data name="RequestStateCancelled" xml:space="preserve"><value>annullata</value></data>
+  <data name="AccountStaysHeading" xml:space="preserve"><value>Soggiorni</value></data>
+  <data name="AccountStayLine" xml:space="preserve"><value>{0}: dal {1} al {2}</value></data>
+  <data name="EmailRequestNewSubject" xml:space="preserve"><value>Nuova richiesta di ospitalità</value></data>
+  <data name="EmailRequestNewIntro" xml:space="preserve"><value>{0} vorrebbe essere ospitato da te.</value></data>
+  <data name="EmailRequestDatesLine" xml:space="preserve"><value>Arrivo: {0}. Partenza: {1}.</value></data>
+  <data name="EmailRequestPeopleLine" xml:space="preserve"><value>Numero di persone: {0}.</value></data>
+  <data name="EmailRequestMessageIntro" xml:space="preserve"><value>Messaggio:</value></data>
+  <data name="EmailRequestOpenLink" xml:space="preserve"><value>Apri la richiesta:</value></data>
+  <data name="EmailRequestAcceptedSubject" xml:space="preserve"><value>La tua richiesta è stata accettata</value></data>
+  <data name="EmailRequestAcceptedIntro" xml:space="preserve"><value>{0} ha accettato la tua richiesta di ospitalità.</value></data>
+  <data name="EmailRequestDeclinedSubject" xml:space="preserve"><value>La tua richiesta è stata rifiutata</value></data>
+  <data name="EmailRequestDeclinedIntro" xml:space="preserve"><value>La tua richiesta di ospitalità dal {0} al {1} è stata rifiutata.</value></data>
+  <data name="EmailRequestDeclinedNext" xml:space="preserve"><value>Puoi cercare un altro host dal tuo account.</value></data>
+  <data name="EmailRequestExpiredSubject" xml:space="preserve"><value>La tua richiesta è scaduta</value></data>
+  <data name="EmailRequestExpiredIntro" xml:space="preserve"><value>La tua richiesta di ospitalità dal {0} al {1} non ha ricevuto risposta ed è scaduta.</value></data>
+  <data name="EmailStayCancelledSubject" xml:space="preserve"><value>Un soggiorno è stato annullato</value></data>
+  <data name="EmailStayCancelledIntro" xml:space="preserve"><value>Il soggiorno dal {0} al {1} è stato annullato.</value></data>
 </root>

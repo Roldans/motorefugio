@@ -14,6 +14,7 @@ namespace MotoRefugio.Web.Mail;
 /// <param name="UnsubscribeUrl">Absolute unsubscribe URL; required for a notification.</param>
 /// <param name="ActionUrl">Absolute URL of the one action the email asks for (for example a sign-in link).</param>
 /// <param name="Reason">Free text a template shows to the recipient (for example a rejection reason); encoded by Razor.</param>
+/// <param name="Summary">The request or stay details the request templates (E06 to E09 and E11) show; never an email address.</param>
 public sealed record EmailRequest(
     string TemplateId,
     EmailKind Kind,
@@ -25,7 +26,11 @@ public sealed record EmailRequest(
     string? AccountUrl = null,
     string? UnsubscribeUrl = null,
     string? ActionUrl = null,
-    string? Reason = null);
+    string? Reason = null,
+    RequestSummary? Summary = null);
+
+/// <summary>What a request email may show about a request (FR-027): the other person's pseudonym, dates, people and message.</summary>
+public sealed record RequestSummary(string? Pseudonym, DateOnly ArrivalOn, DateOnly DepartureOn, int People = 0, string? Message = null);
 
 /// <summary>Model handed to the Razor templates.</summary>
 public sealed record EmailViewModel(
@@ -36,4 +41,5 @@ public sealed record EmailViewModel(
     string? AccountUrl,
     string? UnsubscribeUrl,
     string? ActionUrl = null,
-    string? Reason = null);
+    string? Reason = null,
+    RequestSummary? Summary = null);

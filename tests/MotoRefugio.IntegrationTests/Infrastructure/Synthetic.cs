@@ -76,6 +76,13 @@ public sealed class AccountBuilder(TimeProvider time)
         return this;
     }
 
+    public AccountBuilder AsTraveller(string bike)
+    {
+        _account.IsTraveller = true;
+        _account.Bike = bike;
+        return this;
+    }
+
     public AccountBuilder AsModerator()
     {
         _account.IsModerator = true;

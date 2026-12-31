@@ -12,6 +12,8 @@ public static class AbuseKinds
     public const string SignInRequest = "signin_request";
 
     public const string Report = "report";
+
+    public const string RequestSent = "request_sent";
 }
 
 /// <summary>The single anti-abuse log. Keys are stored only as HMAC-SHA256 hashes, never raw.</summary>

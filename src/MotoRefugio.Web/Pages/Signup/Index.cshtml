@@ -34,6 +34,21 @@
     </select>
     @if (Model.Errors.Contains(AccountFields.InterfaceLanguage)) { <span role="alert">@L["InterfaceLanguageError"]</span> }
   </p>
+  <fieldset>
+    <legend>@L["SignupRoleLegend"]</legend>
+    <label><input type="radio" name="Role" value="host" checked="@(Model.Role != IndexModel.RoleTraveller)" /> @L["SignupRoleHost"]</label>
+    @if (Model.TravellerOpen)
+    {
+      <label><input type="radio" name="Role" value="traveller" checked="@(Model.Role == IndexModel.RoleTraveller)" /> @L["SignupRoleTraveller"]</label>
+      <p>
+        <label for="Bike">@L["BikeLabel"]</label>
+        <input id="Bike" name="Bike" type="text" value="@Model.Bike" maxlength="@AccountRules.MaxBikeLength" autocomplete="off" />
+        <small>@L["BikeHelp"]</small>
+        @if (Model.Errors.Contains(AccountFields.Bike)) { <span role="alert">@L["BikeError"]</span> }
+      </p>
+    }
+    @if (Model.Errors.Contains(IndexModel.TravellerClosedError)) { <span role="alert">@L["SignupTravellerClosed"]</span> }
+  </fieldset>
   <p>
     <label><input type="checkbox" name="Over18" value="true" /> @L["ConsentOver18"]</label>
     @if (Model.Errors.Contains(AccountFields.Over18)) { <span role="alert">@L["ConsentRequired"]</span> }

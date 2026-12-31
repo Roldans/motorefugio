@@ -17,15 +17,18 @@ public class AccountPageTests(LenientSignInFactory factory) : IClassFixture<Leni
     }
 
     [Theory]
-    [InlineData("/es/account/")]
-    [InlineData("/es/account/edit/")]
-    public async Task WithoutSession_RedirectsToSignIn(string url)
+    [InlineData("en", "account/")]
+    [InlineData("es", "account/")]
+    [InlineData("it", "account/")]
+    [InlineData("es", "account/edit/")]
+    [InlineData("es", "account/become-traveller/")]
+    public async Task WithoutSession_RedirectsToSignIn(string language, string path)
     {
         using var client = Client();
-        using var response = await client.GetAsync(url, Ct);
+        using var response = await client.GetAsync($"/{language}/{path}", Ct);
 
         Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
-        Assert.StartsWith("/es/signin/", response.Headers.Location?.OriginalString, StringComparison.Ordinal);
+        Assert.StartsWith($"/{language}/signin/", response.Headers.Location?.OriginalString, StringComparison.Ordinal);
     }
 
     [Fact]
