@@ -1,0 +1,4 @@
+@model EmailViewModel
+<p>@string.Format(System.Globalization.CultureInfo.CurrentCulture, L["EmailRequestDeclinedIntro"].Value, Model.Summary!.ArrivalOn.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), Model.Summary!.DepartureOn.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture))</p>
+<p>@L["EmailRequestDeclinedNext"]</p>
+@await Html.PartialAsync("/Emails/_Footer.cshtml", Model)

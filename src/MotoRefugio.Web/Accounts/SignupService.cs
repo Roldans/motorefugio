@@ -14,7 +14,9 @@ public sealed record SignupRequest(
     string? InterfaceLanguage,
     bool Over18,
     bool AcceptPrivacy,
-    bool AcceptTerms);
+    bool AcceptTerms,
+    bool Traveller = false,
+    string? Bike = null);
 
 public enum AccountOutcome
 {
@@ -22,6 +24,7 @@ public enum AccountOutcome
     Invalid,
     PseudonymTaken,
     EmailTaken,
+    TravellerClosed,
     NotFound,
     Unavailable,
 }
@@ -71,6 +74,16 @@ public sealed class SignupService(AppDbContext db, TimeProvider time)
             invalid.Add(AccountFields.AcceptTerms);
         }
 
+        var bike = default(BikeResult);
+        if (request.Traveller)
+        {
+            bike = AccountRules.ValidateBike(request.Bike);
+            if (!bike.IsOk)
+            {
+                invalid.Add(AccountFields.Bike);
+            }
+        }
+
         var email = request.Email?.Trim().ToLowerInvariant();
         if (string.IsNullOrEmpty(email))
         {
@@ -110,7 +123,7 @@ public sealed class SignupService(AppDbContext db, TimeProvider time)
             InterfaceLanguage = request.InterfaceLanguage!,
             LastActivityOn = time.TodayInMadrid(),
         };
-        return await SaveAsync(account, privacyId, termsId, now, ct);
+        return await SaveAsync(account, privacyId, termsId, now, request.Traveller ? bike.Value : null, ct);
     }
 
     public async Task<AccountResult> UpdateProfileAsync(
@@ -188,7 +201,7 @@ public sealed class SignupService(AppDbContext db, TimeProvider time)
     }
 
     private async Task<AccountResult> SaveAsync(
-        Account account, long privacy, long terms, DateTimeOffset now, CancellationToken ct)
+        Account account, long privacy, long terms, DateTimeOffset now, string? travellerBike, CancellationToken ct)
     {
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
         try
@@ -200,6 +213,21 @@ public sealed class SignupService(AppDbContext db, TimeProvider time)
                 Consent(account.Id, "privacy_notice", privacy, now),
                 Consent(account.Id, "terms", terms, now));
             await db.SaveChangesAsync(ct);
+            if (travellerBike is not null)
+            {
+                // The switch is checked in the same statement that sets the role, inside this transaction (FR-026).
+                if (await TravellerService.PromoteAsync(db, account.Id, travellerBike, ct) == 0)
+                {
+                    await transaction.RollbackAsync(ct);
+                    db.ChangeTracker.Clear();
+                    return AccountResult.Failed(AccountOutcome.TravellerClosed);
+                }
+
+                account.IsTraveller = true;
+                account.Bike = travellerBike;
+                db.Entry(account).State = EntityState.Unchanged;
+            }
+
             await transaction.CommitAsync(ct);
         }
         catch (DbUpdateException ex) when (UniqueViolation(ex) is { } outcome)

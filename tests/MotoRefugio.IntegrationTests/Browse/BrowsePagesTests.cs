@@ -169,7 +169,7 @@ public class BrowsePagesTests(AppFactory factory) : IClassFixture<AppFactory>
         Assert.DoesNotContain("-3.7038", html, StringComparison.Ordinal);
         Assert.DoesNotContain("<script", html, StringComparison.OrdinalIgnoreCase);
         var maxPeople = text.IndexOf("Máximo 3 personas.", StringComparison.Ordinal);
-        var placeholder = text.IndexOf("solicitudes de alojamiento", StringComparison.Ordinal);
+        var placeholder = text.IndexOf("pedir alojamiento a este anfitri", StringComparison.Ordinal);
         Assert.True(maxPeople >= 0 && placeholder > maxPeople);
         Assert.DoesNotContain("/request", html, StringComparison.OrdinalIgnoreCase);
     }

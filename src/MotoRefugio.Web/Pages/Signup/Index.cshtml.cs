@@ -8,8 +8,15 @@ using MotoRefugio.Web.Web;
 
 namespace MotoRefugio.Web.Pages.Signup;
 
-public sealed class IndexModel(PendingSignup pending, SignupService signup, SessionService sessions) : PageModel
+public sealed class IndexModel(
+    PendingSignup pending, SignupService signup, SessionService sessions, TravellerSwitchService travellerSwitch) : PageModel
 {
+    public const string RoleHost = "host";
+
+    public const string RoleTraveller = "traveller";
+
+    public const string TravellerClosedError = "TravellerClosed";
+
     [BindProperty(SupportsGet = true, Name = "p")]
     public string? P { get; set; }
 
@@ -31,11 +38,19 @@ public sealed class IndexModel(PendingSignup pending, SignupService signup, Sess
     [BindProperty]
     public bool AcceptTerms { get; set; }
 
+    [BindProperty]
+    public string? Role { get; set; }
+
+    [BindProperty]
+    public string? Bike { get; set; }
+
+    public bool TravellerOpen { get; private set; }
+
     public HashSet<string> Errors { get; } = new(StringComparer.Ordinal);
 
     public string Language => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
 
-    public IActionResult OnGet()
+    public async Task<IActionResult> OnGetAsync(CancellationToken ct)
     {
         Response.Headers.CacheControl = "no-store";
         if (User.Identity?.IsAuthenticated == true)
@@ -50,6 +65,8 @@ public sealed class IndexModel(PendingSignup pending, SignupService signup, Sess
 
         InterfaceLanguage = Language;
         Languages = [Language];
+        Role = RoleHost;
+        TravellerOpen = (await travellerSwitch.GetAsync(ct)).Open;
         return Page();
     }
 
@@ -66,8 +83,9 @@ public sealed class IndexModel(PendingSignup pending, SignupService signup, Sess
             return Redirect($"/{Language}/signin/");
         }
 
+        var traveller = string.Equals(Role, RoleTraveller, StringComparison.Ordinal);
         var result = await signup.CompleteAsync(
-            new SignupRequest(email, Pseudonym, Languages, InterfaceLanguage, Over18, AcceptPrivacy, AcceptTerms), ct);
+            new SignupRequest(email, Pseudonym, Languages, InterfaceLanguage, Over18, AcceptPrivacy, AcceptTerms, traveller, Bike), ct);
         switch (result.Outcome)
         {
             case AccountOutcome.Saved when result.Account is { } account:
@@ -80,11 +98,16 @@ public sealed class IndexModel(PendingSignup pending, SignupService signup, Sess
             case AccountOutcome.PseudonymTaken:
                 Errors.Add(AccountFields.Pseudonym);
                 break;
+            case AccountOutcome.TravellerClosed:
+                Errors.Add(TravellerClosedError);
+                break;
             default:
                 Errors.UnionWith(result.Errors);
                 break;
         }
 
+        Role = traveller && !Errors.Contains(TravellerClosedError) ? RoleTraveller : RoleHost;
+        TravellerOpen = (await travellerSwitch.GetAsync(ct)).Open;
         Over18 = false;
         AcceptPrivacy = false;
         AcceptTerms = false;

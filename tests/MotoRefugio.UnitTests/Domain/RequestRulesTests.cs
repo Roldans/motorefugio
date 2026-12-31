@@ -113,4 +113,18 @@ public class RequestRulesTests
         Assert.True(result.IsValid);
         Assert.Equal(4, result.Nights);
     }
+
+    [Theory]
+    [InlineData(1, 1)]
+    [InlineData(7, 7)]
+    [InlineData(14, 7)]
+    public void EffectiveMaxNights_IsTheHostsLimit_CappedAtSeven(int listing, int expected)
+        => Assert.Equal(expected, RequestRules.EffectiveMaxNights(listing));
+
+    [Theory]
+    [InlineData(1, 1)]
+    [InlineData(5, 5)]
+    [InlineData(9, 5)]
+    public void EffectiveMaxPeople_IsTheHostsLimit_CappedAtFive(int listing, int expected)
+        => Assert.Equal(expected, RequestRules.EffectiveMaxPeople(listing));
 }

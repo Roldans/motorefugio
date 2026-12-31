@@ -1,0 +1,64 @@
+@page "/listings/{listingId:long}/request"
+@model MotoRefugio.Web.Pages.Requests.NewModel
+@using MotoRefugio.Web.Domain
+@using MotoRefugio.Web.Data.Configurations
+@using MotoRefugio.Web.Requests
+@{
+  var culture = System.Globalization.CultureInfo.CurrentCulture;
+}
+@if (Model.NotTraveller)
+{
+  <h1>@L["RequestLink"]</h1>
+  <p role="alert">@L["RequestNotTraveller"]</p>
+  <p><a href="/@Model.Language/account/become-traveller/">@L["BecomeTravellerLink"]</a></p>
+}
+else if (Model.Target is not { } target)
+{
+  <h1>@L["RequestLink"]</h1>
+  <p role="alert">@L["RequestUnavailable"]</p>
+  <p><a href="/@Model.Language/browse/">@L["PublicBrowseBack"]</a></p>
+}
+else
+{
+  <h1>@string.Format(culture, L["RequestHeading"].Value, target.HostPseudonym)</h1>
+  <p>@string.Format(culture, L["RequestLimitsHelp"].Value, target.MaxNights, target.MaxPeople, RequestRules.MaxMonthsAhead)</p>
+  @if (Model.PendingLimit)
+  {
+    <p role="alert">@L["RequestPendingLimitError"]</p>
+  }
+  else if (Model.Errors.Count > 0)
+  {
+    <p role="alert">@L["RequestErrorsSummary"]</p>
+  }
+  <form method="post" action="/@Model.Language/listings/@target.ListingId/request/" asp-antiforgery="true">
+    <p>
+      <label for="Arrival">@L["RequestArrivalLabel"]</label>
+      <input id="Arrival" name="Arrival" type="date" value="@Model.Arrival" min="@Model.MinDate" max="@Model.MaxDate" required />
+      @if (Model.Errors.Contains(RequestFields.Arrival)) { <span role="alert">@L["RequestArrivalError"]</span> }
+    </p>
+    <p>
+      <label for="Departure">@L["RequestDepartureLabel"]</label>
+      <input id="Departure" name="Departure" type="date" value="@Model.Departure" required />
+      @if (Model.Errors.Contains(RequestFields.Departure)) { <span role="alert">@L["RequestDepartureError"]</span> }
+      @if (Model.Errors.Contains(RequestFields.Nights)) { <span role="alert">@string.Format(culture, L["RequestNightsError"].Value, target.MaxNights)</span> }
+    </p>
+    <p>
+      <label for="People">@L["RequestPeopleLabel"]</label>
+      <select id="People" name="People">
+        @for (var n = 1; n <= target.MaxPeople; n++)
+        {
+          <option value="@n" selected="@(n == Model.People)">@n</option>
+        }
+      </select>
+      @if (Model.Errors.Contains(RequestFields.People)) { <span role="alert">@string.Format(culture, L["RequestPeopleError"].Value, target.MaxPeople)</span> }
+    </p>
+    <p>
+      <label for="Message">@L["RequestMessageLabel"]</label>
+      <textarea id="Message" name="Message" rows="5" maxlength="@ContactRequestConfiguration.MaxMessageLength" required>@Model.Message</textarea>
+      <small>@L["RequestMessageHelp"]</small>
+      @if (Model.Errors.Contains(RequestFields.Message)) { <span role="alert">@L["RequestMessageError"]</span> }
+    </p>
+    <button type="submit">@L["RequestSubmit"]</button>
+  </form>
+  <p><a href="/@Model.Language/listings/@target.ListingId/">@L["PublicViewListing"]</a></p>
+}

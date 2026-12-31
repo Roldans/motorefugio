@@ -160,7 +160,6 @@
   <data name="PublicHouseRulesLabel" xml:space="preserve"><value>House rules</value></data>
   <data name="PublicRecommendationsLabel" xml:space="preserve"><value>Recommendations</value></data>
   <data name="PublicMaxPeopleSentence" xml:space="preserve"><value>Maximum {0} people.</value></data>
-  <data name="PublicRequestPlaceholder" xml:space="preserve"><value>Requests to stay are not available yet.</value></data>
   <data name="PublicViewListing" xml:space="preserve"><value>View the listing</value></data>
   <data name="PublicBrowseBack" xml:space="preserve"><value>Back to the list of hosts</value></data>
   <data name="BikeLabel" xml:space="preserve"><value>Your bike</value></data>
@@ -175,4 +174,61 @@
   <data name="ModerationSwitchOpenButton" xml:space="preserve"><value>Open traveller sign-ups</value></data>
   <data name="ModerationSwitchCloseButton" xml:space="preserve"><value>Close traveller sign-ups</value></data>
   <data name="ModerationBackLink" xml:space="preserve"><value>Back to moderation</value></data>
+  <data name="SignupRoleLegend" xml:space="preserve"><value>I want to join as</value></data>
+  <data name="SignupRoleHost" xml:space="preserve"><value>Host: I offer a place to stay</value></data>
+  <data name="SignupRoleTraveller" xml:space="preserve"><value>Traveller: I ask hosts for a place to stay</value></data>
+  <data name="SignupTravellerClosed" xml:space="preserve"><value>Traveller sign-ups are closed right now. You can join as a host.</value></data>
+  <data name="BecomeTravellerLink" xml:space="preserve"><value>Become a traveller</value></data>
+  <data name="BecomeTravellerHeading" xml:space="preserve"><value>Become a traveller</value></data>
+  <data name="BecomeTravellerIntro" xml:space="preserve"><value>Add your bike to ask hosts for a place to stay. You keep everything else in your account.</value></data>
+  <data name="BecomeTravellerSubmit" xml:space="preserve"><value>Become a traveller</value></data>
+  <data name="BecomeTravellerClosed" xml:space="preserve"><value>Traveller sign-ups are closed right now. Please try again later.</value></data>
+  <data name="BecomeTravellerAlready" xml:space="preserve"><value>You are already a traveller.</value></data>
+  <data name="RequestLink" xml:space="preserve"><value>Ask to stay</value></data>
+  <data name="RequestSignInPrompt" xml:space="preserve"><value>Sign in to ask to stay with this host.</value></data>
+  <data name="RequestBecomeTravellerPrompt" xml:space="preserve"><value>To ask to stay you need to be a traveller.</value></data>
+  <data name="RequestHeading" xml:space="preserve"><value>Ask to stay with {0}</value></data>
+  <data name="RequestLimitsHelp" xml:space="preserve"><value>This listing allows up to {0} nights and {1} people. The arrival can be today or up to {2} months ahead.</value></data>
+  <data name="RequestArrivalLabel" xml:space="preserve"><value>Arrival date</value></data>
+  <data name="RequestDepartureLabel" xml:space="preserve"><value>Departure date</value></data>
+  <data name="RequestPeopleLabel" xml:space="preserve"><value>Number of people</value></data>
+  <data name="RequestMessageLabel" xml:space="preserve"><value>Message to the host</value></data>
+  <data name="RequestMessageHelp" xml:space="preserve"><value>Between 1 and 500 characters. Do not write phone numbers or addresses.</value></data>
+  <data name="RequestSubmit" xml:space="preserve"><value>Send the request</value></data>
+  <data name="RequestErrorsSummary" xml:space="preserve"><value>The request was not sent. Please review the messages below.</value></data>
+  <data name="RequestArrivalError" xml:space="preserve"><value>Choose an arrival date from today up to 5 months ahead.</value></data>
+  <data name="RequestDepartureError" xml:space="preserve"><value>The departure must be after the arrival.</value></data>
+  <data name="RequestNightsError" xml:space="preserve"><value>The stay can last at most {0} nights.</value></data>
+  <data name="RequestPeopleError" xml:space="preserve"><value>Choose between 1 and {0} people. This listing allows at most {0}.</value></data>
+  <data name="RequestMessageError" xml:space="preserve"><value>Write a message of 1 to 500 characters.</value></data>
+  <data name="RequestPendingLimitError" xml:space="preserve"><value>You already have 3 requests waiting for an answer. Withdraw one or wait for a reply.</value></data>
+  <data name="RequestUnavailable" xml:space="preserve"><value>This listing is not available.</value></data>
+  <data name="RequestNotTraveller" xml:space="preserve"><value>Only travellers can send requests.</value></data>
+  <data name="AccountRequestsSentHeading" xml:space="preserve"><value>Requests you sent</value></data>
+  <data name="AccountRequestsReceivedHeading" xml:space="preserve"><value>Requests you received</value></data>
+  <data name="AccountRequestsNone" xml:space="preserve"><value>No requests yet.</value></data>
+  <data name="AccountRequestLine" xml:space="preserve"><value>{0}: {1} to {2}, {3} people, {4}</value></data>
+  <data name="RequestStatePending" xml:space="preserve"><value>waiting for an answer</value></data>
+  <data name="RequestStateAccepted" xml:space="preserve"><value>accepted</value></data>
+  <data name="RequestStateDeclined" xml:space="preserve"><value>declined</value></data>
+  <data name="RequestStateExpired" xml:space="preserve"><value>expired</value></data>
+  <data name="RequestStateWithdrawn" xml:space="preserve"><value>withdrawn</value></data>
+  <data name="RequestStateCancelled" xml:space="preserve"><value>cancelled</value></data>
+  <data name="AccountStaysHeading" xml:space="preserve"><value>Stays</value></data>
+  <data name="AccountStayLine" xml:space="preserve"><value>{0}: {1} to {2}</value></data>
+  <data name="EmailRequestNewSubject" xml:space="preserve"><value>New request to stay</value></data>
+  <data name="EmailRequestNewIntro" xml:space="preserve"><value>{0} would like to stay with you.</value></data>
+  <data name="EmailRequestDatesLine" xml:space="preserve"><value>Arrival: {0}. Departure: {1}.</value></data>
+  <data name="EmailRequestPeopleLine" xml:space="preserve"><value>Number of people: {0}.</value></data>
+  <data name="EmailRequestMessageIntro" xml:space="preserve"><value>Message:</value></data>
+  <data name="EmailRequestOpenLink" xml:space="preserve"><value>Open the request:</value></data>
+  <data name="EmailRequestAcceptedSubject" xml:space="preserve"><value>Your request was accepted</value></data>
+  <data name="EmailRequestAcceptedIntro" xml:space="preserve"><value>{0} accepted your request to stay.</value></data>
+  <data name="EmailRequestDeclinedSubject" xml:space="preserve"><value>Your request was declined</value></data>
+  <data name="EmailRequestDeclinedIntro" xml:space="preserve"><value>Your request to stay from {0} to {1} was declined.</value></data>
+  <data name="EmailRequestDeclinedNext" xml:space="preserve"><value>You can look for another host from your account.</value></data>
+  <data name="EmailRequestExpiredSubject" xml:space="preserve"><value>Your request expired</value></data>
+  <data name="EmailRequestExpiredIntro" xml:space="preserve"><value>Your request to stay from {0} to {1} got no answer and has expired.</value></data>
+  <data name="EmailStayCancelledSubject" xml:space="preserve"><value>A stay was cancelled</value></data>
+  <data name="EmailStayCancelledIntro" xml:space="preserve"><value>The stay from {0} to {1} was cancelled.</value></data>
 </root>

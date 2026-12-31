@@ -9,6 +9,7 @@ using MotoRefugio.Web.Data.Entities;
 using MotoRefugio.Web.Domain;
 using MotoRefugio.Web.Listings;
 using MotoRefugio.Web.Mail;
+using MotoRefugio.Web.Requests;
 using Xunit;
 
 namespace MotoRefugio.IntegrationTests.Constitution;
@@ -22,7 +23,7 @@ public sealed record AllowedChange(Type Entity, string? Property, bool RowAdded 
 }
 
 // An email link type for the C9 harness: how to build one for an account, and the only changes opening it may cause.
-// Later stories add their entries to EmailLinkTypes.All (T061, T080, T102, T117).
+// Later stories add their entries to EmailLinkTypes.All (T061, T102, T117); T080 added the request emails.
 public sealed record EmailLinkType(
     string Name, Func<AppFactory, Account, Task<string>> BuildUrl, IReadOnlyList<AllowedChange> Allowed);
 
@@ -42,6 +43,11 @@ public static partial class EmailLinkTypes
         new("email_link", (f, a) => Link(f, a, SignInKinds.EmailLink), SignInChanges),
         new("e04_listing_approved", (f, a) => ListingMailLink(f, a, (emails, account, ct) => emails.SendApprovedAsync(account, ct)), SignInChanges),
         new("e05_listing_rejected", (f, a) => ListingMailLink(f, a, (emails, account, ct) => emails.SendRejectedAsync(account, "Needs more detail.", ct)), SignInChanges),
+        new("e06_request_new", (f, a) => RequestMailLink(f, a, RequestEmails.NewTemplate), SignInChanges),
+        new("e07_request_accepted", (f, a) => RequestMailLink(f, a, RequestEmails.AcceptedTemplate), SignInChanges),
+        new("e08_request_declined", (f, a) => RequestMailLink(f, a, RequestEmails.DeclinedTemplate), SignInChanges),
+        new("e09_request_expired", (f, a) => RequestMailLink(f, a, RequestEmails.ExpiredTemplate), SignInChanges),
+        new("e11_stay_cancelled", (f, a) => RequestMailLink(f, a, RequestEmails.StayCancelledTemplate), SignInChanges),
         new("unsubscribe", Unsubscribe, [AllowedChange.Cell<Account>(nameof(Account.NotificationsOptOut))]),
     ];
 
@@ -61,6 +67,43 @@ public static partial class EmailLinkTypes
         using (var scope = factory.Services.CreateScope())
         {
             await send(scope.ServiceProvider.GetRequiredService<ListingEmails>(), account, TestContext.Current.CancellationToken);
+        }
+
+        var message = outbox.Sent.Skip(already).Single(m => m.To.Mailboxes.Any(b => b.Address == account.Email));
+        var match = SignInPath().Match(message.HtmlBody ?? string.Empty);
+        Assert.True(match.Success, "The email carries no sign-in link.");
+        return match.Value;
+    }
+
+    // Sends the real request email to the account and returns the path of the sign-in link it carries.
+    private static async Task<string> RequestMailLink(AppFactory factory, Account account, string template)
+    {
+        var outbox = factory.Services.GetRequiredService<InMemoryEmailSender>();
+        var already = outbox.Sent.Count;
+        var other = await AuthTestSupport.AddAccountAsync(factory);
+        var arrival = factory.Time.TodayInMadrid().AddDays(10);
+        var request = new ContactRequest
+        {
+            Id = 1,
+            HostId = template == RequestEmails.NewTemplate ? account.Id : other.Id,
+            TravellerId = template == RequestEmails.NewTemplate ? other.Id : account.Id,
+            ArrivalOn = arrival,
+            DepartureOn = arrival.AddDays(2),
+            People = 1,
+            Message = "A synthetic request.",
+        };
+        using (var scope = factory.Services.CreateScope())
+        {
+            var emails = scope.ServiceProvider.GetRequiredService<RequestEmails>();
+            var ct = TestContext.Current.CancellationToken;
+            await (template switch
+            {
+                RequestEmails.NewTemplate => emails.SendNewAsync(request, ct),
+                RequestEmails.AcceptedTemplate => emails.SendAcceptedAsync(request, ct),
+                RequestEmails.DeclinedTemplate => emails.SendDeclinedAsync(request, ct),
+                RequestEmails.ExpiredTemplate => emails.SendExpiredAsync(request, ct),
+                _ => emails.SendStayCancelledAsync(account.Id, arrival, arrival.AddDays(2), ct),
+            });
         }
 
         var message = outbox.Sent.Skip(already).Single(m => m.To.Mailboxes.Any(b => b.Address == account.Email));
@@ -189,7 +232,7 @@ public class EmailLinkNoStateChangeTests(AppFactory factory) : IClassFixture<App
     }
 
     [Fact]
-    public void TheRegistry_ListsMagicEmailLinkListingMailsAndUnsubscribe()
+    public void TheRegistry_ListsMagicEmailLinkListingMailsRequestMailsAndUnsubscribe()
     {
         var names = EmailLinkTypes.All.Select(t => t.Name).ToList();
 
@@ -198,6 +241,11 @@ public class EmailLinkNoStateChangeTests(AppFactory factory) : IClassFixture<App
         Assert.Contains("unsubscribe", names);
         Assert.Contains("e04_listing_approved", names);
         Assert.Contains("e05_listing_rejected", names);
+        foreach (var request in new[] { "e06_request_new", "e07_request_accepted", "e08_request_declined", "e09_request_expired", "e11_stay_cancelled" })
+        {
+            Assert.Contains(request, names);
+        }
+
         Assert.Equal(names.Count, names.Distinct(StringComparer.Ordinal).Count());
     }
 

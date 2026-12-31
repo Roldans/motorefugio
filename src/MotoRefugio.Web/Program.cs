@@ -66,6 +66,9 @@ builder.Services.AddScoped<MotoRefugio.Web.Listings.ListingEmails>();
 builder.Services.AddScoped<MotoRefugio.Web.Listings.ListingService>();
 builder.Services.AddScoped<MotoRefugio.Web.Listings.ListingModerationService>();
 builder.Services.AddScoped<MotoRefugio.Web.Accounts.TravellerSwitchService>();
+builder.Services.AddScoped<MotoRefugio.Web.Accounts.TravellerService>();
+builder.Services.AddScoped<MotoRefugio.Web.Requests.RequestEmails>();
+builder.Services.AddScoped<MotoRefugio.Web.Requests.RequestService>();
 builder.Services.AddJobs();
 
 var app = builder.Build();

@@ -76,7 +76,7 @@ public partial class SignupTests(LenientSignInFactory factory) : IClassFixture<L
     }
 
     [Fact]
-    public async Task Get_ShowsThreeUntickedConsentBoxesAndLinks_AndNoRoleInput()
+    public async Task Get_ShowsThreeUntickedConsentBoxesAndLinks_AndOnlyTheHostRole_WhileTheSwitchIsClosed()
     {
         using var client = Client();
         using var response = await client.GetAsync(FormUrl(Pending(Synthetic.Email())), Ct);
@@ -94,8 +94,11 @@ public partial class SignupTests(LenientSignInFactory factory) : IClassFixture<L
 
         Assert.Contains("href=\"/es/legal/privacy_notice/\"", html, StringComparison.Ordinal);
         Assert.Contains("href=\"/es/legal/terms/\"", html, StringComparison.Ordinal);
-        Assert.DoesNotContain("traveller", html, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("role", html.Replace("role=\"alert\"", string.Empty, StringComparison.Ordinal), StringComparison.OrdinalIgnoreCase);
+        var roles = RoleTags().Matches(html).Select(m => m.Value).ToList();
+        var host = Assert.Single(roles);
+        Assert.Contains("value=\"host\"", host, StringComparison.Ordinal);
+        Assert.Contains("checked", host, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("value=\"traveller\"", html, StringComparison.Ordinal);
         Assert.DoesNotContain("bike", html, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("@example.invalid", html, StringComparison.Ordinal);
     }
@@ -133,7 +136,7 @@ public partial class SignupTests(LenientSignInFactory factory) : IClassFixture<L
 
         using var response = await client.PostFormAsync(
             FormUrl(pending),
-            [.. Fields(pending, pseudonym, ui: "it"), new("IsTraveller", "true"), new("Role", "traveller")],
+            [.. Fields(pending, pseudonym, ui: "it"), new("IsTraveller", "true"), new("IsModerator", "true")],
             PostUrl,
             Ct);
 
@@ -359,6 +362,9 @@ public partial class SignupTests(LenientSignInFactory factory) : IClassFixture<L
 
     [GeneratedRegex(@"<input\b[^>]*type=""checkbox""[^>]*>", RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 2000)]
     private static partial Regex CheckboxTags();
+
+    [GeneratedRegex(@"<input\b[^>]*type=""radio""[^>]*name=""Role""[^>]*>", RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 2000)]
+    private static partial Regex RoleTags();
 
     [GeneratedRegex(@"/s/([A-Za-z0-9_-]+)", RegexOptions.None, matchTimeoutMilliseconds: 2000)]
     private static partial Regex LinkToken();

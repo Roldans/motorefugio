@@ -61,7 +61,8 @@ public sealed partial class EmailRenderer(
             request.IncludeAccountLink && request.Recipient is not null ? request.AccountUrl : null,
             request.Kind == EmailKind.Notification ? request.UnsubscribeUrl : null,
             request.ActionUrl,
-            request.Reason);
+            request.Reason,
+            request.Summary);
 
         var html = await RenderViewAsync($"/Emails/{request.TemplateId}/{language}.cshtml", model, language, cancellationToken)
             .ConfigureAwait(false);
