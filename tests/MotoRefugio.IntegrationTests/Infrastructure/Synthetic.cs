@@ -64,6 +64,12 @@ public sealed class AccountBuilder(TimeProvider time)
         return this;
     }
 
+    public AccountBuilder WithBike(string bike)
+    {
+        _account.Bike = bike;
+        return this;
+    }
+
     public AccountBuilder AsTraveller()
     {
         _account.IsTraveller = true;

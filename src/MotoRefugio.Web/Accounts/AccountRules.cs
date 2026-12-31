@@ -20,8 +20,23 @@ public readonly record struct PseudonymResult(PseudonymCheck Check, string? Valu
     public bool IsOk => Check == PseudonymCheck.Ok;
 }
 
+public enum BikeCheck
+{
+    Ok,
+    Empty,
+    TooLong,
+    Invalid,
+}
+
+public readonly record struct BikeResult(BikeCheck Check, string? Value)
+{
+    public bool IsOk => Check == BikeCheck.Ok;
+}
+
 public static class AccountRules
 {
+    public const int MaxBikeLength = 80;
+
     public const int MinPseudonymLength = 3;
 
     public const int MaxPseudonymLength = 30;
@@ -83,6 +98,24 @@ public static class AccountRules
         }
 
         return new PseudonymResult(PseudonymCheck.Ok, value);
+    }
+
+    public static BikeResult ValidateBike(string? raw)
+    {
+        var value = raw?.Trim();
+        if (string.IsNullOrEmpty(value))
+        {
+            return new BikeResult(BikeCheck.Empty, null);
+        }
+
+        if (value.Any(c => char.IsControl(c) || char.GetUnicodeCategory(c) == UnicodeCategory.Format))
+        {
+            return new BikeResult(BikeCheck.Invalid, null);
+        }
+
+        return value.Length > MaxBikeLength
+            ? new BikeResult(BikeCheck.TooLong, null)
+            : new BikeResult(BikeCheck.Ok, value);
     }
 
     /// <summary>Distinct, known codes in the order given; null when the set is empty or holds an unknown code.</summary>

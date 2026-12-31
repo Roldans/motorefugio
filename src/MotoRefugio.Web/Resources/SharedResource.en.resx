@@ -163,4 +163,16 @@
   <data name="PublicRequestPlaceholder" xml:space="preserve"><value>Requests to stay are not available yet.</value></data>
   <data name="PublicViewListing" xml:space="preserve"><value>View the listing</value></data>
   <data name="PublicBrowseBack" xml:space="preserve"><value>Back to the list of hosts</value></data>
+  <data name="BikeLabel" xml:space="preserve"><value>Your bike</value></data>
+  <data name="BikeHelp" xml:space="preserve"><value>Make and model, up to 80 characters.</value></data>
+  <data name="BikeError" xml:space="preserve"><value>Enter the make and model of your bike, up to 80 characters.</value></data>
+  <data name="ModerationSwitchLink" xml:space="preserve"><value>Traveller sign-ups</value></data>
+  <data name="ModerationSwitchHeading" xml:space="preserve"><value>Traveller sign-ups</value></data>
+  <data name="ModerationSwitchIntro" xml:space="preserve"><value>Decide when new travellers can sign up. Existing travellers are not affected.</value></data>
+  <data name="ModerationSwitchOpen" xml:space="preserve"><value>Traveller sign-ups are open.</value></data>
+  <data name="ModerationSwitchClosed" xml:space="preserve"><value>Traveller sign-ups are closed.</value></data>
+  <data name="ModerationSwitchCount" xml:space="preserve"><value>{0} of {1} approved hosts.</value></data>
+  <data name="ModerationSwitchOpenButton" xml:space="preserve"><value>Open traveller sign-ups</value></data>
+  <data name="ModerationSwitchCloseButton" xml:space="preserve"><value>Close traveller sign-ups</value></data>
+  <data name="ModerationBackLink" xml:space="preserve"><value>Back to moderation</value></data>
 </root>

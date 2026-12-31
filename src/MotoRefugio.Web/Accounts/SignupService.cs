@@ -40,6 +40,7 @@ public static class AccountFields
     public const string Pseudonym = "Pseudonym";
     public const string Languages = "Languages";
     public const string InterfaceLanguage = "InterfaceLanguage";
+    public const string Bike = "Bike";
     public const string Over18 = "Over18";
     public const string AcceptPrivacy = "AcceptPrivacy";
     public const string AcceptTerms = "AcceptTerms";
@@ -113,19 +114,27 @@ public sealed class SignupService(AppDbContext db, TimeProvider time)
     }
 
     public async Task<AccountResult> UpdateProfileAsync(
-        long accountId, string? pseudonymRaw, IReadOnlyCollection<string>? languageCodes, string? interfaceLanguage, CancellationToken ct)
+        long accountId, string? pseudonymRaw, IReadOnlyCollection<string>? languageCodes, string? interfaceLanguage,
+        string? bikeRaw, CancellationToken ct)
     {
         var invalid = new List<string>();
         var (pseudonym, languages) = ValidateProfile(pseudonymRaw, languageCodes, interfaceLanguage, invalid);
-        if (invalid.Count > 0)
-        {
-            return AccountResult.Invalid([.. invalid]);
-        }
-
         var account = await db.Set<Account>().FirstOrDefaultAsync(a => a.Id == accountId, ct);
         if (account is null)
         {
-            return AccountResult.Failed(AccountOutcome.NotFound);
+            return invalid.Count > 0 ? AccountResult.Invalid([.. invalid]) : AccountResult.Failed(AccountOutcome.NotFound);
+        }
+
+        // The bike belongs to travellers only (FR-007); a host-only account never stores one, whatever is posted.
+        var bike = account.IsTraveller ? AccountRules.ValidateBike(bikeRaw) : default;
+        if (account.IsTraveller && !bike.IsOk)
+        {
+            invalid.Add(AccountFields.Bike);
+        }
+
+        if (invalid.Count > 0)
+        {
+            return AccountResult.Invalid([.. invalid]);
         }
 
         var lowered = pseudonym!.ToLowerInvariant();
@@ -138,6 +147,11 @@ public sealed class SignupService(AppDbContext db, TimeProvider time)
         account.Pseudonym = pseudonym;
         account.Languages = languages!;
         account.InterfaceLanguage = interfaceLanguage!;
+        if (account.IsTraveller)
+        {
+            account.Bike = bike.Value;
+        }
+
         try
         {
             await db.SaveChangesAsync(ct);

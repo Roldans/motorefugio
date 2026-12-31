@@ -22,6 +22,11 @@ public sealed class EditModel(AppDbContext db, SignupService accounts) : PageMod
     [BindProperty]
     public string? InterfaceLanguage { get; set; }
 
+    [BindProperty]
+    public string? Bike { get; set; }
+
+    public bool IsTraveller { get; private set; }
+
     public HashSet<string> Errors { get; } = new(StringComparer.Ordinal);
 
     public string Language => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
@@ -43,6 +48,8 @@ public sealed class EditModel(AppDbContext db, SignupService accounts) : PageMod
         Pseudonym = account.Pseudonym;
         Languages = [.. account.Languages];
         InterfaceLanguage = account.InterfaceLanguage;
+        Bike = account.Bike;
+        IsTraveller = account.IsTraveller;
         return Page();
     }
 
@@ -54,7 +61,7 @@ public sealed class EditModel(AppDbContext db, SignupService accounts) : PageMod
             return Forbid();
         }
 
-        var result = await accounts.UpdateProfileAsync(id, Pseudonym, Languages, InterfaceLanguage, ct);
+        var result = await accounts.UpdateProfileAsync(id, Pseudonym, Languages, InterfaceLanguage, Bike, ct);
         switch (result.Outcome)
         {
             case AccountOutcome.Saved when result.Account is { } account:
@@ -69,6 +76,7 @@ public sealed class EditModel(AppDbContext db, SignupService accounts) : PageMod
                 break;
         }
 
+        IsTraveller = await db.Set<AccountRow>().AsNoTracking().AnyAsync(a => a.Id == id && a.IsTraveller, ct);
         ModelState.Clear();
         return Page();
     }

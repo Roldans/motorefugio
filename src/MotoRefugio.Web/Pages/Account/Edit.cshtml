@@ -32,6 +32,15 @@
     </select>
     @if (Model.Errors.Contains(AccountFields.InterfaceLanguage)) { <span role="alert">@L["InterfaceLanguageError"]</span> }
   </p>
+  @if (Model.IsTraveller)
+  {
+    <p>
+      <label for="Bike">@L["BikeLabel"]</label>
+      <input id="Bike" name="Bike" type="text" value="@Model.Bike" maxlength="@AccountRules.MaxBikeLength" required autocomplete="off" />
+      <small>@L["BikeHelp"]</small>
+      @if (Model.Errors.Contains(AccountFields.Bike)) { <span role="alert">@L["BikeError"]</span> }
+    </p>
+  }
   <button type="submit">@L["AccountEditSave"]</button>
 </form>
 <p><a href="/@Model.Language/account/">@L["AccountBackLink"]</a></p>

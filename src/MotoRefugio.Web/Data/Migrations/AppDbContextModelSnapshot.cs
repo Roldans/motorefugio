@@ -159,6 +159,39 @@ namespace MotoRefugio.Web.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MotoRefugio.Web.Data.Entities.Block", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("BlockedId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("blocked_id");
+
+                    b.Property<long>("BlockerId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("blocker_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_block");
+
+                    b.HasIndex("BlockedId")
+                        .HasDatabaseName("ix_block_blocked_id");
+
+                    b.HasIndex("BlockerId", "BlockedId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_block_blocker_id_blocked_id");
+
+                    b.ToTable("block", t =>
+                        {
+                            t.HasCheckConstraint("ck_block_not_self", "blocker_id <> blocked_id");
+                        });
+                });
+
             modelBuilder.Entity("MotoRefugio.Web.Data.Entities.City", b =>
                 {
                     b.Property<long>("Id")
@@ -241,6 +274,84 @@ namespace MotoRefugio.Web.Data.Migrations
                     b.ToTable("consent_record", t =>
                         {
                             t.HasCheckConstraint("ck_consent_record_kind", "kind IN ('privacy_notice', 'terms', 'listing_publication', 'age_18_plus')");
+                        });
+                });
+
+            modelBuilder.Entity("MotoRefugio.Web.Data.Entities.ContactRequest", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateOnly>("ArrivalOn")
+                        .HasColumnType("date")
+                        .HasColumnName("arrival_on");
+
+                    b.Property<DateOnly>("DepartureOn")
+                        .HasColumnType("date")
+                        .HasColumnName("departure_on");
+
+                    b.Property<long>("HostId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("host_id");
+
+                    b.Property<bool>("HostSharesEmail")
+                        .HasColumnType("boolean")
+                        .HasColumnName("host_shares_email");
+
+                    b.Property<long?>("ListingId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("listing_id");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("message");
+
+                    b.Property<short>("People")
+                        .HasColumnType("smallint")
+                        .HasColumnName("people");
+
+                    b.Property<DateTimeOffset>("SentAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("sent_at");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("state");
+
+                    b.Property<long>("TravellerId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("traveller_id");
+
+                    b.Property<bool>("TravellerSharesEmail")
+                        .HasColumnType("boolean")
+                        .HasColumnName("traveller_shares_email");
+
+                    b.HasKey("Id")
+                        .HasName("pk_contact_request");
+
+                    b.HasIndex("HostId")
+                        .HasDatabaseName("ix_contact_request_host_id");
+
+                    b.HasIndex("ListingId")
+                        .HasDatabaseName("ix_contact_request_listing_id");
+
+                    b.HasIndex("TravellerId")
+                        .HasDatabaseName("ix_contact_request_traveller_id");
+
+                    b.ToTable("contact_request", t =>
+                        {
+                            t.HasCheckConstraint("ck_contact_request_dates", "departure_on > arrival_on");
+
+                            t.HasCheckConstraint("ck_contact_request_people", "people BETWEEN 1 AND 5");
+
+                            t.HasCheckConstraint("ck_contact_request_state", "state IN ('pending', 'accepted', 'declined', 'expired', 'withdrawn', 'cancelled')");
                         });
                 });
 
@@ -696,6 +807,67 @@ namespace MotoRefugio.Web.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MotoRefugio.Web.Data.Entities.StayRecord", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateOnly>("ArrivalOn")
+                        .HasColumnType("date")
+                        .HasColumnName("arrival_on");
+
+                    b.Property<DateOnly>("DepartureOn")
+                        .HasColumnType("date")
+                        .HasColumnName("departure_on");
+
+                    b.Property<long>("HostId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("host_id");
+
+                    b.Property<DateOnly?>("InvitedOn")
+                        .HasColumnType("date")
+                        .HasColumnName("invited_on");
+
+                    b.Property<long>("TravellerId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("traveller_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_stay_record");
+
+                    b.HasIndex("HostId")
+                        .HasDatabaseName("ix_stay_record_host_id");
+
+                    b.HasIndex("TravellerId")
+                        .HasDatabaseName("ix_stay_record_traveller_id");
+
+                    b.ToTable("stay_record", t =>
+                        {
+                            t.HasCheckConstraint("ck_stay_record_dates", "departure_on > arrival_on");
+                        });
+                });
+
+            modelBuilder.Entity("MotoRefugio.Web.Data.Entities.Block", b =>
+                {
+                    b.HasOne("MotoRefugio.Web.Data.Entities.Account", null)
+                        .WithMany()
+                        .HasForeignKey("BlockedId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_block_account_blocked_id");
+
+                    b.HasOne("MotoRefugio.Web.Data.Entities.Account", null)
+                        .WithMany()
+                        .HasForeignKey("BlockerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_block_account_blocker_id");
+                });
+
             modelBuilder.Entity("MotoRefugio.Web.Data.Entities.City", b =>
                 {
                     b.HasOne("MotoRefugio.Web.Data.Entities.Region", null)
@@ -720,6 +892,29 @@ namespace MotoRefugio.Web.Data.Migrations
                         .HasForeignKey("LegalTextVersionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("fk_consent_record_legal_text_version_legal_text_version_id");
+                });
+
+            modelBuilder.Entity("MotoRefugio.Web.Data.Entities.ContactRequest", b =>
+                {
+                    b.HasOne("MotoRefugio.Web.Data.Entities.Account", null)
+                        .WithMany()
+                        .HasForeignKey("HostId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_contact_request_account_host_id");
+
+                    b.HasOne("MotoRefugio.Web.Data.Entities.Listing", null)
+                        .WithMany()
+                        .HasForeignKey("ListingId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_contact_request_listing_listing_id");
+
+                    b.HasOne("MotoRefugio.Web.Data.Entities.Account", null)
+                        .WithMany()
+                        .HasForeignKey("TravellerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_contact_request_account_traveller_id");
                 });
 
             modelBuilder.Entity("MotoRefugio.Web.Data.Entities.EmailFailure", b =>
@@ -765,6 +960,23 @@ namespace MotoRefugio.Web.Data.Migrations
                         .HasForeignKey("AccountId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .HasConstraintName("fk_sign_in_link_account_account_id");
+                });
+
+            modelBuilder.Entity("MotoRefugio.Web.Data.Entities.StayRecord", b =>
+                {
+                    b.HasOne("MotoRefugio.Web.Data.Entities.Account", null)
+                        .WithMany()
+                        .HasForeignKey("HostId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_stay_record_account_host_id");
+
+                    b.HasOne("MotoRefugio.Web.Data.Entities.Account", null)
+                        .WithMany()
+                        .HasForeignKey("TravellerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_stay_record_account_traveller_id");
                 });
 #pragma warning restore 612, 618
         }
