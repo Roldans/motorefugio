@@ -11,6 +11,8 @@ public static class CommandRunner
     public const int UnknownVerb = 2;
     public const int NotImplemented = 3;
     public const int DatabaseError = 4;
+    public const int AccountNotFound = 5;
+    public const int Refused = 6;
     public const int Usage = 64;
 
     private static readonly (string Verb, string Task, string Usage)[] Verbs =
@@ -61,6 +63,16 @@ public static class CommandRunner
         if (entry.Verb == "run-job")
         {
             return JobRunner.RunVerb(args[1], config, environmentName, stdout, stderr);
+        }
+
+        if (entry.Verb == "seed-synthetic")
+        {
+            return SeedSynthetic.RunVerb(config, environmentName, stdout, stderr);
+        }
+
+        if (entry.Verb == "set-moderator")
+        {
+            return SetModerator.RunVerb(args[1], config, stdout, stderr);
         }
 
         stderr.WriteLine($"'{entry.Verb}' is not implemented yet (task {entry.Task}).");

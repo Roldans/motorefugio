@@ -19,7 +19,12 @@ if (CommandRunner.IsVerb(args))
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.Warning);
-builder.Services.AddRazorPages(options => options.Conventions.Add(new LanguageRouteConvention()))
+builder.Services.AddRazorPages(options =>
+    {
+        options.Conventions.Add(new LanguageRouteConvention());
+        options.Conventions.AuthorizeAreaFolder(
+            ModeratorAuthorization.ModeratorArea, "/", ModeratorAuthorization.ModeratorPolicy);
+    })
     .AddViewLocalization()
     .AddMvcOptions(options => options.Filters.Add<ActivityPageFilter>());
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");

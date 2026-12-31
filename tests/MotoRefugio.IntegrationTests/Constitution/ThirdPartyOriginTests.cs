@@ -20,6 +20,9 @@ public class ThirdPartyOriginTests(AppFactory factory) : IClassFixture<AppFactor
         ["/en/account/notifications"] = HttpStatusCode.Redirect,
         ["/es/account/notifications"] = HttpStatusCode.Redirect,
         ["/it/account/notifications"] = HttpStatusCode.Redirect,
+        ["/en/mod"] = HttpStatusCode.Redirect,
+        ["/es/mod"] = HttpStatusCode.Redirect,
+        ["/it/mod"] = HttpStatusCode.Redirect,
     };
 
     private static CancellationToken Ct => TestContext.Current.CancellationToken;

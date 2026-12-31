@@ -28,8 +28,6 @@ public class CommandRunnerTests
     }
 
     [Theory]
-    [InlineData("seed-synthetic")]
-    [InlineData("set-moderator", "someone@example.invalid")]
     [InlineData("load-cities", "cities.csv")]
     public void KnownVerbs_ReachTheirHandler(params string[] args)
     {
@@ -37,6 +35,63 @@ public class CommandRunnerTests
         Assert.Equal(CommandRunner.NotImplemented, r.Code);
         Assert.Contains("not implemented yet", r.Err);
         Assert.DoesNotContain("example.invalid", r.Err);
+    }
+
+    [Theory]
+    [InlineData("Production")]
+    [InlineData("production")]
+    [InlineData("Prod")]
+    [InlineData("Staging")]
+    [InlineData("")]
+    public void SeedSynthetic_OutsideDevelopment_RefusesBeforeReadingConfigOrTheDatabase(string environment)
+    {
+        var settings = new Dictionary<string, string?>
+        {
+            ["ConnectionStrings:Main"] = "Host=127.0.0.1;Port=1;Database=x;Username=SENTINELUSER;Timeout=1;Command Timeout=1",
+        };
+        var r = Run(environment, settings, "seed-synthetic");
+        Assert.Equal(CommandRunner.Refused, r.Code);
+        Assert.Contains("refuses to run in Production", r.Err);
+        Assert.DoesNotContain("SENTINEL", r.Err + r.Out);
+        Assert.Equal(CommandRunner.Refused, Run(environment, null, "seed-synthetic").Code);
+    }
+
+    [Theory]
+    [InlineData("seed-synthetic")]
+    [InlineData("set-moderator", "someone@example.invalid")]
+    public void DatabaseVerbs_WithoutAConnectionString_ExitOneNamingTheKey(params string[] args)
+    {
+        var r = Run("Development", null, args);
+        Assert.Equal(CommandRunner.ConfigInvalid, r.Code);
+        Assert.Contains("ConnectionStrings:Main is required.", r.Err);
+    }
+
+    [Theory]
+    [InlineData("seed-synthetic")]
+    [InlineData("set-moderator", "someone@example.invalid")]
+    public void DatabaseVerbs_WithAnUnreachableDatabase_ExitWithDatabaseErrorAndDoNotEchoTheSettings(params string[] args)
+    {
+        var settings = new Dictionary<string, string?>
+        {
+            ["ConnectionStrings:Main"] = "Host=127.0.0.1;Port=1;Database=x;Username=SENTINELUSER;Timeout=1;Command Timeout=1",
+        };
+        var r = Run("Development", settings, args);
+        Assert.Equal(CommandRunner.DatabaseError, r.Code);
+        Assert.DoesNotContain("SENTINEL", r.Err + r.Out);
+        Assert.DoesNotContain("127.0.0.1", r.Err + r.Out);
+        Assert.DoesNotContain("example.invalid", r.Err + r.Out);
+    }
+
+    [Fact]
+    public void SeedSynthetic_AcceptsOnlySyntheticAddresses()
+    {
+        Assert.Equal("rider@example.invalid", SeedSynthetic.RequireSynthetic("rider@example.invalid"));
+        Assert.Equal("rider@example.invalid", SeedSynthetic.Address("rider"));
+        Assert.Throws<ArgumentException>(() => SeedSynthetic.RequireSynthetic("rider" + "@" + "example.com"));
+        Assert.Throws<ArgumentException>(() => SeedSynthetic.RequireSynthetic("rider@example.invalid" + ".org"));
+        Assert.Throws<ArgumentException>(() => SeedSynthetic.RequireSynthetic("@example.invalid"));
+        Assert.Throws<ArgumentException>(() => SeedSynthetic.RequireSynthetic("a" + "@" + "b.invalid@example.invalid"));
+        Assert.Throws<ArgumentException>(() => SeedSynthetic.RequireSynthetic(string.Empty));
     }
 
     [Fact]
