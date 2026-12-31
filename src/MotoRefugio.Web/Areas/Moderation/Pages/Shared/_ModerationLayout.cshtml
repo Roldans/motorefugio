@@ -1,0 +1,25 @@
+@{
+  var lang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+}
+<!DOCTYPE html>
+<html lang="@lang">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@L["ModerationTitle"] - @L["SiteName"]</title>
+  <link rel="stylesheet" href="~/static/css/site.css" />
+</head>
+<body>
+  <header>
+    <a href="/@lang/mod/">@L["ModerationTitle"]</a>
+    <nav aria-label="@L["AccountNavLabel"]">
+      <form method="post" action="/@lang/signout/" asp-antiforgery="true">
+        <button type="submit">@L["SignOutButton"]</button>
+      </form>
+    </nav>
+  </header>
+  <main>
+    @RenderBody()
+  </main>
+</body>
+</html>

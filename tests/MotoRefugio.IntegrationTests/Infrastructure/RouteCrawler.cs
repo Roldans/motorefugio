@@ -31,6 +31,8 @@ public static class RouteCrawler
         return [.. urls];
     }
 
+    public static IEnumerable<string> ExpandPattern(RoutePattern pattern, List<string> problems) => Expand(pattern, problems);
+
     private static IEnumerable<string> Expand(RoutePattern pattern, List<string> problems)
     {
         var paths = new List<string> { string.Empty };

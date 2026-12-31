@@ -9,6 +9,10 @@ else
 {
     <h1>@L["SignInHeading"]</h1>
     <p>@L["SignInIntro"]</p>
+    @if (Model.NeedsMagicLink)
+    {
+        <p role="alert">@L["SignInModeratorNeedsMagicLink"]</p>
+    }
     @if (Model.InvalidEmail)
     {
         <p role="alert">@L["SignInInvalidEmail"]</p>

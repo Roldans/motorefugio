@@ -36,6 +36,11 @@ public sealed class IndexModel(
     [BindProperty(SupportsGet = true)]
     public string? Next { get; set; }
 
+    [BindProperty(SupportsGet = true)]
+    public string? Reason { get; set; }
+
+    public bool NeedsMagicLink => string.Equals(Reason, "moderator", StringComparison.Ordinal);
+
     public bool Sent { get; private set; }
 
     public bool InvalidEmail { get; private set; }

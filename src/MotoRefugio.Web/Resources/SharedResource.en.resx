@@ -51,4 +51,8 @@
   <data name="NotificationsOffState" xml:space="preserve"><value>Notification emails are turned off.</value></data>
   <data name="NotificationsStopButton" xml:space="preserve"><value>Stop notifications</value></data>
   <data name="NotificationsResubscribeButton" xml:space="preserve"><value>Turn notifications on</value></data>
+  <data name="ModerationTitle" xml:space="preserve"><value>Moderation</value></data>
+  <data name="ModerationHeading" xml:space="preserve"><value>Moderation area</value></data>
+  <data name="ModerationIntro" xml:space="preserve"><value>Moderation tools will appear here.</value></data>
+  <data name="SignInModeratorNeedsMagicLink" xml:space="preserve"><value>Moderator pages need a fresh sign-in link. Request a new link below and open it to continue.</value></data>
 </root>

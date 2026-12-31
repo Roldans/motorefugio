@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Options;
 using MotoRefugio.Web.Web;
 
@@ -25,7 +26,8 @@ public static class AuthRegistration
             options.Events.OnRedirectToLogin = context => RedirectToSignIn(context.HttpContext, context.Response);
             options.Events.OnRedirectToAccessDenied = context => RedirectToSignIn(context.HttpContext, context.Response);
         });
-        services.AddAuthorization();
+        services.AddAuthorization(ModeratorAuthorization.AddModeratorPolicy);
+        services.AddSingleton<IAuthorizationMiddlewareResultHandler, ModeratorAuthorizationResultHandler>();
         services.AddSingleton<DbTicketStore>();
         services.AddSingleton<ITicketStore>(sp => sp.GetRequiredService<DbTicketStore>());
         services.AddSingleton<IPostConfigureOptions<CookieAuthenticationOptions>, SessionStorePostConfigure>();
@@ -33,7 +35,7 @@ public static class AuthRegistration
         return services;
     }
 
-    private static Task RedirectToSignIn(HttpContext context, HttpResponse response)
+    internal static Task RedirectToSignIn(HttpContext context, HttpResponse response, string? reason = null)
     {
         var language = context.GetRouteValue(SupportedLanguages.RouteKey) as string;
         if (!SupportedLanguages.IsSupported(language))
@@ -42,10 +44,21 @@ public static class AuthRegistration
         }
 
         var url = $"/{language}/signin/";
+        var query = new List<string>();
+        if (reason is not null)
+        {
+            query.Add("reason=" + Uri.EscapeDataString(reason));
+        }
+
         var next = context.Request.Path + context.Request.QueryString;
         if (HttpMethods.IsGet(context.Request.Method) && TargetPaths.IsValidShape(next))
         {
-            url += "?next=" + Uri.EscapeDataString(next);
+            query.Add("next=" + Uri.EscapeDataString(next));
+        }
+
+        if (query.Count > 0)
+        {
+            url += "?" + string.Join('&', query);
         }
 
         response.Redirect(url);

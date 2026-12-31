@@ -51,4 +51,8 @@
   <data name="NotificationsOffState" xml:space="preserve"><value>Los correos de notificación están desactivados.</value></data>
   <data name="NotificationsStopButton" xml:space="preserve"><value>Dejar de recibir notificaciones</value></data>
   <data name="NotificationsResubscribeButton" xml:space="preserve"><value>Activar las notificaciones</value></data>
+  <data name="ModerationTitle" xml:space="preserve"><value>Moderación</value></data>
+  <data name="ModerationHeading" xml:space="preserve"><value>Zona de moderación</value></data>
+  <data name="ModerationIntro" xml:space="preserve"><value>Las herramientas de moderación aparecerán aquí.</value></data>
+  <data name="SignInModeratorNeedsMagicLink" xml:space="preserve"><value>Las páginas de moderación requieren un enlace de acceso nuevo. Solicita un enlace abajo y ábrelo para continuar.</value></data>
 </root>
