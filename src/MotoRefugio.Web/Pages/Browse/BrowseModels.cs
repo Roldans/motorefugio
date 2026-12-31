@@ -3,7 +3,7 @@ using MotoRefugio.Web.Data.Entities;
 
 namespace MotoRefugio.Web.Pages.Browse;
 
-public sealed record BrowseCity(long Id, string Name, int Count);
+public sealed record BrowseCity(long Id, string Name, decimal Lat, decimal Lon, int Count);
 
 public sealed record BrowseRegion(string Name, int Total, IReadOnlyList<BrowseCity> Cities);
 

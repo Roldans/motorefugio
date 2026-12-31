@@ -1,6 +1,11 @@
 @page "/browse"
 @model MotoRefugio.Web.Pages.Browse.IndexModel
+@section Head {
+  <link rel="stylesheet" href="~/static/vendor/maplibre-gl/maplibre-gl.css" />
+}
 <h1>@L["BrowseHeading"]</h1>
+<div id="map" class="map" role="region" aria-label="@L["BrowseMapLabel"]" hidden></div>
+<script type="application/json" id="city-pins">@Html.Raw(Model.PinsJson)</script>
 @if (Model.Countries.Count == 0)
 {
   <p>@L["BrowseEmpty"]</p>
@@ -22,3 +27,8 @@
   </section>
 }
 <p><a href="/@Model.Language/">@L["BrowseHomeLink"]</a></p>
+@section Scripts {
+  <script defer src="~/static/vendor/maplibre-gl/maplibre-gl.js"></script>
+  <script defer src="~/static/vendor/pmtiles/pmtiles.js"></script>
+  <script defer src="~/static/js/map.js"></script>
+}

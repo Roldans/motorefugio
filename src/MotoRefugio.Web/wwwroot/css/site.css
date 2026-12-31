@@ -14,3 +14,11 @@ footer nav a {
   border: 1px solid currentcolor;
   padding: 0.5rem;
 }
+
+.map {
+  height: 24rem;
+}
+
+.map[hidden] {
+  display: none;
+}

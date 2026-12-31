@@ -72,7 +72,7 @@ public class BrowsePagesTests(AppFactory factory) : IClassFixture<AppFactory>
 
         var html = await GetAsync($"/{language}/browse/");
 
-        Assert.DoesNotContain("<script", html, StringComparison.OrdinalIgnoreCase);
+        BrowseMapTests.AssertOnlyTheMapScripts(html);
         Assert.Contains(spain, html, StringComparison.Ordinal);
         Assert.True(html.IndexOf(spain, StringComparison.Ordinal) < html.IndexOf(regionName, StringComparison.Ordinal));
         Assert.Contains($"{regionName} (", html, StringComparison.Ordinal);

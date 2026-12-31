@@ -152,6 +152,7 @@
   <data name="BrowseCountryIT" xml:space="preserve"><value>Italia</value></data>
   <data name="BrowseListingsCount" xml:space="preserve"><value>{0} annuncio/i</value></data>
   <data name="BrowseHomeLink" xml:space="preserve"><value>Torna alla pagina iniziale</value></data>
+  <data name="BrowseMapLabel" xml:space="preserve"><value>Mappa delle città con annunci</value></data>
   <data name="PublicOffersLabel" xml:space="preserve"><value>Cosa si offre</value></data>
   <data name="PublicMaxPeopleLabel" xml:space="preserve"><value>Massimo di persone</value></data>
   <data name="PublicMaxNightsLabel" xml:space="preserve"><value>Massimo di notti</value></data>
