@@ -1,0 +1,33 @@
+@page "/listings/{listingId:long}"
+@model MotoRefugio.Web.Pages.Browse.ListingModel
+@using MotoRefugio.Web.Accounts
+@{
+  var item = Model.Item!;
+}
+<h1>@item.Pseudonym</h1>
+<dl>
+  <dt>@L["ListingCityLabel"]</dt>
+  <dd><a href="/@Model.Language/cities/@item.CityId/">@item.CityName</a></dd>
+  <dt>@L["PublicOffersLabel"]</dt>
+  <dd>@string.Join(", ", new[]
+  {
+      item.Sofa ? L["ListingOfferSofa"].Value : null,
+      item.Room ? L["ListingOfferRoom"].Value : null,
+      item.Tent ? L["ListingOfferTent"].Value : null,
+  }.Where(x => x is not null))</dd>
+  <dt>@L["PublicMaxPeopleLabel"]</dt>
+  <dd>@item.MaxPeople</dd>
+  <dt>@L["PublicMaxNightsLabel"]</dt>
+  <dd>@item.MaxNights</dd>
+  <dt>@L["PublicBikeSpaceLabel"]</dt>
+  <dd>@(item.BikeSpace ? L["ModerationYes"] : L["ModerationNo"])</dd>
+  <dt>@L["SpokenLanguagesLabel"]</dt>
+  <dd>@string.Join(", ", item.Languages.Select(c => AccountRules.SpokenLanguages.TryGetValue(c, out var name) ? name : c))</dd>
+  <dt>@L["PublicHouseRulesLabel"]</dt>
+  <dd>@item.HouseRules</dd>
+  <dt>@L["PublicRecommendationsLabel"]</dt>
+  <dd>@Model.Recommendations</dd>
+</dl>
+<p>@string.Format(System.Globalization.CultureInfo.CurrentCulture, L["PublicMaxPeopleSentence"].Value, item.MaxPeople)</p>
+<p>@L["PublicRequestPlaceholder"]</p>
+<p><a href="/@Model.Language/browse/">@L["PublicBrowseBack"]</a></p>

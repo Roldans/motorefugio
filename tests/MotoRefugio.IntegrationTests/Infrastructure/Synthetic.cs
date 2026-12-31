@@ -16,6 +16,15 @@ public static class Synthetic
     public static string Pseudonym()
         => "Rider-" + string.Concat(RandomNumberGenerator.GetBytes(8).Select(b => (char)('a' + (b % 26))));
 
+    // A reserved fictional UK mobile range plus random digits, so the value is unique per run and never a real number.
+    public static string Phone() => "+44 7700 900" + Digits(3);
+
+    public static string StreetAddress()
+        => "Calle Sintetica-" + Hex(3) + " " + (RandomNumberGenerator.GetInt32(1, 200)).ToString(System.Globalization.CultureInfo.InvariantCulture) + ", " + Digits(5);
+
+    private static string Digits(int count)
+        => string.Concat(Enumerable.Range(0, count).Select(_ => (char)('0' + RandomNumberGenerator.GetInt32(10))));
+
     private static string Hex(int bytes) => Convert.ToHexString(RandomNumberGenerator.GetBytes(bytes)).ToLowerInvariant();
 }
 

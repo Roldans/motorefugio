@@ -1,0 +1,23 @@
+@page "/cities/{cityId:long}"
+@model MotoRefugio.Web.Pages.Browse.CityModel
+<h1>@Model.CityName</h1>
+<p>@Model.RegionName</p>
+@foreach (var card in Model.Cards)
+{
+  <article>
+    <h2>@card.Pseudonym</h2>
+    <dl>
+      <dt>@L["PublicOffersLabel"]</dt>
+      <dd>@string.Join(", ", new[]
+      {
+          card.Sofa ? L["ListingOfferSofa"].Value : null,
+          card.Room ? L["ListingOfferRoom"].Value : null,
+          card.Tent ? L["ListingOfferTent"].Value : null,
+      }.Where(x => x is not null))</dd>
+      <dt>@L["PublicMaxPeopleLabel"]</dt>
+      <dd>@card.MaxPeople</dd>
+    </dl>
+    <p><a href="/@Model.Language/listings/@card.Id/">@L["PublicViewListing"]</a></p>
+  </article>
+}
+<p><a href="/@Model.Language/browse/">@L["PublicBrowseBack"]</a></p>

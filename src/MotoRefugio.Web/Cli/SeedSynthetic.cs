@@ -1,11 +1,13 @@
 using Microsoft.EntityFrameworkCore;
 using MotoRefugio.Web.Data;
+using MotoRefugio.Web.Data.Entities;
+using MotoRefugio.Web.Domain;
 
 namespace MotoRefugio.Web.Cli;
 
 /// <summary>
 /// The seed-synthetic CLI verb: loads synthetic data for development and tests. It runs only in Development, refuses everywhere else and only
-/// ever uses addresses under <see cref="Domain"/>. Later stories add the rows it creates.
+/// ever uses addresses under <see cref="Domain"/>. It is idempotent: rows that already exist are left alone.
 /// </summary>
 public static class SeedSynthetic
 {
@@ -51,8 +53,8 @@ public static class SeedSynthetic
         try
         {
             using var db = new AppDbContext(new DbContextOptionsBuilder<AppDbContext>().UseNpgsql(connectionString).Options);
-            var count = Seed(db);
-            stdout.WriteLine($"Synthetic seed done ({count} accounts)");
+            var created = Seed(db);
+            stdout.WriteLine($"Synthetic seed done ({created.Accounts} accounts, {created.Cities} cities, {created.Listings} listings created)");
             return CommandRunner.Ok;
         }
         catch (Exception ex)
@@ -63,14 +65,132 @@ public static class SeedSynthetic
         }
     }
 
-    // Later stories add their rows here; the skeleton checks the database is reachable and creates nothing.
-    private static int Seed(AppDbContext db)
+    private readonly record struct SeedCounts(int Accounts, int Cities, int Listings);
+
+    private sealed record SeedCity(string RegionCode, string Country, string RegionName, string CityName, decimal Lat, decimal Lon);
+
+    private sealed record SeedHost(string Local, string Pseudonym, string City, string Status, string[] Languages, string HouseRules, string? Reason);
+
+    private static readonly SeedCity[] Cities =
+    [
+        new("SYN-ES-1", "ES", "Synthetic Region ES One", "Synthetica Alta", 40.4168m, -3.7038m),
+        new("SYN-ES-2", "ES", "Synthetic Region ES Two", "Synthetica Baja", 41.3874m, 2.1686m),
+        new("SYN-IT-1", "IT", "Synthetic Region IT One", "Sintetica Nord", 45.4642m, 9.1900m),
+    ];
+
+    private static readonly SeedHost[] Hosts =
+    [
+        new("seed-host-pending", "Seed-Pending", "Synthetica Alta", ListingStatuses.Pending, ["es"], "Quiet after ten.", null),
+        new("seed-host-approved-es", "Seed-Approved-ES", "Synthetica Alta", ListingStatuses.Approved, ["es", "en"], "Shoes off inside.", null),
+        new("seed-host-approved-it", "Seed-Approved-IT", "Sintetica Nord", ListingStatuses.Approved, ["it", "en"], "Helmets stay in the hall.", null),
+        new("seed-host-rejected", "Seed-Rejected", "Synthetica Baja", ListingStatuses.Rejected, ["es"], "Open house.", "Please describe the space in more detail."),
+        new("seed-host-paused", "Seed-Paused", "Synthetica Baja", ListingStatuses.Paused, ["es", "it"], "No smoking indoors.", null),
+    ];
+
+    private static SeedCounts Seed(AppDbContext db)
     {
         if (!db.Database.CanConnect())
         {
             throw new InvalidOperationException("The database is not reachable.");
         }
 
-        return 0;
+        var cities = SeedCities(db, out var createdCities);
+        var accounts = 0;
+        var listings = 0;
+        accounts += EnsureAccount(db, "seed-moderator", "Seed-Moderator", ["es"], moderator: true) is null ? 0 : 1;
+        foreach (var host in Hosts)
+        {
+            var created = EnsureAccount(db, host.Local, host.Pseudonym, host.Languages, moderator: false);
+            accounts += created is null ? 0 : 1;
+            var account = created ?? db.Set<Account>().Single(a => a.Email == Address(host.Local));
+            listings += EnsureListing(db, account, cities[host.City], host);
+        }
+
+        return new SeedCounts(accounts, createdCities, listings);
     }
+
+    private static Dictionary<string, long> SeedCities(AppDbContext db, out int created)
+    {
+        created = 0;
+        var result = new Dictionary<string, long>(StringComparer.Ordinal);
+        foreach (var seed in Cities)
+        {
+            var region = db.Set<Region>().FirstOrDefault(r => r.Code == seed.RegionCode);
+            if (region is null)
+            {
+                region = new Region
+                {
+                    Code = seed.RegionCode,
+                    Country = seed.Country,
+                    NameEs = seed.RegionName,
+                    NameIt = seed.RegionName,
+                    NameEn = seed.RegionName,
+                    IsOpen = true,
+                };
+                db.Add(region);
+                db.SaveChanges();
+            }
+
+            var city = db.Set<City>().FirstOrDefault(c => c.RegionId == region.Id && c.Name == seed.CityName);
+            if (city is null)
+            {
+                city = new City { RegionId = region.Id, Name = seed.CityName, Lat = seed.Lat, Lon = seed.Lon };
+                db.Add(city);
+                db.SaveChanges();
+                created++;
+            }
+
+            result[seed.CityName] = city.Id;
+        }
+
+        return result;
+    }
+
+    private static Account? EnsureAccount(AppDbContext db, string local, string pseudonym, string[] languages, bool moderator)
+    {
+        var email = Address(local);
+        if (db.Set<Account>().Any(a => a.Email == email))
+        {
+            return null;
+        }
+
+        var account = new Account
+        {
+            Email = email,
+            Pseudonym = pseudonym,
+            Languages = languages,
+            InterfaceLanguage = languages[0],
+            IsModerator = moderator,
+            LastActivityOn = TodayInMadrid(),
+        };
+        db.Add(account);
+        db.SaveChanges();
+        return account;
+    }
+
+    private static int EnsureListing(AppDbContext db, Account host, long cityId, SeedHost seed)
+    {
+        if (db.Set<Listing>().Any(l => l.HostId == host.Id))
+        {
+            return 0;
+        }
+
+        db.Add(new Listing
+        {
+            HostId = host.Id,
+            CityId = cityId,
+            OffersSofa = true,
+            OffersRoom = seed.Status == ListingStatuses.Approved,
+            MaxPeople = 2,
+            MaxNights = 3,
+            BikeSpace = true,
+            HouseRules = seed.HouseRules,
+            Status = seed.Status,
+            RejectionReason = seed.Reason,
+        });
+        db.SaveChanges();
+        return 1;
+    }
+
+    private static DateOnly TodayInMadrid() => TimeProvider.System.TodayInMadrid();
 }
