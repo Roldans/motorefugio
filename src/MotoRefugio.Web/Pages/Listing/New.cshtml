@@ -1,0 +1,17 @@
+@page "/listing/new"
+@model MotoRefugio.Web.Pages.Listing.NewModel
+@using MotoRefugio.Web.Listings
+<h1>@L["ListingNewHeading"]</h1>
+@if (Model.Errors.Count > 0)
+{
+    <p role="alert">@L["SignupErrorsSummary"]</p>
+}
+<form method="post" action="/@Model.Language/listing/new/" asp-antiforgery="true">
+  <partial name="_ListingFields" model="Model" />
+  <p>
+    <label><input type="checkbox" name="Consent" value="true" /> @L["ListingConsentBefore"] <a href="/@Model.Language/legal/privacy_notice/">@L["PrivacyLinkText"]</a></label>
+    @if (Model.Errors.Contains(ListingFields.Consent)) { <span role="alert">@L["ConsentRequired"]</span> }
+  </p>
+  <button type="submit">@L["ListingSubmit"]</button>
+</form>
+<p><a href="/@Model.Language/account/">@L["AccountBackLink"]</a></p>

@@ -1,0 +1,44 @@
+@model MotoRefugio.Web.Pages.Listing.ListingFormModel
+@using MotoRefugio.Web.Listings
+<p>
+  <label for="CityId">@L["ListingCityLabel"]</label>
+  <select id="CityId" name="CityId" required>
+    <option value="">-</option>
+    @foreach (var region in Model.Regions)
+    {
+      <optgroup label="@region.Name">
+        @foreach (var city in region.Cities)
+        {
+          <option value="@city.Id" selected="@(city.Id == Model.CityId)">@city.Name</option>
+        }
+      </optgroup>
+    }
+  </select>
+  @if (Model.Errors.Contains(ListingFields.City)) { <span role="alert">@L["ListingCityError"]</span> }
+</p>
+<fieldset>
+  <legend>@L["ListingOffersLegend"]</legend>
+  <label><input type="checkbox" name="OffersSofa" value="true" checked="@Model.OffersSofa" /> @L["ListingOfferSofa"]</label>
+  <label><input type="checkbox" name="OffersRoom" value="true" checked="@Model.OffersRoom" /> @L["ListingOfferRoom"]</label>
+  <label><input type="checkbox" name="OffersTent" value="true" checked="@Model.OffersTent" /> @L["ListingOfferTent"]</label>
+  @if (Model.Errors.Contains(ListingFields.Offers)) { <span role="alert">@L["ListingOffersError"]</span> }
+</fieldset>
+<p>
+  <label for="MaxPeople">@L["ListingMaxPeopleLabel"]</label>
+  <input id="MaxPeople" name="MaxPeople" type="number" min="1" max="5" value="@(Model.MaxPeople > 0 ? Model.MaxPeople.ToString(System.Globalization.CultureInfo.InvariantCulture) : "")" required />
+  @if (Model.Errors.Contains(ListingFields.MaxPeople)) { <span role="alert">@L["ListingMaxPeopleError"]</span> }
+</p>
+<p>
+  <label for="MaxNights">@L["ListingMaxNightsLabel"]</label>
+  <input id="MaxNights" name="MaxNights" type="number" min="1" max="7" value="@(Model.MaxNights > 0 ? Model.MaxNights.ToString(System.Globalization.CultureInfo.InvariantCulture) : "")" required />
+  @if (Model.Errors.Contains(ListingFields.MaxNights)) { <span role="alert">@L["ListingMaxNightsError"]</span> }
+</p>
+<p>
+  <label for="HouseRules">@L["ListingHouseRulesLabel"]</label>
+  <textarea id="HouseRules" name="HouseRules" maxlength="1000" rows="5" required>@Model.HouseRules</textarea>
+  <small>@L["ListingHouseRulesHelp"]</small>
+  @if (Model.Errors.Contains(ListingFields.HouseRules)) { <span role="alert">@L["ListingHouseRulesError"]</span> }
+</p>
+<p>
+  <label><input type="checkbox" name="BikeSpace" value="true" checked="@Model.BikeSpace" /> @L["ListingBikeSpaceLabel"]</label>
+</p>

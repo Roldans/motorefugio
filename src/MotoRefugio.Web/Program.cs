@@ -61,6 +61,9 @@ builder.Services.AddScoped<ActivityTracker>();
 builder.Services.AddScoped<AbuseLog>();
 builder.Services.AddSingleton<PendingSignup>();
 builder.Services.AddScoped<MotoRefugio.Web.Accounts.SignupService>();
+builder.Services.AddScoped<MotoRefugio.Web.Listings.ListingEmails>();
+builder.Services.AddScoped<MotoRefugio.Web.Listings.ListingService>();
+builder.Services.AddScoped<MotoRefugio.Web.Listings.ListingModerationService>();
 builder.Services.AddJobs();
 
 var app = builder.Build();

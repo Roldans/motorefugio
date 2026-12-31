@@ -1,0 +1,13 @@
+@page "/listing/edit"
+@model MotoRefugio.Web.Pages.Listing.EditModel
+<h1>@L["ListingEditHeading"]</h1>
+<p>@L["ListingReviewNotice"]</p>
+@if (Model.Errors.Count > 0)
+{
+    <p role="alert">@L["SignupErrorsSummary"]</p>
+}
+<form method="post" action="/@Model.Language/listing/edit/" asp-antiforgery="true">
+  <partial name="_ListingFields" model="Model" />
+  <button type="submit">@L["ListingSave"]</button>
+</form>
+<p><a href="/@Model.Language/account/">@L["AccountBackLink"]</a></p>

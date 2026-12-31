@@ -16,7 +16,47 @@
   <dd>@(AccountRules.SpokenLanguages.TryGetValue(account.InterfaceLanguage, out var ui) ? ui : account.InterfaceLanguage)</dd>
 </dl>
 <h2>@L["AccountListingHeading"]</h2>
-<p>@L["AccountNoListing"]</p>
+@if (Model.Listing is { } listing)
+{
+  <dl>
+    <dt>@L["ListingCityLabel"]</dt>
+    <dd>@Model.ListingCity</dd>
+    <dt>@L["ListingStatusLabel"]</dt>
+    <dd>@(listing.Status switch
+    {
+        "approved" => L["ListingStatusApproved"].Value,
+        "rejected" => L["ListingStatusRejected"].Value,
+        "paused" => L["ListingStatusPaused"].Value,
+        _ => L["ListingStatusPending"].Value,
+    })</dd>
+    @if (listing.Status == "rejected" && !string.IsNullOrWhiteSpace(listing.RejectionReason))
+    {
+      <dt>@L["ListingRejectionReasonLabel"]</dt>
+      <dd>@listing.RejectionReason</dd>
+    }
+  </dl>
+  <p>
+    <a href="/@Model.Language/listing/edit/">@L["ListingEditLink"]</a>
+    <a href="/@Model.Language/listing/delete/">@L["ListingDeleteLink"]</a>
+  </p>
+  @if (listing.Status == "approved")
+  {
+    <form method="post" action="/@Model.Language/listing/pause/" asp-antiforgery="true">
+      <button type="submit">@L["ListingPauseButton"]</button>
+    </form>
+  }
+  else if (listing.Status == "paused")
+  {
+    <form method="post" action="/@Model.Language/listing/resume/" asp-antiforgery="true">
+      <button type="submit">@L["ListingResumeButton"]</button>
+    </form>
+  }
+}
+else
+{
+  <p>@L["AccountNoListing"]</p>
+  <p><a href="/@Model.Language/listing/new/">@L["ListingCreateLink"]</a></p>
+}
 <p>
   <a href="/@Model.Language/account/edit/">@L["AccountEditLink"]</a>
   <a href="/@Model.Language/account/notifications/">@L["NotificationsHeading"]</a>

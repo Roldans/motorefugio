@@ -1,0 +1,4 @@
+@model EmailViewModel
+<p>@L["EmailListingPendingIntro"]</p>
+<p><a href="@Model.ActionUrl">@Model.ActionUrl</a></p>
+@await Html.PartialAsync("/Emails/_Footer.cshtml", Model)
