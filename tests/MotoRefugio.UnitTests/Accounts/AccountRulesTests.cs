@@ -61,4 +61,20 @@ public class AccountRulesTests
         Assert.Null(AccountRules.NormaliseLanguages([]));
         Assert.Null(AccountRules.NormaliseLanguages(null));
     }
+
+    [Theory]
+    [InlineData(null, BikeCheck.Empty)]
+    [InlineData("", BikeCheck.Empty)]
+    [InlineData("   ", BikeCheck.Empty)]
+    [InlineData("Synthetic\tTourer", BikeCheck.Invalid)]
+    [InlineData("Synthetic\u200BTourer", BikeCheck.Invalid)]
+    public void ValidateBike_RefusesEmptyAndControlCharacters(string? raw, BikeCheck expected)
+        => Assert.Equal(expected, AccountRules.ValidateBike(raw).Check);
+
+    [Fact]
+    public void ValidateBike_LimitIs80AfterTrimming()
+    {
+        Assert.Equal(new string('b', 80), AccountRules.ValidateBike(" " + new string('b', 80) + " ").Value);
+        Assert.Equal(BikeCheck.TooLong, AccountRules.ValidateBike(new string('b', 81)).Check);
+    }
 }

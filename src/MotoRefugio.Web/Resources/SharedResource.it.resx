@@ -163,4 +163,16 @@
   <data name="PublicRequestPlaceholder" xml:space="preserve"><value>Le richieste di ospitalità non sono ancora disponibili.</value></data>
   <data name="PublicViewListing" xml:space="preserve"><value>Vedi l'annuncio</value></data>
   <data name="PublicBrowseBack" xml:space="preserve"><value>Torna all'elenco degli ospitanti</value></data>
+  <data name="BikeLabel" xml:space="preserve"><value>La tua moto</value></data>
+  <data name="BikeHelp" xml:space="preserve"><value>Marca e modello, fino a 80 caratteri.</value></data>
+  <data name="BikeError" xml:space="preserve"><value>Inserisci marca e modello della tua moto, fino a 80 caratteri.</value></data>
+  <data name="ModerationSwitchLink" xml:space="preserve"><value>Iscrizioni dei viaggiatori</value></data>
+  <data name="ModerationSwitchHeading" xml:space="preserve"><value>Iscrizioni dei viaggiatori</value></data>
+  <data name="ModerationSwitchIntro" xml:space="preserve"><value>Decidi quando i nuovi viaggiatori possono iscriversi. I viaggiatori esistenti non sono interessati.</value></data>
+  <data name="ModerationSwitchOpen" xml:space="preserve"><value>Le iscrizioni dei viaggiatori sono aperte.</value></data>
+  <data name="ModerationSwitchClosed" xml:space="preserve"><value>Le iscrizioni dei viaggiatori sono chiuse.</value></data>
+  <data name="ModerationSwitchCount" xml:space="preserve"><value>{0} di {1} host approvati.</value></data>
+  <data name="ModerationSwitchOpenButton" xml:space="preserve"><value>Apri le iscrizioni dei viaggiatori</value></data>
+  <data name="ModerationSwitchCloseButton" xml:space="preserve"><value>Chiudi le iscrizioni dei viaggiatori</value></data>
+  <data name="ModerationBackLink" xml:space="preserve"><value>Torna alla moderazione</value></data>
 </root>

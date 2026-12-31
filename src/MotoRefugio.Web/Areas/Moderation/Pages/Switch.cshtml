@@ -1,0 +1,11 @@
+@page "/mod/switch"
+@model MotoRefugio.Web.Areas.Moderation.Pages.SwitchModel
+<h1>@L["ModerationSwitchHeading"]</h1>
+<p>@L["ModerationSwitchIntro"]</p>
+<p role="status">@L[Model.State.Open ? "ModerationSwitchOpen" : "ModerationSwitchClosed"]</p>
+<p>@string.Format(CultureInfo.CurrentUICulture, L["ModerationSwitchCount"].Value, Model.State.ApprovedHosts, Model.State.Target)</p>
+<form method="post" action="/@Model.Language/mod/switch/" asp-antiforgery="true">
+  <input type="hidden" name="open" value="@((!Model.State.Open).ToString().ToLowerInvariant())" />
+  <button type="submit">@L[Model.State.Open ? "ModerationSwitchCloseButton" : "ModerationSwitchOpenButton"]</button>
+</form>
+<p><a href="/@Model.Language/mod/">@L["ModerationBackLink"]</a></p>

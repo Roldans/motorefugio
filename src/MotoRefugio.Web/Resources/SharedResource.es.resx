@@ -163,4 +163,16 @@
   <data name="PublicRequestPlaceholder" xml:space="preserve"><value>Todavía no se pueden enviar solicitudes de alojamiento.</value></data>
   <data name="PublicViewListing" xml:space="preserve"><value>Ver el anuncio</value></data>
   <data name="PublicBrowseBack" xml:space="preserve"><value>Volver a la lista de anfitriones</value></data>
+  <data name="BikeLabel" xml:space="preserve"><value>Tu moto</value></data>
+  <data name="BikeHelp" xml:space="preserve"><value>Marca y modelo, hasta 80 caracteres.</value></data>
+  <data name="BikeError" xml:space="preserve"><value>Escribe la marca y el modelo de tu moto, hasta 80 caracteres.</value></data>
+  <data name="ModerationSwitchLink" xml:space="preserve"><value>Altas de viajeros</value></data>
+  <data name="ModerationSwitchHeading" xml:space="preserve"><value>Altas de viajeros</value></data>
+  <data name="ModerationSwitchIntro" xml:space="preserve"><value>Decide cuándo pueden darse de alta nuevos viajeros. Los viajeros actuales no se ven afectados.</value></data>
+  <data name="ModerationSwitchOpen" xml:space="preserve"><value>Las altas de viajeros están abiertas.</value></data>
+  <data name="ModerationSwitchClosed" xml:space="preserve"><value>Las altas de viajeros están cerradas.</value></data>
+  <data name="ModerationSwitchCount" xml:space="preserve"><value>{0} de {1} anfitriones aprobados.</value></data>
+  <data name="ModerationSwitchOpenButton" xml:space="preserve"><value>Abrir las altas de viajeros</value></data>
+  <data name="ModerationSwitchCloseButton" xml:space="preserve"><value>Cerrar las altas de viajeros</value></data>
+  <data name="ModerationBackLink" xml:space="preserve"><value>Volver a moderación</value></data>
 </root>
