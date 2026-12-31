@@ -143,6 +143,8 @@ public partial class MagicLinkTests(AppFactory factory) : IClassFixture<AppFacto
     [InlineData("<input type=\"email\" name=\"Email\" autocomplete=\"email\">")]
     [InlineData("<input type=\"hidden\" name=\"Next\" value=\"/es/\">")]
     [InlineData("<p>Forgot your password? There is none.</p>")]
+    [InlineData("<input name=\"__RequestVerificationToken\" type=\"hidden\" value=\"CfDJ8xPwDq\">")]
+    [InlineData("<input name=\"__RequestVerificationToken\" type=\"hidden\" value=\"CfDJ8passwordXpassphrase\">")]
     [InlineData("")]
     public void PasswordInputDetector_IgnoresOtherMarkup(string html)
         => Assert.False(HasPasswordInput(html));
@@ -191,7 +193,10 @@ public partial class MagicLinkTests(AppFactory factory) : IClassFixture<AppFacto
     private static bool HasPasswordInput(string html)
         => InputTag().Matches(html).Any(m =>
             Regex.IsMatch(m.Value, "type\\s*=\\s*[\"']?password", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, TimeSpan.FromSeconds(2))
-            || Regex.IsMatch(m.Value, PasswordNamePattern, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, TimeSpan.FromSeconds(2)));
+            || NameIdAutocompleteAttribute().Matches(m.Value).Any(a => IsPasswordLikeName(a.Groups["v"].Value)));
+
+    [GeneratedRegex("(?<![\\w-])(?:name|id|autocomplete)\\s*=\\s*(?:\"(?<v>[^\"]*)\"|'(?<v>[^']*)'|(?<v>[^\\s\"'>]+))", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 2000)]
+    private static partial Regex NameIdAutocompleteAttribute();
 
     [GeneratedRegex(@"<input\b[^>]*>", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 2000)]
     private static partial Regex InputTag();
